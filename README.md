@@ -75,7 +75,7 @@ Planned enhancements include:
 
 ## Team & Ownership
 - **Nicki — Founder & Business Director** — leads vision, client relationships, and academy programme design
-- **PraiseGod — Co‑Founder & Technology Director** — leads architecture, security, and technical delivery
+- Technical and cybersecurity delivery by qualified specialists brought in for each project
 
 ## License
 Copyright © 2026 Eze Digital Ltd (17408173).
