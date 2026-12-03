@@ -9,6 +9,7 @@
     ['index.html', 'Home'],
     ['about.html', 'About'],
     ['services.html', 'Services'],
+    ['websites.html', 'Websites'],
     ['academy.html', 'Academy'],
     ['blog.html', 'Blog'],
     ['free-guide.html', 'Free Guide'],
