@@ -23,17 +23,33 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;heigh
 .brand small{display:block;font-size:.72rem;letter-spacing:1.5px;text-transform:uppercase;color:#5D7A84;font-weight:600}
 nav a{text-decoration:none;margin-left:1.4rem;font-weight:600;font-size:.95rem;color:#123B4A}
 nav a:hover{color:#2BB3A3}
-.call{background:#123B4A;color:#fff !important;padding:.55rem 1.1rem;border-radius:30px}
-.hero{background:linear-gradient(160deg,#E8F7F5 0%,#F4FBFA 55%,#fff 100%);padding:5rem 0 4rem;position:relative;overflow:hidden}
-.hero:before{content:"";position:absolute;right:-100px;top:-120px;width:460px;height:460px;border-radius:50%;background:rgba(43,179,163,.12)}
+.call{background:#123B4A;color:#fff !important;padding:.55rem 1.1rem;border-radius:30px;white-space:nowrap}
+.num-short{display:none}
+.brand b{white-space:nowrap}
+.hero{background:radial-gradient(ellipse 70% 60% at 85% 20%,#D4F1EC 0%,transparent 60%),radial-gradient(ellipse 50% 50% at 0% 100%,#FFF4D9 0%,transparent 60%),linear-gradient(160deg,#E8F7F5 0%,#F4FBFA 55%,#fff 100%);padding:4.5rem 0 6rem;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:2rem;align-items:center}
+.hero-art{position:relative;aspect-ratio:1/1;max-width:440px;width:100%;justify-self:end}
+.hero-art .blob{position:absolute;inset:0;border-radius:50%;background:linear-gradient(145deg,#BFEAE3,#E6F8F5);box-shadow:inset 0 -20px 40px rgba(43,179,163,.18),0 30px 60px rgba(18,59,74,.12)}
+.hero-art svg{position:relative;width:100%;height:100%;display:block}
+.float{animation:float 6s ease-in-out infinite}
+.float.d2{animation-delay:-2s}.float.d3{animation-delay:-4s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.twinkle{animation:twinkle 2.4s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+.twinkle.d2{animation-delay:-.8s}.twinkle.d3{animation-delay:-1.6s}
+@keyframes twinkle{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.7)}}
+@media(prefers-reduced-motion:reduce){.float,.twinkle{animation:none}}
+.wave{position:absolute;left:0;right:0;bottom:-1px;line-height:0}
+.wave svg{width:100%;height:70px;display:block}
+
 .hero .wrap{position:relative}
 .pill{display:inline-block;background:#fff;border:1px solid #CDEAE6;color:#1C7F74;padding:.35rem .9rem;border-radius:30px;font-size:.85rem;font-weight:700;margin-bottom:1.2rem}
 h1{font-size:3rem;line-height:1.1;color:#123B4A;max-width:700px;margin-bottom:1rem}
 h1 span{color:#2BB3A3}
 .hero p{font-size:1.2rem;color:#3E5D67;max-width:600px;margin-bottom:2rem}
 .btns{display:flex;gap:.9rem;flex-wrap:wrap}
-.btn{display:inline-block;background:#2BB3A3;color:#fff;font-weight:800;padding:.9rem 1.8rem;border-radius:40px;text-decoration:none;border:none;font-size:1rem;cursor:pointer}
-.btn:hover{background:#249B8D}
+.btn{display:inline-block;background:linear-gradient(135deg,#2BB3A3,#1F9C8E);color:#fff;font-weight:800;padding:.95rem 1.9rem;border-radius:40px;text-decoration:none;border:none;font-size:1rem;cursor:pointer;box-shadow:0 10px 24px rgba(43,179,163,.35);transition:transform .2s ease,box-shadow .2s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(43,179,163,.45)}
+
 .btn.alt{background:#fff;color:#123B4A;border:2px solid #123B4A}
 .ticks{display:flex;flex-wrap:wrap;gap:.5rem 1.6rem;margin-top:2rem;font-weight:600;color:#123B4A}
 .ticks span:before{content:"✓ ";color:#2BB3A3;font-weight:900}
@@ -42,18 +58,21 @@ h2{font-size:2rem;color:#123B4A;margin-bottom:.5rem}
 .intro{color:#4F6C75;max-width:640px;margin-bottom:2rem;font-size:1.08rem}
 .center{text-align:center}.center .intro{margin-left:auto;margin-right:auto}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem}
-.card{background:#fff;border:1px solid #E3EEF0;border-radius:18px;padding:1.6rem;box-shadow:0 6px 22px rgba(18,59,74,.06)}
+.card{background:#fff;border:1px solid #E3EEF0;border-radius:20px;padding:1.7rem;box-shadow:0 10px 30px rgba(18,59,74,.07);transition:transform .25s ease,box-shadow .25s ease;position:relative;overflow:hidden}
+.card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(18,59,74,.13)}
+.card:after{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,#2BB3A3,#7FDCD0)}
+.card:nth-child(2) .ic{background:#FFF4D9}.card:nth-child(3) .ic{background:#E7EEFF}.card:nth-child(4) .ic{background:#FDE8EF}
 .card .ic{width:52px;height:52px;border-radius:14px;background:#E8F7F5;display:grid;place-items:center;font-size:1.6rem;margin-bottom:.9rem}
 .card h3{color:#123B4A;font-size:1.12rem;margin-bottom:.35rem}
 .card p{color:#4F6C75;font-size:.95rem}
 .steps{background:#F4FBFA}
 .stepgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
 .step{text-align:center;padding:1rem}
-.num{width:46px;height:46px;border-radius:50%;background:#123B4A;color:#fff;display:grid;place-items:center;font-weight:800;margin:0 auto .8rem}
+.num{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#2BB3A3,#123B4A);box-shadow:0 8px 18px rgba(18,59,74,.2);color:#fff;display:grid;place-items:center;font-weight:800;margin:0 auto .8rem}
 .step h3{color:#123B4A;margin-bottom:.3rem}
 .step p{color:#4F6C75}
 .prices .wrap{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:center}
-.pricebox{background:#123B4A;color:#fff;border-radius:22px;padding:2.2rem}
+.pricebox{background:radial-gradient(circle at 90% 0%,rgba(43,179,163,.45),transparent 50%),#123B4A;color:#fff;border-radius:24px;padding:2.4rem;box-shadow:0 24px 50px rgba(18,59,74,.25)}
 .pricebox .from{font-size:1rem;opacity:.85}
 .pricebox .big{font-size:3.2rem;font-weight:900;line-height:1.1}
 .pricebox .big small{font-size:1.1rem;font-weight:600;opacity:.85}
@@ -80,28 +99,62 @@ footer{background:#0E2F3B;color:#C6D8DD;padding:2rem 0;font-size:.9rem}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
 footer a{color:#7FDCD0}
 @media(max-width:900px){
+ .hero .wrap{grid-template-columns:1fr}
+ .hero-art{max-width:240px;justify-self:center;order:-1}
+ .num-full{display:none}.num-short{display:inline}
  nav a:not(.call){display:none}
  h1{font-size:2.2rem}
  .grid{grid-template-columns:1fr 1fr}
  .stepgrid,.prices .wrap,.contact .wrap{grid-template-columns:1fr}
 }
-@media(max-width:520px){.grid,form{grid-template-columns:1fr}.hero{padding:3.5rem 0}}
+@media(max-width:520px){.brand b{font-size:1.05rem}.pill{font-size:.78rem}.grid,form{grid-template-columns:1fr}.hero{padding:3.5rem 0}}
 </style>
 </head>
 <body>
 <header><div class="wrap">
 <a class="brand" href="#top"><span class="mark">K</span><span><b>King's Clean Co.</b><small>Home cleaning</small></span></a>
-<nav><a href="#services">Services</a><a href="#prices">Prices</a><a href="#faq">FAQs</a><a href="#contact">Contact</a><a class="call" href="tel:+447778997092">07778 997092</a></nav>
+<nav><a href="#services">Services</a><a href="#prices">Prices</a><a href="#faq">FAQs</a><a href="#contact">Contact</a><a class="call" href="tel:+447778997092"><span class="num-full">07778 997092</span><span class="num-short">📞 Call</span></a></nav>
 </div></header>
 
 <main id="top">
 <section class="hero"><div class="wrap">
+<div class="hero-text">
 <span class="pill">📍 Calne, Chippenham, Swindon &amp; nearby villages</span>
 <h1>Come home to a <span>spotless house</span>, without lifting a finger</h1>
 <p>Friendly, reliable home cleaning by people who treat your home like their own. Regular cleans, deep cleans, end of tenancy and holiday let turnarounds.</p>
 <div class="btns"><a class="btn" href="#contact">Get a free quote</a><a class="btn alt" href="tel:+447778997092">Call 07778 997092</a></div>
 <div class="ticks"><span>From £18/hour</span><span>Free, no-obligation quotes</span><span>Flexible days &amp; times</span></div>
-</div></section>
+</div>
+<div class="hero-art" aria-hidden="true">
+<div class="blob"></div>
+<svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+<ellipse cx="200" cy="318" rx="130" ry="16" fill="#123B4A" opacity=".12"/>
+<g class="float">
+<rect x="250" y="92" width="26" height="48" rx="4" fill="#F27A7A"/>
+<rect x="246" y="86" width="34" height="10" rx="3" fill="#D95F5F"/>
+<path d="M200 70 L320 170 L80 170 Z" fill="#123B4A" stroke="#123B4A" stroke-width="14" stroke-linejoin="round"/>
+<path d="M200 92 L296 172 L104 172 Z" fill="#1C5266"/>
+<rect x="104" y="166" width="192" height="146" rx="10" fill="#FFFDF7"/>
+<rect x="104" y="166" width="192" height="14" fill="#F1ECE0"/>
+<rect x="178" y="232" width="44" height="80" rx="22" fill="#2BB3A3"/>
+<rect x="178" y="232" width="44" height="80" rx="22" fill="none" stroke="#1F9C8E" stroke-width="4"/>
+<circle cx="212" cy="276" r="4" fill="#F5B942"/>
+<g><rect x="122" y="200" width="40" height="40" rx="8" fill="#FFE7A3"/><path d="M142 200v40M122 220h40" stroke="#FFFDF7" stroke-width="4"/><rect x="122" y="200" width="40" height="40" rx="8" fill="none" stroke="#123B4A" stroke-width="4"/></g>
+<g><rect x="238" y="200" width="40" height="40" rx="8" fill="#FFE7A3"/><path d="M258 200v40M238 220h40" stroke="#FFFDF7" stroke-width="4"/><rect x="238" y="200" width="40" height="40" rx="8" fill="none" stroke="#123B4A" stroke-width="4"/></g>
+<circle cx="200" cy="132" r="14" fill="#FFE7A3" stroke="#FFFDF7" stroke-width="4"/>
+<path d="M128 296h18v16h-18zM254 296h18v16h-18z" fill="#7BC67E"/>
+<circle cx="137" cy="292" r="12" fill="#8FD694"/><circle cx="263" cy="292" r="12" fill="#8FD694"/>
+<path d="M150 250 q8 -10 16 0" stroke="#F27A9B" stroke-width="0" fill="none"/>
+</g>
+<g class="float d2"><circle cx="92" cy="120" r="18" fill="#fff" opacity=".85"/><circle cx="86" cy="114" r="5" fill="#fff"/><circle cx="92" cy="120" r="18" fill="none" stroke="#9EE2D8" stroke-width="2"/></g>
+<g class="float d3"><circle cx="330" cy="236" r="14" fill="#fff" opacity=".85"/><circle cx="326" cy="231" r="4" fill="#fff"/><circle cx="330" cy="236" r="14" fill="none" stroke="#9EE2D8" stroke-width="2"/></g>
+<g class="float"><circle cx="62" cy="230" r="9" fill="#fff" opacity=".8"/><circle cx="62" cy="230" r="9" fill="none" stroke="#9EE2D8" stroke-width="2"/></g>
+<path class="twinkle" d="M330 96 l6 16 16 6 -16 6 -6 16 -6 -16 -16 -6 16 -6z" fill="#F5B942"/>
+<path class="twinkle d2" d="M72 176 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z" fill="#F5B942"/>
+<path class="twinkle d3" d="M300 300 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z" fill="#2BB3A3"/>
+</svg>
+</div>
+</div><div class="wave"><svg viewBox="0 0 1440 70" preserveAspectRatio="none"><path d="M0 40 C240 80 480 0 720 30 C960 60 1200 10 1440 40 L1440 70 L0 70Z" fill="#fff"/></svg></div></section>
 
 <section id="services"><div class="wrap">
 <h2>How we can help</h2>
