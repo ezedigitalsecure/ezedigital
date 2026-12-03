@@ -45,7 +45,7 @@ h2{font-size:2rem;color:#1F4D2B;margin-bottom:.5rem}
 .card p{color:#4a5a4d;font-size:.97rem}
 .about{background:#fff}
 .about .wrap{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
-.photo{aspect-ratio:4/3;border-radius:18px;background:linear-gradient(135deg,#DDE8CF,#C4D9AE);display:grid;place-items:center;color:#2E6B3C;font-weight:700;text-align:center;padding:1rem}
+.photo{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:18px;display:block}
 .about p{margin-bottom:1rem;color:#3c4a3f;font-size:1.05rem}
 .why{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:1rem}
 .why div{background:#EEF3E4;border-radius:14px;padding:1.2rem;text-align:center;font-weight:700;color:#1F4D2B}
@@ -53,6 +53,11 @@ h2{font-size:2rem;color:#1F4D2B;margin-bottom:.5rem}
 .quote{background:#1F4D2B;color:#fff}
 .quote blockquote{font-size:1.35rem;font-style:italic;max-width:760px;margin:0 auto;text-align:center}
 .quote cite{display:block;margin-top:.8rem;font-style:normal;font-size:.95rem;opacity:.8}
+.clips{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.clip{background:#fff;border-radius:16px;overflow:hidden;border:1px solid #E5E9DC;box-shadow:0 4px 18px rgba(31,77,43,.07)}
+.clip video{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;background:#1F4D2B}
+.clip p{padding:1rem 1.2rem;font-weight:700;color:#1F4D2B}
+.clip p span{display:block;font-weight:400;color:#4a5a4d;font-size:.93rem}
 .contact .wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:2.5rem}
 .big-call{display:block;background:#1F4D2B;color:#fff;text-decoration:none;border-radius:16px;padding:1.6rem;margin:1.2rem 0}
 .big-call small{display:block;opacity:.8}
@@ -66,18 +71,24 @@ footer{background:#163A20;color:#cfdccf;padding:2rem 0;font-size:.9rem}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
 footer a{color:#B9E27E}
 @media(max-width:860px){
+ .clips{grid-template-columns:1fr 1fr}
  nav a:not(.call){display:none}
  h1{font-size:2.2rem}
  .grid,.why{grid-template-columns:1fr 1fr}
- .about .wrap,.contact .wrap{grid-template-columns:1fr}
+ .about .wrap,.clips{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.clip{background:#fff;border-radius:16px;overflow:hidden;border:1px solid #E5E9DC;box-shadow:0 4px 18px rgba(31,77,43,.07)}
+.clip video{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;background:#1F4D2B}
+.clip p{padding:1rem 1.2rem;font-weight:700;color:#1F4D2B}
+.clip p span{display:block;font-weight:400;color:#4a5a4d;font-size:.93rem}
+.contact .wrap{grid-template-columns:1fr}
 }
-@media(max-width:520px){.grid,.why{grid-template-columns:1fr}.hero{padding:3.5rem 0}}
+@media(max-width:520px){.grid,.why,.clips{grid-template-columns:1fr}.hero{padding:3.5rem 0}}
 </style>
 </head>
 <body>
 <header><div class="wrap">
 <a class="brand" href="#top"><span class="mark">CK</span><span>Charlie King<small>Garden &amp; Home</small></span></a>
-<nav><a href="#services">Services</a><a href="#about">About</a><a href="#contact">Contact</a><a class="call" href="tel:+447354320369">Call Charlie</a></nav>
+<nav><a href="#services">Services</a><a href="#about">About</a><a href="#work">Recent work</a><a href="#contact">Contact</a><a class="call" href="tel:+447354320369">Call Charlie</a></nav>
 </div></header>
 
 <main id="top">
@@ -103,7 +114,7 @@ footer a{color:#B9E27E}
 </div></section>
 
 <section class="about" id="about"><div class="wrap">
-<div class="photo">📷 Photo of Charlie or his work goes here</div>
+<img class="photo" src="charlie-1.jpg" alt="Charlie mixing concrete for a garden base" width="900" height="900" loading="lazy"/>
 <div>
 <h2>Hi, I'm Charlie 👋</h2>
 <p>I'm a local lad who loves working outdoors and getting stuck into practical jobs. I already help lots of neighbours up and down my street with their gardens and odd jobs, and I do a local paper round too, so I know how much turning up on time matters.</p>
@@ -119,10 +130,16 @@ footer a{color:#B9E27E}
 </div></div>
 </section>
 
-<section class="quote"><div class="wrap">
-<blockquote>"Customer review goes here, from one of the neighbours Charlie already helps."<cite>Customer name, Calne</cite></blockquote>
-</div></section>
 
+<section id="work"><div class="wrap">
+<h2>Recent work</h2>
+<p class="intro">Here's Charlie helping build a garden cabin from the ground up: the concrete base, the frame and the roof.</p>
+<div class="clips">
+<div class="clip"><video src="clip-base.mp4" poster="clip-base.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Charlie mixing concrete for the base"></video><p>Laying the base<span>Mixing and laying concrete for a solid foundation.</span></p></div>
+<div class="clip"><video src="clip-roof.mp4" poster="clip-roof.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Time-lapse of Charlie fitting the cabin roof"></video><p>Fitting the roof<span>Time-lapse of the roof boards going on.</span></p></div>
+<div class="clip"><video src="clip-drone.mp4" poster="clip-drone.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Drone view of Charlie on the cabin roof"></video><p>The view from above<span>Drone shot of the finished frame and roof.</span></p></div>
+</div>
+</div></section>
 <section class="contact" id="contact"><div class="wrap">
 <div>
 <h2>Get a free quote</h2>
