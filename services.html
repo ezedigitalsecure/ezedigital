@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Web Design, Booking Systems &amp; GDPR Help | Eze Digital</title>
+<title>Services: Websites, Cyber Health Checks &amp; GDPR Help | Eze Digital</title>
 <link rel="icon" href="favicon.ico" sizes="any"/>
 <link rel="icon" type="image/png" href="favicon-192.png"/>
 <link rel="apple-touch-icon" href="apple-touch-icon.png"/>
@@ -17,234 +17,185 @@
 <meta content="strict-origin-when-cross-origin" name="referrer"/>
 <link href="footerstyles.css?v=12" rel="stylesheet"/>
 <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
-        html, body { min-height: 100%; margin: 0; padding: 0; }
-
-        /* BACKGROUND */
-        .static-canvas {
-            position: fixed; top: 0; left: 0;
-            width: 100%; height: 100vh; z-index: 1;
-            background: url('mockup-bg.png') no-repeat center center,
-                        linear-gradient(180deg, #001418 0%, #00222a 45%, #001115 100%);
-            background-size: cover;
-        }
-
-        /* HEADER — consistent across all pages */
-        header {
-            position: absolute; top: 0; right: 0;
-            padding: 1.5rem 2.5rem; z-index: 100;
-        }
-
-        /* HAMBURGER STYLES — keep (nav.js injects the HTML) */
-        .menu-wrapper { position: relative; }
-        .hamburger-circle {
-            width: 52px; height: 52px; border-radius: 50%;
-            background: rgba(0, 12, 14, 0.75);
-            border: 1px solid rgba(0, 184, 187, 0.25);
-            display: flex; align-items: center; justify-content: center;
-            cursor: pointer;
-        }
-        .hamburger { display: flex; flex-direction: column; gap: 5px; pointer-events: none; }
-        .hamburger span {
-            width: 26px; height: 3px;
-            background: linear-gradient(90deg, #00B8BB, #00E6E9);
-            border-radius: 2px;
-            box-shadow: 0 0 6px rgba(0, 184, 187, 0.4);
-        }
-        .hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(6px, 6px); }
-        .hamburger.open span:nth-child(2) { opacity: 0; }
-        .hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(6px, -6px); }
-        .dropdown-menu {
-            position: absolute; top: 62px; right: 0;
-            background: rgba(0, 24, 28, 0.96);
-            border: 1px solid rgba(0, 184, 187, 0.35);
-            border-radius: 0 0 12px 12px;
-            min-width: 220px; display: none; flex-direction: column;
-        }
-        .dropdown-menu.open { display: flex; }
-        .dropdown-link {
-            color: #00E6E9; font-weight: bold;
-            padding: 1rem 1.5rem; text-decoration: none;
-            border-bottom: 1px solid rgba(0, 184, 187, 0.1);
-        }
-        .dropdown-link:hover, .dropdown-link.active { color: #66F0F3; }
-
-        /* PAGE CONTENT */
-        .scrollable-pages {
-            position: relative; z-index: 50;
-            overflow-y: auto; background: transparent;
-            min-height: 100vh;
-            padding-bottom: 3rem;
-        }
-        .page-wrapper { padding: 6rem 2rem 0; max-width: 850px; margin: 0 auto; }
-        
-        .services-heading-box, .service-block {
-            background: rgba(0, 12, 14, 0.85);
-            border: 1px solid rgba(0, 184, 187, 0.25);
-            border-radius: 14px;
-            padding: 1.8rem;
-            margin-bottom: 1.5rem;
-            position: relative;
-            padding-left: 48px;
-            /* ANTI-JITTER — stops boxes buzzing */
-            backface-visibility: hidden;
-            transform: translateZ(0);
-        }
-        .service-block::before {
-            content: "";
-            position: absolute;
-            top: 12px; left: 12px;
-            width: 28px; height: 28px;
-            background-image: url("data:image/svg+xml,%3Csvg width='28' height='28' viewBox='0 0 28 28' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M14 3l9 5v10l-9 5-9-5V8l9-5z' stroke='%2300E6E9' stroke-width='1.5'/%3E%3Ctext x='14' y='17.5' text-anchor='middle' fill='%2300E6E9' font-size='12' font-weight='700' font-family='Arial,sans-serif'%3EE%3C/text%3E%3C/svg%3E");
-            background-size: contain;
-            background-repeat: no-repeat;
-            filter: drop-shadow(0 0 5px #00E6E9);
-            z-index: 10;
-        }
-        .services-heading-box {
-            text-align: center;
-            padding: 2rem;
-        }
-        .services-heading-box h1, .services-heading-box h2 {
-            color: #00E6E9;
-            font-size: 2.2rem;
-            margin-bottom: 0.5rem;
-        }
-        .services-heading-box p {
-            color: #00B8BB;
-            font-size: 1.1rem;
-        }
-        .service-title {
-            color: #00B8BB;
-            font-size: 1.25rem;
-            cursor: pointer;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .toggle-icon {
-            color: #00B8BB;
-            font-size: 1.6rem;
-            transition: transform 0.3s ease;
-        }
-        .service-content {
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.4s ease;
-        }
-        .service-block.expanded .service-content {
-            max-height: 2000px;
-            padding-top: 1rem;
-        }
-        .service-block.expanded .toggle-icon {
-            transform: rotate(45deg);
-        }
-        .service-content p {
-            color: #B2F0F2;
-            line-height: 1.7;
-            margin-bottom: 0.7rem;
-        }
-        
-        /* FOOTER — stable, no jump */
-        #footer-placeholder {
-            position: relative;
-            z-index: 60;
-            width: 100%;
-            margin: 0;
-            padding: 2rem 0 0;
-        }
-        
-        @media (max-width: 768px) {
-            header { padding: 1rem 1.2rem; }
-            .page-wrapper { padding: 5rem 1.2rem 0; }
-        }
-    </style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',system-ui,sans-serif}
+body{background:#fff;color:#0B0826}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 1.5rem}
+.hero{position:relative;background:#0B0826;color:#fff;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 70% at 85% 30%,rgba(0,230,233,.22),transparent 60%),radial-gradient(ellipse 50% 60% at 10% 100%,rgba(168,85,247,.28),transparent 60%)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.2fr .8fr;gap:2rem;align-items:end;min-height:520px;padding-top:4rem}
+.hero h1{font-size:3.4rem;line-height:1.05;font-weight:300;letter-spacing:-1px;margin-bottom:1.2rem}
+.hero h1 b{font-weight:700;color:#00E6E9}
+.hero p{font-size:1.2rem;color:#CFF6F7;max-width:560px;margin-bottom:2rem;line-height:1.6}
+.hero img{width:100%;max-width:400px;justify-self:end;display:block}
+.hero-text{padding-bottom:4.5rem}
+.btn{display:inline-block;padding:.95rem 1.9rem;border-radius:40px;font-weight:700;text-decoration:none;font-size:1rem;transition:all .2s ease}
+.btn-fill{background:#00E6E9;color:#0B0826}
+.btn-fill:hover{background:#66F0F3}
+.btn-line{border:2px solid currentColor;color:#0B0826;background:transparent}
+.btn-line:hover{background:#0B0826;color:#fff}
+.hero .btn-line{color:#fff}
+.hero .btn-line:hover{background:#fff;color:#0B0826}
+.btns{display:flex;gap:.9rem;flex-wrap:wrap}
+.jump{background:#00E6E9}
+.jump .wrap{display:flex;gap:.5rem 2.2rem;flex-wrap:wrap;justify-content:center;padding:1.1rem 1.5rem}
+.jump a{text-decoration:none;font-weight:700;font-size:.85rem;letter-spacing:1.5px;text-transform:uppercase;color:#0B0826}
+.jump a:hover{text-decoration:underline}
+.svc{padding:6rem 0;background:#fff}
+.svc.alt{background:#F4F6FA}
+.svc .wrap{display:grid;grid-template-columns:1fr 1fr;gap:4.5rem;align-items:center}
+.svc.flip .visual{order:2}
+.kicker{font-size:.8rem;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;color:#7C3AED;margin-bottom:.9rem}
+.svc h2{font-size:2.4rem;line-height:1.1;font-weight:300;letter-spacing:-.5px;margin-bottom:1.2rem}
+.svc h2 b{font-weight:700}
+.svc p{font-size:1.08rem;line-height:1.7;color:#3A3F55;margin-bottom:1.2rem}
+.svc ul{list-style:none;margin:0 0 1.6rem}
+.svc li{padding:.45rem 0 .45rem 1.8rem;position:relative;color:#3A3F55}
+.svc li:before{content:"";position:absolute;left:0;top:.95rem;width:12px;height:2px;background:#00B8BB}
+.price{display:flex;align-items:baseline;gap:.6rem;margin-bottom:1.6rem}
+.price strong{font-size:2rem;font-weight:800}
+.price span{color:#6B7088}
+.visual{position:relative}
+.browser{border-radius:14px;overflow:hidden;box-shadow:0 30px 70px rgba(11,8,38,.22);border:1px solid #E3E6EF;background:#fff}
+.browser .bar{height:34px;background:#EEF0F5;display:flex;align-items:center;gap:6px;padding:0 14px}
+.browser .bar i{width:10px;height:10px;border-radius:50%;background:#D5D8E2;display:block}
+.browser img{width:100%;display:block}
+.float-tag{position:absolute;left:-20px;bottom:30px;background:#0B0826;color:#fff;padding:1rem 1.3rem;border-radius:14px;box-shadow:0 20px 40px rgba(11,8,38,.3);font-size:.9rem}
+.float-tag b{display:block;color:#00E6E9;font-size:1.3rem}
+.card{background:#fff;border-radius:18px;box-shadow:0 30px 70px rgba(11,8,38,.16);padding:2rem;border:1px solid #E3E6EF}
+.card h4{font-size:.8rem;letter-spacing:2px;text-transform:uppercase;color:#6B7088;margin-bottom:1.2rem}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;text-align:center;font-size:.85rem}
+.cal div{padding:.6rem 0;border-radius:10px;background:#F4F6FA;color:#3A3F55}
+.cal .h{background:none;font-weight:700;color:#6B7088;font-size:.75rem}
+.cal .on{background:#0B0826;color:#fff;font-weight:700}
+.cal .av{background:#E0FBFB;color:#007E80;font-weight:700}
+.slots{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.2rem}
+.slots span{padding:.55rem .9rem;border-radius:30px;border:1.5px solid #CDD2DE;font-size:.85rem;font-weight:600}
+.slots span.pick{background:#00E6E9;border-color:#00E6E9}
+.nofee{margin-top:1.2rem;padding:.9rem 1rem;border-radius:12px;background:#F4F6FA;font-size:.9rem;color:#3A3F55}
+.nofee b{color:#0B0826}
+.score{display:flex;gap:1.6rem;align-items:center;margin-bottom:1.4rem}
+.ring{width:120px;height:120px;border-radius:50%;background:conic-gradient(#00B8BB 0 72%,#E3E6EF 72% 100%);display:grid;place-items:center;flex:0 0 auto}
+.ring div{width:92px;height:92px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:1.9rem;font-weight:800}
+.ring small{display:block;font-size:.7rem;font-weight:600;color:#6B7088;margin-top:-6px}
+.checks div{display:flex;justify-content:space-between;padding:.7rem 0;border-bottom:1px solid #EEF0F5;font-size:.95rem}
+.checks .ok{color:#0F9D7A;font-weight:700}.checks .fix{color:#D9480F;font-weight:700}
+.doc{display:grid;gap:.8rem}
+.doc div{display:flex;align-items:center;gap:.9rem;padding:.9rem 1rem;border-radius:12px;background:#F4F6FA;font-weight:600}
+.doc div span{width:26px;height:26px;border-radius:50%;background:#00E6E9;display:grid;place-items:center;font-size:.85rem;color:#0B0826;font-weight:900;flex:0 0 auto}
+.train{border-radius:18px;overflow:hidden;background:linear-gradient(160deg,#0B0826,#2A1F6B);box-shadow:0 30px 70px rgba(11,8,38,.22);position:relative;min-height:420px}
+.train img{position:absolute;bottom:0;right:10px;width:62%}
+.train .t{position:relative;padding:2.2rem;color:#fff;max-width:55%}
+.train .t b{display:block;font-size:2.6rem;color:#00E6E9;line-height:1}
+.train .t span{font-size:.95rem;color:#CFF6F7}
+.cta{background:#0B0826;color:#fff;padding:5.5rem 0;text-align:center;position:relative;overflow:hidden}
+.cta:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 50% 80% at 50% 120%,rgba(0,230,233,.28),transparent 70%)}
+.cta .wrap{position:relative}
+.cta h2{font-size:2.6rem;font-weight:300;margin-bottom:1rem}.cta h2 b{font-weight:700;color:#00E6E9}
+.cta p{color:#CFF6F7;font-size:1.15rem;margin-bottom:2rem}
+.cta .btns{justify-content:center}
+.cta .btn-line{color:#fff}.cta .btn-line:hover{background:#fff;color:#0B0826}
+#footer-placeholder{position:relative;z-index:5}
+@media(max-width:900px){
+ .hero .wrap,.svc .wrap{grid-template-columns:1fr;gap:2.5rem}
+ .hero h1{font-size:2.4rem}
+ .hero img{max-width:260px;justify-self:center}
+ .hero-text{padding-bottom:0}
+ .svc{padding:4rem 0}
+ .svc.flip .visual{order:0}
+ .svc h2{font-size:1.9rem}
+ .float-tag{left:10px}
+ .train .t{max-width:100%}.train img{width:55%}
+}
+</style>
 <link href="site-fixes.css?v=3" rel="stylesheet"/><link href="site-header.css?v=3" rel="stylesheet"/></head>
 <body>
-<div class="static-canvas"></div>
-<!-- NAV — central system via nav.js -->
 <header><div id="nav-container"></div></header>
-<div class="scrollable-pages">
-<div class="page-wrapper">
-<div class="services-heading-box">
-<h1>What We Do</h1>
-<p>Professional digital solutions. Built securely. Delivered clearly.</p>
+<main>
+<section class="hero"><div class="wrap">
+<div class="hero-text">
+<h1>Everything your business needs online. <b>Built securely.</b></h1>
+<p>Websites, booking systems, cyber security checks and GDPR help for small businesses in Wiltshire and across the UK. Plain English, fair prices, and one person you can actually talk to.</p>
+<div class="btns"><a class="btn btn-fill" href="websites.html#preview">Get a free homepage preview</a><a class="btn btn-line" href="contact.html">Talk to Nicki</a></div>
 </div>
-<div class="service-block">
-<div class="service-title">
-                    Web Development and Brand Design
-                    <span class="toggle-icon">+</span>
-</div>
-<div class="service-content">
-<p>Custom websites built from the ground up, designed around your brand and your clients. No generic templates, no hidden code. Clean, fast, and fully yours. We build your visual identity alongside your site so your brand feels consistent, professional, and instantly recognisable.</p>
-</div>
-</div>
-<div class="service-block">
-<div class="service-title">
-                    Bespoke Booking Systems
-                    <span class="toggle-icon">+</span>
-</div>
-<div class="service-content">
-<p>We specialise in building bespoke booking systems designed around your business, not the other way around.</p>
-<p>If you are currently paying monthly subscriptions, commission fees, or being locked into platforms that take a cut on every single booking, we build you a system that lives on your website on your terms with zero ongoing commission. You own your data. You own your client relationships. You regain full control.</p>
-</div>
-</div>
-<div class="service-block">
-<div class="service-title">
-                    ICO Registration and GDPR Compliance
-                    <span class="toggle-icon">+</span>
-</div>
-<div class="service-content">
-<p>Never risk a fine or uncertainty again. We guide you step by step through ICO registration and build your full GDPR compliance framework including privacy policies, consent records, data processing documentation, and staff guidance.</p>
-</div>
-</div>
-<div class="service-block">
-<div class="service-title">
-                    Cybersecurity and Digital Protection
-                    <span class="toggle-icon">+</span>
-</div>
-<div class="service-content">
-<p>Delivered by our in-house cybersecurity specialists. We provide security monitoring and threat detection across your systems, SIEM deployment for clear visibility, and practical cybersecurity consulting.</p>
-</div>
-</div>
-<div class="service-block">
-<div class="service-title">
-                    CPD Accredited Cybersecurity Training
-                    <span class="toggle-icon">+</span>
-</div>
-<div class="service-content">
-<p>We are developing CPD accredited cybersecurity training delivered by our in-house specialists. Accreditation is currently in progress.</p>
-</div>
-</div>
-<div class="service-block">
-<div class="service-title">
-                    Business Strategy and Growth Support
-                    <span class="toggle-icon">+</span>
-</div>
-<div class="service-content">
-<p>From your website to your booking system, your brand, your social media presence, and your compliance. We build the whole digital foundation you need to grow with confidence.</p>
-</div>
-</div>
-</div>
-</div>
-<!-- FOOTER — central system -->
+<img src="nicki-hero.webp" alt="Nicki King, founder of Eze Digital" width="655" height="760"/>
+</div></section>
+<nav class="jump" aria-label="Services on this page"><div class="wrap">
+<a href="#websites">Websites</a><a href="#booking">Booking systems</a><a href="#cyber">Cyber Health Check</a><a href="#gdpr">ICO &amp; GDPR</a><a href="#training">Training</a>
+</div></nav>
 
-<script>
-        // === ACCORDIONS — works every time ===
-        function setupAccordions() {
-            const blocks = document.querySelectorAll('.service-block');
-            blocks.forEach(block => {
-                const title = block.querySelector('.service-title');
-                if (!title) return;
-                title.onclick = function() {
-                    block.classList.toggle('expanded');
-                };
-            });
-        }
-        document.addEventListener('DOMContentLoaded', setupAccordions);
-    </script>
-<!-- NAV — central system (must be last) -->
+<section class="svc alt" id="websites"><div class="wrap">
+<div class="visual"><div class="browser"><div class="bar"><i></i><i></i><i></i></div><img src="img/work-kings-clean.jpg" alt="Example website built by Eze Digital" loading="lazy"/></div><div class="float-tag"><b>Free</b>homepage preview</div></div>
+<div>
+<p class="kicker">Websites &amp; brand</p>
+<h2>A website that works as hard <b>as you do.</b></h2>
+<p>Custom-built, mobile-friendly websites designed around your business, not a template. Secure from day one, quick to load and set up to be found on Google.</p>
+<ul><li>See your homepage free before you pay</li><li>Logo and brand design if you need it</li><li>Hosting, security and updates on the monthly plan</li></ul>
+<div class="price"><strong>from £395</strong><span>or £0 upfront, £45/month</span></div>
+<div class="btns"><a class="btn btn-line" href="websites.html">See website packages</a></div>
+</div>
+</div></section>
 
+<section class="svc flip" id="booking"><div class="wrap">
+<div class="visual"><div class="card"><h4>Book your appointment</h4>
+<div class="cal"><div class="h">M</div><div class="h">T</div><div class="h">W</div><div class="h">T</div><div class="h">F</div><div class="h">S</div><div class="h">S</div><div>8</div><div class="av">9</div><div class="av">10</div><div class="on">11</div><div class="av">12</div><div>13</div><div>14</div></div>
+<div class="slots"><span>9:30</span><span class="pick">11:00</span><span>13:30</span><span>15:00</span></div>
+<div class="nofee"><b>0% commission.</b> Your bookings, your clients, your data.</div></div></div>
+<div>
+<p class="kicker">Booking systems</p>
+<h2>Stop paying a cut <b>on every booking.</b></h2>
+<p>If you're paying monthly fees or commission to a booking platform, we'll build you a system that lives on your own website, on your terms.</p>
+<ul><li>No commission, ever</li><li>You own your client list and data</li><li>Designed around how your business actually works</li></ul>
+<div class="price"><strong>Fixed quote</strong><span>tailored to your business</span></div>
+<div class="btns"><a class="btn btn-line" href="contact.html">Ask for a quote</a></div>
+</div>
+</div></section>
+
+<section class="svc alt" id="cyber"><div class="wrap">
+<div class="visual"><div class="card"><h4>Your Cyber Health Check</h4>
+<div class="score"><div class="ring"><div>72<small>/100</small></div></div><div><b>Good, with a few gaps</b><br/><span style="color:#6B7088;font-size:.95rem">A clear report with your top fixes, in plain English.</span></div></div>
+<div class="checks"><div>Backups<span class="ok">✓ OK</span></div><div>Passwords &amp; 2-step login<span class="fix">Fix</span></div><div>Email spoofing protection<span class="fix">Fix</span></div><div>Website security<span class="ok">✓ OK</span></div></div></div></div>
+<div>
+<p class="kicker">Cyber security</p>
+<h2>Know where you're exposed, <b>before criminals do.</b></h2>
+<p>A practical check of the things that most often catch small businesses out: passwords, backups, email, devices and your website. You get a clear, jargon-free report and a simple list of what to fix first.</p>
+<ul><li>No jargon, no scare tactics</li><li>Prioritised action plan</li><li>Ideal before you apply for Cyber Essentials</li></ul>
+<div class="price"><strong>£99</strong><span>Cyber Health Check</span></div>
+<div class="btns"><a class="btn btn-line" href="contact.html">Book a Cyber Health Check</a></div>
+</div>
+</div></section>
+
+<section class="svc flip" id="gdpr"><div class="wrap">
+<div class="visual"><div class="card"><h4>Your compliance pack</h4>
+<div class="doc"><div><span>✓</span>ICO registration, done for you</div><div><span>✓</span>Privacy policy for your website</div><div><span>✓</span>Consent and data records</div><div><span>✓</span>Simple staff guidance</div></div></div></div>
+<div>
+<p class="kicker">ICO &amp; GDPR</p>
+<h2>Get compliant, <b>without the headache.</b></h2>
+<p>We guide you step by step through ICO registration and put together the paperwork you need: privacy policies, consent records and simple guidance for your team. No more worrying about fines.</p>
+<ul><li>Step-by-step, at your pace</li><li>Written in plain English</li><li>Templates you can keep using</li></ul>
+<div class="price"><strong>Fixed price</strong><span>quoted upfront</span></div>
+<div class="btns"><a class="btn btn-line" href="contact.html">Get GDPR help</a></div>
+</div>
+</div></section>
+
+<section class="svc alt" id="training"><div class="wrap">
+<div class="visual"><div class="train"><div class="t"><b>28 years</b><span>training and inspiring people</span></div><img src="nicki-hero.webp" alt="" loading="lazy"/></div></div>
+<div>
+<p class="kicker">Training</p>
+<h2>Cyber security training <b>your team will remember.</b></h2>
+<p>Practical, engaging cyber awareness training for business owners and staff, delivered by Nicki. Spotting scams, using strong passwords and protecting your clients' data, without the jargon.</p>
+<ul><li>In person or online</li><li>For teams, schools and community groups</li><li>CPD accreditation in progress</li></ul>
+<div class="price"><strong>from £295</strong><span>per course</span></div>
+<div class="btns"><a class="btn btn-line" href="academy.html">Explore the Academy</a></div>
+</div>
+</div></section>
+
+<section class="cta"><div class="wrap">
+<h2>Not sure where to start? <b>Let's talk.</b></h2>
+<p>Tell me what's going on in your business and I'll point you in the right direction. No hard sell.</p>
+<div class="btns"><a class="btn btn-fill" href="contact.html">Contact Nicki</a><a class="btn btn-line" href="websites.html#preview">Free homepage preview</a></div>
+</div></section>
+</main>
 <div id="footer-placeholder"></div><script>fetch('footer.html')
  .then(response => { if (!response.ok) throw new Error('Footer unavailable'); return response.text(); })
  .then(html => { const host = document.getElementById('footer-placeholder'); if (host) host.innerHTML = html; })
