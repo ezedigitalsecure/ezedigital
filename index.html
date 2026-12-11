@@ -55,10 +55,34 @@
 .home-cta h2{font-size:2.5rem;font-weight:300;margin-bottom:1rem}.home-cta h2 b{font-weight:700;color:#00E6E9}
 .home-cta p{color:#CFF6F7;font-size:1.15rem;margin-bottom:2rem}
 @media(max-width:900px){.svc-cards,.work-grid,.steps{grid-template-columns:1fr}.home-sec{padding:4rem 1.2rem}.home-sec h2,.home-cta h2{font-size:1.9rem}}
+
+/* FULL-BLEED HERO (Dec 2026) */
+.static-canvas{display:none}
+body{background:#fff}
+.page-content{min-height:0;display:block;padding:0;position:relative;z-index:10;background:radial-gradient(ellipse 55% 70% at 15% 20%,rgba(0,230,233,.20),transparent 65%),radial-gradient(ellipse 50% 70% at 90% 100%,rgba(168,85,247,.28),transparent 65%),linear-gradient(135deg,#0B0826,#120E38)}
+.page-content:after{content:"";position:absolute;inset:0;background:var(--hero-wave) no-repeat right bottom/100% 100%;opacity:.55;pointer-events:none}
+.hero-box{max-width:1160px!important;width:100%!important;margin:0 auto;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0 1.5rem!important;grid-template-columns:1.2fr .8fr;position:relative;z-index:2;overflow:visible}
+.hero-text{padding:5rem 0 4.5rem}
+.hero-eyebrow{background:none;color:#00E6E9;padding:0;border-radius:0;font-size:.8rem;letter-spacing:2.5px;margin-bottom:1.4rem}
+.hero-box h1{font-size:3.5rem;line-height:1.05;letter-spacing:-1.5px;font-weight:300;max-width:640px}
+.hero-box h1 .hl{font-weight:700}
+.hero-box h1 b{font-weight:700}
+.hero-tagline{color:#CFF6F7}
+.hero-desc{color:#CFF6F7;font-size:1.12rem}
+.hero-trust{border-top:1px solid rgba(255,255,255,.15)}
+.hero-photo{min-height:0}
+.hero-photo img{max-width:430px;height:auto}
+.latest{margin:0;padding:0;background:#00E6E9;display:block}
+.latest-card{max-width:1160px;width:100%;margin:0 auto;background:none;border:0;border-radius:0;padding:1.1rem 1.5rem;justify-content:center}
+.latest-card:hover{border:0}
+.latest-label{background:#0B0826;color:#00E6E9}
+.latest-title{color:#0B0826;flex:0 1 auto}
+.latest-more{color:#0B0826;text-decoration:underline}
+@media(max-width:900px){.hero-box{grid-template-columns:1fr}.hero-text{padding:3rem 0 1rem}.hero-box h1{font-size:2.4rem;letter-spacing:-.5px}.hero-photo img{max-width:300px}}
 </style><link href="site-fixes.css?v=3" rel="stylesheet"/><link href="site-header.css?v=3" rel="stylesheet"/></head> <body> <div class="static-canvas"></div> <header><div id="nav-container"></div></header> <div class="page-content"> <div class="hero-box">
 <div class="hero-text">
 <p class="hero-eyebrow">Based in Wiltshire · Working across the UK</p>
-<h1>Look brilliant online. <span class="hl">Stay safe</span> behind the scenes.</h1>
+<h1>Look brilliant online. <span class="hl">Stay safe</span> <b>behind the scenes.</b></h1>
 <p class="hero-tagline">Where heart meets HTML: your partner in creating your secure online home.</p>
 <p class="hero-desc">Custom websites, booking systems and plain-English cyber security for small businesses. Built properly, protected from day one, and looked after by someone you can actually talk to.</p>
 <div class="hero-buttons"><a class="btn" href="websites.html#preview">Get a free homepage preview</a><a class="btn btn-ghost" href="contact.html">Let's Talk</a></div>
