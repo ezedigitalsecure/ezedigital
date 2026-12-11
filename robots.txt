@@ -4,3 +4,4 @@ Disallow: /student-portal.html
 Disallow: /downloads/
 
 Sitemap: https://ezedigital.co.uk/sitemap.xml
+Disallow: /media/
