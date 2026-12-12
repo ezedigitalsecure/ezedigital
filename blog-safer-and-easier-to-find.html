@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self' https://formspree.io; form-action 'self' https://formspree.io; frame-src 'none'; object-src 'none'; base-uri 'self'; upgrade-insecure-requests"/>
+<meta name="referrer" content="strict-origin-when-cross-origin"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Safer and easier to find: why your website needs both in 2026 | Eze Digital Blog</title>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Safer and easier to find: why your website needs both in 2026", "datePublished": "2026-12-12", "dateModified": "2026-12-12", "author": {"@type": "Person", "name": "Nicki King"}, "publisher": {"@type": "Organization", "name": "Eze Digital", "logo": {"@type": "ImageObject", "url": "https://ezedigital.co.uk/logo.png"}}, "description": "Cyber attacks are rising and customers are asking AI for recommendations. Here’s why small business websites now need to be both secure and easy to find, and what to do about it.", "mainEntityOfPage": "https://ezedigital.co.uk/blog-safer-and-easier-to-find.html", "image": "https://ezedigital.co.uk/eze-digital-website-design-cyber-security-wiltshire.jpg"}</script>
+<meta property="og:type" content="article"/>
+<meta property="og:site_name" content="Eze Digital"/>
+<meta property="og:title" content="Safer and easier to find: why your website needs both in 2026"/>
+<meta property="og:description" content="Cyber attacks are rising and customers are asking AI for recommendations. Here’s why small business websites now need to be both secure and easy to find, and what to do about it."/>
+<meta property="og:url" content="https://ezedigital.co.uk/blog-safer-and-easier-to-find.html"/>
+<meta property="og:image" content="https://ezedigital.co.uk/eze-digital-website-design-cyber-security-wiltshire.jpg"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:locale" content="en_GB"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<link rel="icon" href="favicon.ico" sizes="any"/>
+<link rel="icon" type="image/png" href="favicon-192.png"/>
+<link rel="apple-touch-icon" href="apple-touch-icon.png"/>
+<meta name="theme-color" content="#0B0826"/>
+<link rel="canonical" href="https://ezedigital.co.uk/blog-safer-and-easier-to-find.html"/>
+<meta name="description" content="Cyber attacks are rising and customers are asking AI for recommendations. Here’s why small business websites now need to be both secure and easy to find, and what to do about it."/>
+<meta content="DENY" http-equiv="X-Frame-Options"/>
+<meta content="geolocation=(), microphone=(), camera=()" http-equiv="Permissions-Policy"/>
+<link href="footerstyles.css?v=12" rel="stylesheet"/>
+<style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        html, body { min-height: 100%; margin: 0; padding: 0; }
+
+        /* BACKGROUND */
+        .static-canvas {
+            position: fixed; top: 0; left: 0;
+            width: 100%; height: 100vh; z-index: 1;
+            background: url('eze-digital-secure-websites-background.png') no-repeat center center,
+                        linear-gradient(180deg, #001418 0%, #00222a 45%, #001115 100%);
+            background-size: cover;
+        }
+
+        /* HEADER — consistent across all pages */
+        header {
+            position: absolute; top: 0; right: 0;
+            padding: 1.5rem 2.5rem; z-index: 100;
+        }
+
+        /* HAMBURGER STYLES — keep (nav.js injects the HTML) */
+        .menu-wrapper { position: relative; }
+        .hamburger-circle {
+            width: 52px; height: 52px; border-radius: 50%;
+            background: rgba(0, 12, 14, 0.75);
+            border: 1px solid rgba(0, 184, 187, 0.25);
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer;
+        }
+        .hamburger { display: flex; flex-direction: column; gap: 5px; pointer-events: none; }
+        .hamburger span {
+            width: 26px; height: 3px;
+            background: linear-gradient(90deg, #00B8BB, #00E6E9);
+            border-radius: 2px;
+            box-shadow: 0 0 6px rgba(0, 184, 187, 0.4);
+        }
+        .hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(6px, 6px); }
+        .hamburger.open span:nth-child(2) { opacity: 0; }
+        .hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(6px, -6px); }
+        .dropdown-menu {
+            position: absolute; top: 62px; right: 0;
+            background: rgba(0, 24, 28, 0.96);
+            border: 1px solid rgba(0, 184, 187, 0.35);
+            border-radius: 0 0 12px 12px;
+            min-width: 220px; display: none; flex-direction: column;
+        }
+        .dropdown-menu.open { display: flex; }
+        .dropdown-link {
+            color: #00E6E9; font-weight: bold;
+            padding: 1rem 1.5rem; text-decoration: none;
+            border-bottom: 1px solid rgba(0, 184, 187, 0.1);
+        }
+        .dropdown-link:hover, .dropdown-link.active { color: #66F0F3; }
+
+        /* PAGE CONTENT */
+        .scrollable-pages { position: relative; z-index: 50; min-height: 100vh; padding-bottom: 3rem; }
+        .page-wrapper { padding: 6rem 2rem 0; max-width: 820px; margin: 0 auto; }
+        .panel { background: rgba(0, 12, 14, 0.88); border: 1px solid rgba(0, 184, 187, 0.25); border-radius: 14px; padding: 2rem 2.2rem; margin-bottom: 1.5rem; }
+        .kicker { color:#66F0F3; font-size:0.8rem; letter-spacing:2px; text-transform:uppercase; font-weight:700; margin-bottom:0.6rem; }
+        h1 { color:#00E6E9; font-size:2.2rem; line-height:1.2; margin-bottom:0.6rem; font-weight:600; }
+        .lede { color:#99E6E8; font-size:1.1rem; line-height:1.6; }
+        .meta { color:#6fb8ba; font-size:0.9rem; margin-top:0.8rem; }
+        .post-card { display:block; text-decoration:none; transition: border-color .2s ease; }
+        .post-card:hover, .post-card:focus { border-color:#00E6E9; }
+        .post-card h2 { color:#00E6E9; font-size:1.45rem; line-height:1.3; margin-bottom:0.5rem; }
+        .post-card p { color:#B2F0F2; line-height:1.65; }
+        .read-more { color:#66F0F3; font-weight:700; margin-top:0.9rem; display:inline-block; }
+        .guide-banner { background: linear-gradient(90deg, #00E6E9, #00B8BB); color:#001418; border-radius:14px; padding:1.5rem 1.8rem; margin-bottom:1.5rem; display:flex; gap:1.2rem; align-items:center; justify-content:space-between; flex-wrap:wrap; }
+        .guide-banner strong { font-size:1.15rem; display:block; margin-bottom:0.2rem; }
+        .guide-banner a { background:#001418; color:#00E6E9; padding:0.75rem 1.6rem; border-radius:28px; font-weight:700; text-decoration:none; white-space:nowrap; }
+        article h2 { color:#00E6E9; font-size:1.4rem; margin:1.8rem 0 0.7rem; }
+        article p, article li { color:#CDEFF0; line-height:1.75; font-size:1.05rem; }
+        article p { margin-bottom:1rem; }
+        article ul { margin:0 0 1rem 1.3rem; }
+        article li { margin-bottom:0.4rem; }
+        article a { color:#66F0F3; }
+        .highlight { border-left:4px solid #00B8BB; background: rgba(0,184,187,0.08); padding:1rem 1.2rem; border-radius:0 8px 8px 0; margin:1.2rem 0; }
+        .highlight p { margin:0; }
+        .sources { font-size:0.9rem !important; color:#8fcfd1 !important; }
+        .back { color:#66F0F3; text-decoration:none; font-weight:700; display:inline-block; margin-bottom:1rem; }
+        #footer-placeholder { position: relative; z-index: 60; width: 100%; margin: 0; padding: 2rem 0 0; }
+        @media (max-width: 768px) { header { padding: 1rem 1.2rem; } .page-wrapper { padding: 5rem 1.2rem 0; } .panel { padding: 1.5rem 1.3rem; } h1 { font-size:1.75rem; } }
+    </style>
+<link href="site-fixes.css?v=3" rel="stylesheet"/><link href="site-header.css?v=3" rel="stylesheet"/></head>
+<body>
+<div class="static-canvas"></div>
+<header><div id="nav-container"></div></header>
+<div class="scrollable-pages">
+<div class="page-wrapper">
+<a class="back" href="blog.html">← All posts</a>
+<div class="panel">
+<div class="kicker">Cyber security &amp; visibility · 12 December 2026 · 5 min read</div>
+<h1>Safer and easier to find: why your website needs both in 2026</h1>
+<p class="meta">By Nicki King, Founder, Eze Digital</p>
+</div>
+<div class="panel"><article>
+<p>For years, small business owners have thought about their website in one of two ways. Either "is it safe?" or "does anyone find it?" Usually not both, and usually only after something has gone wrong.</p>
+<p>In 2026, those two questions have become the same conversation. Here's why, and what you can do about it without getting lost in jargon.</p>
+
+<h2>Cyber attacks aren't just a big-company problem</h2>
+<p>This week, Microsoft's president, Brad Smith, warned that an AI-related cyber incident could disrupt things like power, water or food supplies within the next 60 days. That's his own estimate rather than a known attack, and it's about critical infrastructure, not your local salon or plumber.</p>
+<p>But the bigger picture he's describing matters for all of us. AI tools are making it quicker and cheaper for criminals to try their luck at scale. And small businesses are already in the firing line: in the UK government's latest Cyber Security Breaches Survey, 43% of businesses said they'd identified a breach or attack in the previous 12 months.</p>
+<p>Most of those attacks aren't clever. They're automated tools scanning thousands of websites for an out-of-date plugin, a weak password or an email setting nobody switched on.</p>
+
+<h2>Meanwhile, customers are finding businesses differently</h2>
+<p>At the same time, the way people choose a local business is changing fast. BrightLocal's 2026 survey of US consumers found that the share using AI tools like ChatGPT to find local services jumped from 6% to 45% in a single year.</p>
+<p>Google still matters enormously, and people still check. In Yext's 2026 research, more than half of people who got a recommendation from AI went on to search Google or Bing to check it, and nearly half went straight to the business's own website.</p>
+<p>So your website now has two jobs: be understood by the AI tool that might recommend you, and reassure the customer who clicks through to check you out.</p>
+
+<h2>The good news: the same work does both jobs</h2>
+<p>This is the part I love explaining, because it takes the pressure off. A lot of what makes a website safer also makes it easier to find:</p>
+<ul>
+<li><strong>A secure, up-to-date website.</strong> Browsers warn people away from sites marked "Not secure", and an out-of-date site is exactly what attackers look for.</li>
+<li><strong>Clear business details everywhere.</strong> Your name, address, phone and opening hours, the same on your website, Google Business Profile and directories. AI tools rely on consistent information, and it makes you harder to impersonate.</li>
+<li><strong>Answers to real questions.</strong> A simple FAQ in your customers' own words helps Google and AI tools understand what you do, and saves you answering the same questions all day.</li>
+<li><strong>Behind-the-scenes labels.</strong> Page titles, descriptions, photo descriptions and "structured data" tell search engines and AI exactly who you are and where you work.</li>
+<li><strong>Email protection.</strong> Three settings (SPF, DKIM and DMARC) stop scammers sending emails that look like they came from you. That protects your customers and your reputation.</li>
+</ul>
+
+<h2>What I've just done on my own websites</h2>
+<p>I practise what I preach. This week I went through my own two websites and fixed the lot: security settings, photo names and descriptions, page titles, business details for Google, a proper FAQ, and setting both sites up in Google Search Console so Google knows about every page.</p>
+<p>It's the same checklist I now use for clients, and it's why I've launched a <a href="website-check.html">free Website Check</a>.</p>
+
+<h2>Want to know where you stand?</h2>
+<p>My free Website Check looks at how safe your website is and how easy it is to find, using only what any visitor can see. You'll get a plain-English summary of what's working and what to fix first. No jargon, no scare tactics, and no obligation.</p>
+<p>Fix it yourself, or let me do it for you.</p>
+<p>Nicki</p>
+<p class="sources">Sources: <a href="https://fortune.com/2026/12/10/microsoft-brad-smith-interview-ai-safety-accident-risk/" target="_blank" rel="noopener">Fortune, 10 Dec 2026</a> · <a href="https://www.gov.uk/government/statistics/cyber-security-breaches-survey-20252026" target="_blank" rel="noopener">UK Cyber Security Breaches Survey 2025/26</a> · <a href="https://www.brightlocal.com/research/" target="_blank" rel="noopener">BrightLocal Local Consumer Review Survey 2026</a> · <a href="https://www.yext.com/resources/consumer-search-behaviors-full-report" target="_blank" rel="noopener">Yext Consumer Search Behaviors Report 2026</a></p>
+</article></div>
+<div class="guide-banner"><div><strong>Free Website Check</strong>Safer and easier to find, in plain English.</div><a href="website-check.html#check">Get my free check</a></div>
+</div>
+</div>
+<!-- NAV — central system (must be last) -->
+
+<div id="footer-placeholder"></div><script>fetch('footer.html')
+ .then(response => { if (!response.ok) throw new Error('Footer unavailable'); return response.text(); })
+ .then(html => { const host = document.getElementById('footer-placeholder'); if (host) host.innerHTML = html; })
+ .catch(error => console.error('Footer load error:', error));</script><script src="nav.js?v=6"></script></body>
+</html>
