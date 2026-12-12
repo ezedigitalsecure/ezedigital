@@ -87,6 +87,7 @@ textarea { min-height: 110px; resize: vertical; }
 }
 </style>
 <link href="site-fixes.css?v=3" rel="stylesheet"/><link href="site-header.css?v=3" rel="stylesheet"/>
+<link rel="stylesheet" href="work-carousel.css?v=1"/>
 </head>
 <body>
 <div class="static-canvas"></div>
@@ -99,6 +100,12 @@ textarea { min-height: 110px; resize: vertical; }
 <p class="lead">I'll design your homepage for free. If you love it, I'll build the rest and put it live. If you don't, you walk away and owe nothing. Every site is secure from day one, because it's built by a cyber security business.</p>
 <div class="buttons"><a class="btn" href="#preview">Get my free homepage preview</a><a class="btn btn-ghost" href="#prices">See prices</a></div>
 <ul class="ticks"><li>No upfront cost option</li><li>Looks great on phones</li><li>Secure from day one</li><li>Plain English, no jargon</li></ul>
+<div class="wc wc-dark" aria-roledescription="carousel" aria-label="Example websites I have built"><div class="wc-stage">
+<a class="wc-item" href="work/charlie-king/"><div class="wc-frame"><div class="wc-bar"><i></i><i></i><i></i></div><img src="img/charlie-king-gardening-website-calne.jpg" alt="Gardening and odd jobs website for Charlie King in Calne, designed by Eze Digital" loading="lazy" width="1100" height="688"/></div><h3>Charlie King</h3><span>Gardening &amp; outdoor work</span></a>
+<a class="wc-item" href="https://belleandbeauaesthetic.com/" target="_blank" rel="noopener"><div class="wc-frame"><div class="wc-bar"><i></i><i></i><i></i></div><img src="img/belle-and-beau-aesthetics-website-calne.jpg" alt="Aesthetics clinic and training academy website for Belle &amp; Beau Aesthetic in Calne, designed by Eze Digital" loading="lazy" width="1100" height="688"/></div><h3>Belle &amp; Beau Aesthetic</h3><span>Aesthetics clinic &amp; academy</span></a>
+<a class="wc-item" href="work/gilded/"><div class="wc-frame"><div class="wc-bar"><i></i><i></i><i></i></div><img src="img/gilded-cleaning-website-design-calne.jpg" alt="Home and commercial cleaning website for Gilded in Calne, designed by Eze Digital" loading="lazy" width="1100" height="688"/></div><h3>Gilded</h3><span>Home &amp; commercial cleaning</span></a>
+<a class="wc-item" href="work/marathon-wiltshire/"><div class="wc-frame"><div class="wc-bar"><i></i><i></i><i></i></div><img src="img/marathon-wiltshire-delivery-website-calne.jpg" alt="Local delivery website for Marathon Wiltshire, designed by Eze Digital" loading="lazy" width="1100" height="688"/></div><h3>Marathon Wiltshire</h3><span>Local deliveries</span></a>
+</div></div>
 </section>
 
 <section class="box">
@@ -191,7 +198,7 @@ textarea { min-height: 110px; resize: vertical; }
 <div id="footer-placeholder"></div><script>fetch('footer.html')
  .then(response => { if (!response.ok) throw new Error('Footer unavailable'); return response.text(); })
  .then(html => { const host = document.getElementById('footer-placeholder'); if (host) host.innerHTML = html; })
- .catch(error => console.error('Footer load error:', error));</script><script src="nav.js?v=5"></script><script>(() => {
+ .catch(error => console.error('Footer load error:', error));</script><script src="nav.js?v=5"></script><script src="work-carousel.js?v=1"></script><script>(() => {
  const form = document.getElementById('preview-form');
  const message = document.getElementById('thankYouMsg');
  if (!form || !message) return;

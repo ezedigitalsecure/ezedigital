@@ -81,7 +81,8 @@ body{background:#fff}
 .latest-title{color:#0B0826;flex:0 1 auto}
 .latest-more{color:#0B0826;text-decoration:underline}
 @media(max-width:900px){.hero-box{grid-template-columns:1fr}.hero-text{padding:3rem 0 1rem}.hero-box h1{font-size:2.4rem;letter-spacing:-.5px}.hero-photo img{max-width:300px}}
-</style><link href="site-fixes.css?v=3" rel="stylesheet"/><link href="site-header.css?v=3" rel="stylesheet"/></head> <body> <div class="static-canvas"></div> <header><div id="nav-container"></div></header> <div class="page-content"> <div class="hero-box">
+</style><link href="site-fixes.css?v=3" rel="stylesheet"/><link href="site-header.css?v=3" rel="stylesheet"/><link rel="stylesheet" href="work-carousel.css?v=1"/>
+</head> <body> <div class="static-canvas"></div> <header><div id="nav-container"></div></header> <div class="page-content"> <div class="hero-box">
 <div class="hero-text">
 <p class="hero-eyebrow">Based in Wiltshire · Working across the UK</p>
 <h1>Look brilliant online. <span class="hl">Stay safe</span> <b>behind the scenes.</b></h1>
@@ -117,11 +118,12 @@ body{background:#fff}
 <p class="home-kicker">Recent work</p>
 <h2>Websites built for <b>local businesses.</b></h2>
 <p class="home-lead">Each one designed from scratch around the business, its customers and how it wins work.</p>
-<div class="work-grid">
-<a class="work" href="work/charlie-king/"><div class="frame"><div class="bar"><i></i><i></i><i></i></div><img src="img/charlie-king-gardening-website-calne.jpg" alt="Gardening and odd jobs website for Charlie King in Calne, designed by Eze Digital" loading="lazy" width="1100" height="688"/></div><h3>Charlie King</h3><span>Gardening &amp; outdoor work</span></a>
-<a class="work" href="work/gilded/"><div class="frame"><div class="bar"><i></i><i></i><i></i></div><img src="img/gilded-cleaning-website-design-calne.jpg" alt="Home and commercial cleaning website for Gilded in Calne, designed by Eze Digital" loading="lazy" width="1100" height="688"/></div><h3>Gilded</h3><span>Home &amp; commercial cleaning</span></a>
-<a class="work" href="work/marathon-wiltshire/"><div class="frame"><div class="bar"><i></i><i></i><i></i></div><img src="img/marathon-wiltshire-delivery-website-calne.jpg" alt="Local delivery website for Marathon Wiltshire, designed by Eze Digital" loading="lazy" width="1100" height="688"/></div><h3>Marathon Wiltshire</h3><span>Local deliveries</span></a>
-</div>
+<div class="wc" aria-roledescription="carousel" aria-label="Example websites"><div class="wc-stage">
+<a class="wc-item" href="work/charlie-king/"><div class="wc-frame"><div class="wc-bar"><i></i><i></i><i></i></div><img src="img/charlie-king-gardening-website-calne.jpg" alt="Gardening and odd jobs website for Charlie King in Calne, designed by Eze Digital" loading="lazy" width="1100" height="688"/></div><h3>Charlie King</h3><span>Gardening &amp; outdoor work</span></a>
+<a class="wc-item" href="https://belleandbeauaesthetic.com/" target="_blank" rel="noopener"><div class="wc-frame"><div class="wc-bar"><i></i><i></i><i></i></div><img src="img/belle-and-beau-aesthetics-website-calne.jpg" alt="Aesthetics clinic and training academy website for Belle &amp; Beau Aesthetic in Calne, designed by Eze Digital" loading="lazy" width="1100" height="688"/></div><h3>Belle &amp; Beau Aesthetic</h3><span>Aesthetics clinic &amp; academy</span></a>
+<a class="wc-item" href="work/gilded/"><div class="wc-frame"><div class="wc-bar"><i></i><i></i><i></i></div><img src="img/gilded-cleaning-website-design-calne.jpg" alt="Home and commercial cleaning website for Gilded in Calne, designed by Eze Digital" loading="lazy" width="1100" height="688"/></div><h3>Gilded</h3><span>Home &amp; commercial cleaning</span></a>
+<a class="wc-item" href="work/marathon-wiltshire/"><div class="wc-frame"><div class="wc-bar"><i></i><i></i><i></i></div><img src="img/marathon-wiltshire-delivery-website-calne.jpg" alt="Local delivery website for Marathon Wiltshire, designed by Eze Digital" loading="lazy" width="1100" height="688"/></div><h3>Marathon Wiltshire</h3><span>Local deliveries</span></a>
+</div></div>
 <div class="home-center"><a class="btn btn-dark" href="websites.html">See website packages</a></div>
 </div>
 </section>
@@ -144,4 +146,4 @@ body{background:#fff}
 </section>   <div id="footer-placeholder"></div><script>fetch('footer.html')
  .then(response => { if (!response.ok) throw new Error('Footer unavailable'); return response.text(); })
  .then(html => { const host = document.getElementById('footer-placeholder'); if (host) host.innerHTML = html; })
- .catch(error => console.error('Footer load error:', error));</script><script src="nav.js?v=5"></script></body> </html>
+ .catch(error => console.error('Footer load error:', error));</script><script src="nav.js?v=5"></script><script src="work-carousel.js?v=1"></script></body> </html>
