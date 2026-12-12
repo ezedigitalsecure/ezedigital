@@ -10,6 +10,7 @@
     ['about.html', 'About'],
     ['services.html', 'Services'],
     ['websites.html', 'Websites'],
+    ['website-check.html', 'Free Website Check'],
     ['academy.html', 'Academy'],
     ['blog.html', 'Blog'],
     ['free-guide.html', 'Free Guide'],
