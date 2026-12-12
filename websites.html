@@ -48,6 +48,11 @@ p { line-height: 1.7; }
 .ticks { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem 1.6rem; margin-top: 1.6rem; padding-top: 1.2rem; border-top: 1px solid rgba(0, 184, 187, 0.2); }
 .ticks li::before, .plan li::before { content: "✓"; color: #00E6E9; font-weight: 700; margin-right: 0.5rem; }
 .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; margin-top: 1.4rem; }
+.how { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 2rem; align-items: center; }
+.how .steps { grid-template-columns: 1fr; }
+.how-photo { margin: 0; }
+.how-photo img { width: 100%; height: auto; display: block; border-radius: 14px; border: 1px solid rgba(0, 184, 187, 0.3); box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45); }
+.how-photo figcaption { font-size: 0.9rem; opacity: 0.75; margin-top: 0.6rem; text-align: center; }
 .step { background: rgba(0, 230, 233, 0.05); border: 1px solid rgba(0, 184, 187, 0.2); border-radius: 12px; padding: 1.4rem; }
 .step .num { display: inline-flex; width: 34px; height: 34px; border-radius: 50%; align-items: center; justify-content: center; background: #00E6E9; color: #0B0826; font-weight: 800; margin-bottom: 0.8rem; }
 .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; margin-top: 1.4rem; }
@@ -82,6 +87,8 @@ textarea { min-height: 110px; resize: vertical; }
 @media (max-width: 860px) {
   h1 { font-size: 2rem; }
   .steps, .plans, .addons, form { grid-template-columns: 1fr; }
+  .how { grid-template-columns: 1fr; }
+  .how-photo { max-width: 360px; margin: 0 auto; }
   .plan.featured { margin-top: 0.6rem; }
   .box { padding: 1.5rem 1.2rem; }
 }
@@ -109,11 +116,16 @@ textarea { min-height: 110px; resize: vertical; }
 </section>
 
 <section class="box">
+<div class="how">
+<figure class="how-photo"><img src="img/nicki-king-building-websites-calne-wiltshire.webp" alt="Nicki King of Eze Digital at her laptop in her Calne garden office, reviewing a website" width="880" height="1100" loading="lazy" decoding="async"/><figcaption>Built by me, in my garden office in Calne</figcaption></figure>
+<div>
 <h2>How it works</h2>
 <div class="steps">
 <div class="step"><span class="num">1</span><h3>Tell me about your business</h3><p>Fill in the short form below. It takes two minutes.</p></div>
 <div class="step"><span class="num">2</span><h3>I design your homepage</h3><p>Within a few working days, you get a link to see your new homepage, free.</p></div>
 <div class="step"><span class="num">3</span><h3>Love it? We go live</h3><p>Choose how you'd like to pay, and I'll build the rest of your site and launch it.</p></div>
+</div>
+</div>
 </div>
 </section>
 
