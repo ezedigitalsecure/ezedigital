@@ -6,7 +6,7 @@ Only the latest code on the `main` branch is officially supported.
 ## Reporting a Vulnerability
 If you discover a security vulnerability, please report it responsibly — do NOT disclose it publicly until we have addressed it.
 
-📧 **Email: security@ezedigital.co.uk**
+📧 **Email: secure@ezedigital.co.uk**
 
 - You will receive an acknowledgement within **48 hours**.
 - We will provide a timeline for resolution and keep you updated.
@@ -28,4 +28,4 @@ If you discover a security vulnerability, please report it responsibly — do NO
 - Do not access or alter other users' data without permission.
 
 ---
-Last updated: 6 September 2026
+Last updated: 12 December 2026

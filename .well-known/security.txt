@@ -1,0 +1,5 @@
+Contact: mailto:secure@ezedigital.co.uk
+Expires: 2027-12-01T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://ezedigital.co.uk/.well-known/security.txt
+Policy: https://github.com/ezedigitalsecure/ezedigital/blob/main/SECURITY.md
