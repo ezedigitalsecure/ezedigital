@@ -1,0 +1,3 @@
+# Publish the .well-known folder (security.txt), which GitHub Pages skips by default
+include:
+  - .well-known

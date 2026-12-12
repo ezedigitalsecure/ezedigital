@@ -516,7 +516,7 @@
                 level: 'Half Day · 3 Hours',
                 desc: 'Practical, plain-English training for all staff — spot phishing, protect accounts, handle data safely and report incidents.',
                 meta: ['Half Day', '3 Hours', 'From £295'],
-                password: 'EzeCyber26!',
+                passwordHash: 'beec5a9719acdff3f4b8320a16068443e8ba17647577111dd657982fe1291e56',
                 files: [
                     { label: '📄 Course Manual', url: '#' },
                     { label: '📊 Presentation Slides', url: '#' },
@@ -529,7 +529,7 @@
                 level: 'One Day · 6 Hours',
                 desc: 'Legal obligations, consent, subject access requests and practical data security — with template resources and post-session support.',
                 meta: ['One Day', '6 Hours', 'From £495'],
-                password: 'EzeGDPR26!',
+                passwordHash: '6ffa78a35ee83a5b1f1a8adf5da0dd35d84dde3f291066f3a0f1cecd0d0c0353',
                 files: [
                     { label: '📄 Course Manual', url: '#' },
                     { label: '📊 Presentation Slides', url: '#' },
@@ -542,7 +542,7 @@
                 level: 'Two Days · 12 Hours',
                 desc: 'Network hardening, secure remote access, monitoring and building a security-first culture — for IT teams and leaders.',
                 meta: ['Two Days', '12 Hours', 'From £895'],
-                password: 'EzeSecure26!',
+                passwordHash: '1449f772ed9121d56ed5752be104d36f942c0f7532d754d537b74ef9ad1b5630',
                 files: [
                     { label: '📄 Course Manual', url: '#' },
                     { label: '📊 Presentation Slides', url: '#' },
@@ -555,7 +555,7 @@
                 level: 'Custom · CPD accreditation in progress',
                 desc: 'Custom content built around your organisation — your policies, your risks, your scenarios. Access materials from your tailored session here.',
                 meta: ['Custom', 'CPD accreditation in progress', 'From £595/day'],
-                password: 'EzeBespoke26!',
+                passwordHash: '1fb3cf11aad96126f983d6c5bcdcb6a53a14b2c10aef84a39e862604d6645b02',
                 files: [
                     { label: '📄 Course Manual', url: '#' },
                     { label: '📊 Custom Presentation', url: '#' },
@@ -574,8 +574,15 @@
         function setUnlocked(slug) {
             try { sessionStorage.setItem(STORAGE_PREFIX + slug, '1'); } catch (e) {}
         }
+        // Passwords are stored only as salted SHA-256 hashes, never as plain text.
         function verifyPassword(input, course) {
-            return input.trim() === course.password;
+            var data = new TextEncoder().encode('ezedigital-portal:' + input.trim());
+            return crypto.subtle.digest('SHA-256', data).then(function (buf) {
+                var hex = Array.prototype.map.call(new Uint8Array(buf), function (b) {
+                    return ('0' + b.toString(16)).slice(-2);
+                }).join('');
+                return hex === course.passwordHash;
+            }).catch(function () { return false; });
         }
 
         var grid = document.getElementById('coursesGrid');
@@ -650,8 +657,7 @@
             pwSubmit.textContent = 'Verifying…';
             modalError.classList.remove('show');
 
-            setTimeout(function () {
-                var ok = verifyPassword(pwInput.value, course);
+            setTimeout(function () { verifyPassword(pwInput.value, course).then(function (ok) {
                 submitting = false;
                 pwSubmit.textContent = 'Unlock Course';
                 if (ok) {
@@ -670,7 +676,7 @@
                     modalError.classList.add('show');
                     pwInput.select();
                 }
-            }, 400);
+            }); }, 400);
         }
 
         pwSubmit.addEventListener('click', doSubmit);
