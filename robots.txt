@@ -1,7 +1,8 @@
 User-agent: *
+Allow: /
 Disallow: /client-portal.html
 Disallow: /student-portal.html
 Disallow: /downloads/
+Disallow: /media/
 
 Sitemap: https://ezedigital.co.uk/sitemap.xml
-Disallow: /media/
