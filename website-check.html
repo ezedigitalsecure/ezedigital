@@ -7,7 +7,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Free Website Check: Security + Google &amp; AI Visibility | Eze Digital, Wiltshire</title>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Free Website Check", "serviceType": "Website security and visibility check", "provider": {"@id": "https://ezedigital.co.uk/#business"}, "areaServed": ["Calne", "Chippenham", "Swindon", "Wiltshire", "United Kingdom"], "description": "A free, non-intrusive check of a small business website's security and its visibility on Google and AI tools, with a plain-English summary.", "offers": [{"@type": "Offer", "name": "Free Website Check", "price": "0", "priceCurrency": "GBP"}, {"@type": "Offer", "name": "Safer & Seen Website Fix", "price": "395", "priceCurrency": "GBP", "description": "From £395, one-off, for a small website"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Free Website Check", "serviceType": "Website security and visibility check", "provider": {"@id": "https://ezedigital.co.uk/#business"}, "areaServed": ["Calne", "Chippenham", "Swindon", "Wiltshire", "United Kingdom"], "description": "A free, non-intrusive check of a small business website's security and its visibility on Google and AI tools, with a plain-English summary.", "offers": [{"@type": "Offer", "name": "Free Website Check", "price": "0", "priceCurrency": "GBP"}, {"@type": "Offer", "name": "Safer & Seen Website Fix", "price": "495", "priceCurrency": "GBP", "description": "From £495, one-off, for a small website of up to about 10 pages"}]}</script>
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="Eze Digital"/>
 <meta property="og:title" content="Free Website Check: safer and easier to find"/>
@@ -116,6 +116,7 @@
         .steps { counter-reset:s; list-style:none; padding:0; margin:0; }
         .steps li { counter-increment:s; color:#CDEFF0; line-height:1.65; padding-left:2.6rem; position:relative; margin-bottom:1rem; }
         .steps li::before { content:counter(s); position:absolute; left:0; top:0; width:1.8rem; height:1.8rem; border-radius:50%; background:#00B8BB; color:#001418; font-weight:700; display:grid; place-items:center; }
+        .note { font-size:0.92rem; color:#A9D8DA; margin-top:0.9rem; }
         .offers { display:grid; grid-template-columns:1fr 1fr; gap:1.2rem; }
         .offer { border:1px solid rgba(0,184,187,0.35); border-radius:12px; padding:1.4rem; }
         .offer p { color:#CDEFF0; line-height:1.6; margin-bottom:0.8rem; }
@@ -181,9 +182,21 @@
 <div class="panel">
 <h2>If you'd like a hand afterwards</h2>
 <div class="offers">
-<div class="offer"><h3>Safer &amp; Seen Website Fix</h3><p>I fix what I find: security settings, Google and AI visibility, Google Search Console set-up, and a clear before-and-after report.</p><div class="price">from £395<small>one-off, for a small website</small></div></div>
+<div class="offer"><h3>Safer &amp; Seen Website Fix</h3><p>I fix what I find: security settings, Google and AI visibility, Google Search Console set-up, and a clear before-and-after report.</p><div class="price">from £495<small>one-off, for a small website (up to about 10 pages)</small></div><p class="note"><strong>Founding clients:</strong> my first 5 Safer &amp; Seen clients pay £395, in return for a review and a before-and-after I can share.</p></div>
 <div class="offer"><h3>Cyber Health Check</h3><p>Want to check your whole business, not just your website? I look at your email, passwords, devices and backups too.</p><div class="price">£99<small><a href="services.html#cyber">see what's included</a></small></div></div>
 </div>
+<p class="note">Bigger website, or one that's too old to fix? I'll give you a clear quote after your free check. Sometimes a <a href="websites.html">new Eze Digital website, from £395</a>, is better value, with all of this built in.</p>
+</div>
+
+<div class="panel">
+<h2>Together, we can make more Wiltshire businesses safer and more profitable</h2>
+<p>Know a business owner who needs this? Give £50, get £50.</p>
+<ul class="ticks">
+<li>Your friend gets £50 off their Safer &amp; Seen Website Fix.</li>
+<li>You get £50, as cash or as credit towards anything from Eze Digital.</li>
+<li>Just ask them to put your name in the "Who referred you?" box below.</li>
+</ul>
+<p class="note">Paid once your friend's fix is paid in full. One offer per fix: it can't be added to the founding-client price.</p>
 </div>
 
 <div class="panel">
@@ -202,6 +215,7 @@
 <label>Business name<input type="text" name="business" autocomplete="organization"/></label>
 <label>Website address<input type="url" name="website" placeholder="https://" required/></label>
 <label>Phone (optional)<input type="tel" name="phone" autocomplete="tel"/></label>
+<label>Who referred you? (optional)<input type="text" name="referred_by"/></label>
 <label class="consent"><input type="checkbox" name="permission" value="Yes, I own or manage this website and give permission" required/><span>I own or manage this website, and I give Eze Digital permission to carry out a non-intrusive check of it.</span></label>
 <button type="submit">Request my free check</button>
 <p class="small">Your details are only used to send you your check. See my <a href="privacy.html">privacy policy</a>.</p>
