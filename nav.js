@@ -19,7 +19,13 @@
     ['contact.html', 'Contact', 'nav-cta']
   ];
 
-  const ticker = `<div class="ticker" role="region" aria-label="Latest from Eze Digital"><div class="ticker-label"><span class="ticker-dot" aria-hidden="true"></span><span class="txt">Latest</span></div><div class="ticker-stage"><a href="free-guide.html"><b>Free guide</b> Could your business get its files back? <span class="go">Get the 5-Minute Backup Check →</span></a><a href="services.html"><b>£99</b> Cyber Health Check: know where you stand, in plain English <span class="go">Find out more →</span></a><a href="blog-gdpr-fines-small-businesses.html"><b>New blog</b> GDPR: the fines that actually catch small businesses out <span class="go">Read →</span></a><a href="websites.html"><b>Free</b> See your new homepage before you pay a penny <span class="go">Get my preview →</span></a><a href="academy.html"><b>Academy</b> Practical cyber training for you and your team <span class="go">See courses →</span></a></div></div>`;
+  // Christmas: festive label until 3 Jan 2027, then back to normal automatically
+  const xmas = new Date() < new Date('2027-01-03T00:00:00');
+  const label = xmas
+    ? '<div class="ticker-label xmas"><span class="ticker-bell" aria-hidden="true">🔔</span><span class="txt">Merry Christmas</span></div>'
+    : '<div class="ticker-label"><span class="ticker-dot" aria-hidden="true"></span><span class="txt">Latest</span></div>';
+  if (!xmas) document.querySelectorAll('.xmas-only').forEach(el => el.remove());
+  const ticker = `<div class="ticker" role="region" aria-label="Latest from Eze Digital">${label}<div class="ticker-stage"><a href="free-guide.html"><b>Free guide</b> Could your business get its files back? <span class="go">Get the 5-Minute Backup Check →</span></a><a href="services.html"><b>£99</b> Cyber Health Check: know where you stand, in plain English <span class="go">Find out more →</span></a><a href="blog-gdpr-fines-small-businesses.html"><b>New blog</b> GDPR: the fines that actually catch small businesses out <span class="go">Read →</span></a><a href="websites.html"><b>Free</b> See your new homepage before you pay a penny <span class="go">Get my preview →</span></a><a href="academy.html"><b>Academy</b> Practical cyber training for you and your team <span class="go">See courses →</span></a></div></div>`;
 
   const current = location.pathname.split('/').pop() || 'index.html';
   const navLinks = links.map(([href, label, cls]) => {
