@@ -52,7 +52,7 @@ header:has(> #nav-container) { display: none !important; }
 
 /* CHRISTMAS (auto-off 3 Jan 2027 via nav.js) */
 .ticker-label.xmas .txt { background: linear-gradient(90deg, #FFFFFF 0%, #FFD86B 45%, #FFFFFF 55%, #FFFFFF 100%); background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: xmas-shimmer 4s ease-in-out infinite; }
-.ticker-bell { display: inline-block; font-size: 1rem; transform-origin: 50% 10%; animation: xmas-ring 5s ease-in-out infinite; filter: drop-shadow(0 0 6px rgba(255, 216, 107, 0.6)); }
+.ticker-bell { display: inline-flex; line-height: 0; transform-origin: 50% 10%; animation: xmas-ring 5s ease-in-out infinite; filter: drop-shadow(0 0 6px rgba(255, 216, 107, 0.6)); }
 @keyframes xmas-shimmer { 0%, 100% { background-position: 100% 0; } 50% { background-position: 0 0; } }
 @keyframes xmas-ring { 0%, 70%, 100% { transform: rotate(0); } 75% { transform: rotate(14deg); } 80% { transform: rotate(-12deg); } 85% { transform: rotate(8deg); } 90% { transform: rotate(-4deg); } }
 @media (prefers-reduced-motion: reduce) { .ticker-bell, .ticker-label.xmas .txt { animation: none; } .ticker-label.xmas .txt { color: #FFFFFF; } }
