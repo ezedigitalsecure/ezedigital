@@ -38,6 +38,7 @@ a{color:inherit}
 .hero h1{font-size:3.4rem;line-height:1.05;font-weight:300;letter-spacing:-1px;margin-bottom:1.2rem}
 .hero h1 b{font-weight:700;color:#00E6E9}
 .hero p{font-size:1.2rem;color:#CFF6F7;max-width:560px;margin-bottom:2rem;line-height:1.6}
+.hero picture{justify-self:end;display:block;width:100%;max-width:400px}
 .hero img{width:100%;max-width:400px;height:auto;justify-self:end;display:block}
 .hero-text{padding-bottom:4.5rem}
 .btn{display:inline-block;padding:.95rem 1.9rem;border-radius:40px;font-weight:700;text-decoration:none;font-size:1rem;transition:all .2s ease}
@@ -95,8 +96,9 @@ a{color:inherit}
 .doc div{display:flex;align-items:center;gap:.9rem;padding:.9rem 1rem;border-radius:12px;background:#F4F6FA;font-weight:600}
 .doc div span{width:26px;height:26px;border-radius:50%;background:#00E6E9;display:grid;place-items:center;font-size:.85rem;color:#0B0826;font-weight:900;flex:0 0 auto}
 .train{border-radius:18px;overflow:hidden;background:linear-gradient(160deg,#0B0826,#2A1F6B);box-shadow:0 30px 70px rgba(11,8,38,.22);position:relative;min-height:420px}
-.train img{position:absolute;bottom:0;right:10px;width:62%;height:auto}
-.train .t{position:relative;padding:2.2rem;color:#fff;max-width:55%}
+.train img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 30%}
+.train:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,rgba(11,8,38,.92) 0%,rgba(42,31,107,.75) 38%,rgba(42,31,107,0) 65%)}
+.train .t{position:relative;z-index:1;padding:2.2rem;color:#fff;max-width:55%}
 .train .t b{display:block;font-size:2.6rem;color:#00E6E9;line-height:1}
 .train .t span{font-size:.95rem;color:#CFF6F7}
 .cta{background:#0B0826;color:#fff;padding:5.5rem 0;text-align:center;position:relative;overflow:hidden}
@@ -116,7 +118,7 @@ a{color:inherit}
  .svc.flip .visual{order:0}
  .svc h2{font-size:1.9rem}
  .float-tag{left:10px}
- .train .t{max-width:100%}.train img{width:55%}
+ .train .t{max-width:100%}
 }
 </style>
 <link href="site-fixes.css?v=3" rel="stylesheet"/><link href="site-header.css?v=3" rel="stylesheet"/></head>
@@ -129,7 +131,7 @@ a{color:inherit}
 <p>Websites, booking systems, cyber security checks and GDPR help for small businesses in Wiltshire and across the UK. Plain English, fair prices, and one person you can actually talk to.</p>
 <div class="btns"><a class="btn btn-fill" href="websites.html#preview">Get a free homepage preview</a><a class="btn btn-line" href="contact.html">Talk to Nicki</a></div>
 </div>
-<img src="nicki-king-web-designer-calne-wiltshire.webp" alt="Nicki King, founder of Eze Digital, offering secure websites and cyber security checks in Wiltshire" width="655" height="760" fetchpriority="high"/>
+<picture><source srcset="nicki-king-eze-digital-founder-wiltshire.webp" type="image/webp"/><img src="nicki-king-eze-digital-founder-wiltshire.png" alt="Nicki King, founder of Eze Digital, offering secure websites and cyber security checks in Wiltshire" width="800" height="928" fetchpriority="high"/></picture>
 </div></section>
 <nav class="jump" aria-label="Services on this page"><div class="wrap">
 <a href="#websites">Websites</a><a href="#booking">Booking systems</a><a href="#cyber">Cyber Health Check</a><a href="#gdpr">ICO &amp; GDPR</a><a href="#training">Training</a>
@@ -191,7 +193,7 @@ a{color:inherit}
 </div></section>
 
 <section class="svc alt" id="training"><div class="wrap">
-<div class="visual"><div class="train"><div class="t"><b>28 years</b><span>training and inspiring people</span></div><img src="nicki-king-web-designer-calne-wiltshire.webp" alt="Nicki King, cyber security and GDPR trainer at Eze Digital, Wiltshire" loading="lazy" width="655" height="760"/></div></div>
+<div class="visual"><div class="train"><div class="t"><b>28 years</b><span>training and inspiring people</span></div><img src="img/nicki-king-cyber-security-training-wiltshire.webp" alt="Nicki King of Eze Digital writing on a whiteboard while planning cyber security training in Wiltshire" loading="lazy" width="1200" height="960"/></div></div>
 <div>
 <p class="kicker">Training</p>
 <h2>Cyber security training <b>your team will remember.</b></h2>
