@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self' https://formspree.io; form-action 'self' https://formspree.io; frame-src 'none'; object-src 'none'; base-uri 'self'; upgrade-insecure-requests"/>
+<meta name="referrer" content="strict-origin-when-cross-origin"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>GDPR for small businesses: the fines that actually catch you out | Eze Digital Blog</title>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "GDPR for small businesses: the fines that actually catch you out", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "author": {"@type": "Person", "name": "Nicki King", "jobTitle": "Founder & Business Director"}, "publisher": {"@type": "Organization", "name": "Eze Digital Ltd", "logo": {"@type": "ImageObject", "url": "https://ezedigital.co.uk/logo.png"}}, "image": "https://ezedigital.co.uk/eze-digital-website-design-cyber-security-wiltshire.jpg", "mainEntityOfPage": "https://ezedigital.co.uk/blog-gdpr-fines-small-businesses.html"}</script>
+<meta property="og:type" content="article"/>
+<meta property="og:site_name" content="Eze Digital"/>
+<meta property="og:title" content="GDPR for small businesses: the fines that actually catch you out"/>
+<meta property="og:description" content="The £52 fee most people miss, marketing texts, customer details on your phone, cookies and old logins. Plain-English GDPR for small businesses, from Nicki at Eze Digital, Wiltshire."/>
+<meta property="og:url" content="https://ezedigital.co.uk/blog-gdpr-fines-small-businesses.html"/>
+<meta property="og:image" content="https://ezedigital.co.uk/eze-digital-website-design-cyber-security-wiltshire.jpg"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:locale" content="en_GB"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<link rel="icon" href="favicon.ico" sizes="any"/>
+<link rel="icon" type="image/png" href="favicon-192.png"/>
+<link rel="apple-touch-icon" href="apple-touch-icon.png"/>
+<meta name="theme-color" content="#0B0826"/>
+<link rel="canonical" href="https://ezedigital.co.uk/blog-gdpr-fines-small-businesses.html"/>
+<meta name="description" content="The £52 fee most people miss, marketing texts, customer details on your phone, cookies and old logins. Plain-English GDPR for small businesses, from Nicki at Eze Digital, Wiltshire."/>
+<meta content="DENY" http-equiv="X-Frame-Options"/>
+<meta content="geolocation=(), microphone=(), camera=()" http-equiv="Permissions-Policy"/>
+<link href="footerstyles.css?v=12" rel="stylesheet"/>
+<style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        html, body { min-height: 100%; margin: 0; padding: 0; }
+
+        /* BACKGROUND */
+        .static-canvas {
+            position: fixed; top: 0; left: 0;
+            width: 100%; height: 100vh; z-index: 1;
+            background: url('eze-digital-secure-websites-background.png') no-repeat center center,
+                        linear-gradient(180deg, #001418 0%, #00222a 45%, #001115 100%);
+            background-size: cover;
+        }
+
+        /* HEADER — consistent across all pages */
+        header {
+            position: absolute; top: 0; right: 0;
+            padding: 1.5rem 2.5rem; z-index: 100;
+        }
+
+        /* HAMBURGER STYLES — keep (nav.js injects the HTML) */
+        .menu-wrapper { position: relative; }
+        .hamburger-circle {
+            width: 52px; height: 52px; border-radius: 50%;
+            background: rgba(0, 12, 14, 0.75);
+            border: 1px solid rgba(0, 184, 187, 0.25);
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer;
+        }
+        .hamburger { display: flex; flex-direction: column; gap: 5px; pointer-events: none; }
+        .hamburger span {
+            width: 26px; height: 3px;
+            background: linear-gradient(90deg, #00B8BB, #00E6E9);
+            border-radius: 2px;
+            box-shadow: 0 0 6px rgba(0, 184, 187, 0.4);
+        }
+        .hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(6px, 6px); }
+        .hamburger.open span:nth-child(2) { opacity: 0; }
+        .hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(6px, -6px); }
+        .dropdown-menu {
+            position: absolute; top: 62px; right: 0;
+            background: rgba(0, 24, 28, 0.96);
+            border: 1px solid rgba(0, 184, 187, 0.35);
+            border-radius: 0 0 12px 12px;
+            min-width: 220px; display: none; flex-direction: column;
+        }
+        .dropdown-menu.open { display: flex; }
+        .dropdown-link {
+            color: #00E6E9; font-weight: bold;
+            padding: 1rem 1.5rem; text-decoration: none;
+            border-bottom: 1px solid rgba(0, 184, 187, 0.1);
+        }
+        .dropdown-link:hover, .dropdown-link.active { color: #66F0F3; }
+
+        /* PAGE CONTENT */
+        .scrollable-pages { position: relative; z-index: 50; min-height: 100vh; padding-bottom: 3rem; }
+        .page-wrapper { padding: 6rem 2rem 0; max-width: 820px; margin: 0 auto; }
+        .panel { background: rgba(0, 12, 14, 0.88); border: 1px solid rgba(0, 184, 187, 0.25); border-radius: 14px; padding: 2rem 2.2rem; margin-bottom: 1.5rem; }
+        .kicker { color:#66F0F3; font-size:0.8rem; letter-spacing:2px; text-transform:uppercase; font-weight:700; margin-bottom:0.6rem; }
+        h1 { color:#00E6E9; font-size:2.2rem; line-height:1.2; margin-bottom:0.6rem; font-weight:600; }
+        .lede { color:#99E6E8; font-size:1.1rem; line-height:1.6; }
+        .meta { color:#6fb8ba; font-size:0.9rem; margin-top:0.8rem; }
+        .post-card { display:block; text-decoration:none; transition: border-color .2s ease; }
+        .post-card:hover, .post-card:focus { border-color:#00E6E9; }
+        .post-card h2 { color:#00E6E9; font-size:1.45rem; line-height:1.3; margin-bottom:0.5rem; }
+        .post-card p { color:#B2F0F2; line-height:1.65; }
+        .read-more { color:#66F0F3; font-weight:700; margin-top:0.9rem; display:inline-block; }
+        .guide-banner { background: linear-gradient(90deg, #00E6E9, #00B8BB); color:#001418; border-radius:14px; padding:1.5rem 1.8rem; margin-bottom:1.5rem; display:flex; gap:1.2rem; align-items:center; justify-content:space-between; flex-wrap:wrap; }
+        .guide-banner strong { font-size:1.15rem; display:block; margin-bottom:0.2rem; }
+        .guide-banner a { background:#001418; color:#00E6E9; padding:0.75rem 1.6rem; border-radius:28px; font-weight:700; text-decoration:none; white-space:nowrap; }
+        article h2 { color:#00E6E9; font-size:1.4rem; margin:1.8rem 0 0.7rem; }
+        article p, article li { color:#CDEFF0; line-height:1.75; font-size:1.05rem; }
+        article p { margin-bottom:1rem; }
+        article ul { margin:0 0 1rem 1.3rem; }
+        article li { margin-bottom:0.4rem; }
+        article a { color:#66F0F3; }
+        .highlight { border-left:4px solid #00B8BB; background: rgba(0,184,187,0.08); padding:1rem 1.2rem; border-radius:0 8px 8px 0; margin:1.2rem 0; }
+        .highlight p { margin:0; }
+        .sources { font-size:0.9rem !important; color:#8fcfd1 !important; }
+        .back { color:#66F0F3; text-decoration:none; font-weight:700; display:inline-block; margin-bottom:1rem; }
+        #footer-placeholder { position: relative; z-index: 60; width: 100%; margin: 0; padding: 2rem 0 0; }
+        @media (max-width: 768px) { header { padding: 1rem 1.2rem; } .page-wrapper { padding: 5rem 1.2rem 0; } .panel { padding: 1.5rem 1.3rem; } h1 { font-size:1.75rem; } }
+    </style>
+<link href="site-fixes.css?v=3" rel="stylesheet"/><link href="site-header.css?v=3" rel="stylesheet"/></head>
+<body>
+<div class="static-canvas"></div>
+<header><div id="nav-container"></div></header>
+<div class="scrollable-pages">
+<div class="page-wrapper">
+<a class="back" href="blog.html">← All posts</a>
+<div class="panel">
+<div class="kicker">GDPR · 20 December 2026 · 5 min read</div>
+<h1>GDPR for small businesses: the fines that actually catch you out (and the £52 one most people miss)</h1>
+<p class="meta">By Nicki King, Founder, Eze Digital</p>
+</div>
+<div class="panel"><article>
+<p>Say "GDPR" to most small business owners and you'll get one of two reactions: a glazed look, or a vague worry about million-pound fines. Neither helps.</p>
+<p>Here's the honest version. You're very unlikely to be fined millions. The headline fines go to big companies that lose huge amounts of data. But there are smaller, very real costs that catch out sole traders, trades, salons, cafés and shops every year, and most of them take minutes to avoid.</p>
+
+<h2>First, what changed in 2026</h2>
+<p>On 30 September 2026, the UK's data protection regulator was restructured. The Information Commissioner's Office became the <strong>Information Commission</strong>. It still calls itself the ICO, and its powers haven't changed.</p>
+<p>The bigger change for small businesses came from the same law, the Data (Use and Access) Act 2025. The maximum fine for breaking the rules on marketing texts, emails and calls used to be £500,000. It's now <strong>£17.5 million or 4% of turnover</strong>, the same as a serious GDPR breach. You won't get that fine, but it shows how seriously the ICO takes spam.</p>
+
+<h2>1. The £52 fee you didn't know you had to pay</h2>
+<p>Almost every business that keeps customer details on a computer or phone has to pay an annual data protection fee to the ICO. That includes sole traders. For most small businesses it's the lowest tier, currently £52 a year.</p>
+<p>Not paying is breaking the law, and the ICO sends fixed penalties for it: from £400 for the smallest businesses, rising into the thousands for bigger ones. It's the easiest fine to avoid, and one of the most common.</p>
+<div class="highlight"><p><strong>The fix:</strong> search for your business on the ICO's register of fee payers. If you've set up a limited company, the company needs its own registration, even if you were already registered as a sole trader.</p></div>
+
+<h2>2. That "special offer" text to everyone in your phone</h2>
+<p>Sending marketing texts or emails? You generally need people's permission first. The exception is existing customers who bought from you and were given a clear chance to say no to marketing at the time. Every message also needs an easy way to unsubscribe.</p>
+<p>A WhatsApp broadcast or a mass email to every number and address you've ever collected is where most small businesses slip up, usually without realising.</p>
+<div class="highlight"><p><strong>The fix:</strong> keep a simple list of who agreed to marketing, add an unsubscribe line to every message, and take people off straight away when they ask.</p></div>
+
+<h2>3. Customer details living on your personal phone</h2>
+<p>Customer numbers in your personal contacts, job photos in your camera roll, addresses in a WhatsApp chat, a paper diary in the van. It's how most small businesses run, and it's fine until the phone is lost or the diary goes missing.</p>
+<p>At that point it's a data breach. If it puts people at risk, you're expected to report it to the ICO within 72 hours.</p>
+<div class="highlight"><p><strong>The fix:</strong> lock your phone with a PIN or face ID, switch on "find my phone", keep customer records in one secure place (not spread across apps), and know what you'd do if a device went missing.</p></div>
+
+<h2>4. Your website: forms, privacy and cookies</h2>
+<p>If your website has a contact form, it's collecting personal information, so it needs a privacy policy that tells people what you do with it. And if your site uses tracking cookies (Google Analytics, a Facebook pixel), visitors should be able to say no before those cookies run. Cookies are one of the ICO's current areas of focus.</p>
+<div class="highlight"><p><strong>The fix:</strong> a plain-English privacy policy and a cookie banner with a real "reject" button. Not sure what your site is doing? That's exactly what a health check finds.</p></div>
+
+<h2>5. Old logins nobody remembers</h2>
+<p>A former web designer, an ex-employee, a friend who set up your booking system years ago. Anyone who still has a login can still see your customers' details. I covered this in <a href="blog-5-signs-your-website-could-be-putting-customers-at-risk.html">5 signs your website could be putting your customers at risk</a>, and it's just as true for your email, booking system and social media.</p>
+<div class="highlight"><p><strong>The fix:</strong> list everyone with access, remove anyone who doesn't need it, and switch on two-step login.</p></div>
+
+<h2>It's not just about fines</h2>
+<p>Most small businesses that get it wrong receive a <strong>reprimand</strong>, not a fine. But reprimands are published on the ICO website, with the business named, for anyone to find. And anyone can complain to the ICO: a customer, a former employee, even a competitor.</p>
+<p>For a local business that runs on word of mouth, being named is the real cost. Having the basics in place means a complaint is a non-event rather than a crisis.</p>
+
+<h2>Run a clinic or salon?</h2>
+<p>If you hold health information (consultation forms, allergies, before-and-after photos), the rules are stricter. My sister company, Belle &amp; Beau, has a guide written just for aesthetics practitioners: <a href="https://belleandbeauaesthetic.com/professionals-blog-gdpr-for-aesthetics-clinics.html" target="_blank" rel="noopener">GDPR for aesthetics clinics: what your consultation forms could cost you</a>.</p>
+
+<h2>Want someone to check it for you?</h2>
+<p>That's exactly what my <a href="services.html#cyber">£99 Cyber Health Check</a> is for. I'll look at your website, email, logins, devices and backups, then give you a plain-English report with a simple list of what to fix first. If you need help with the GDPR side (ICO registration, a privacy policy, consent for marketing), see <a href="services.html#gdpr">GDPR &amp; training</a>.</p>
+<p>I'm based in Calne and work with small businesses across Wiltshire and the UK. Questions? Just <a href="contact.html">drop me a message</a>.</p>
+<p>Nicki</p>
+<p class="sources">This post is general information for small businesses, not legal advice. For guidance on your own situation, see <a href="https://ico.org.uk" target="_blank" rel="noopener">ico.org.uk</a>.</p>
+</article></div>
+<div class="guide-banner"><div><strong>£99 Cyber Health Check</strong>Find out where your business is exposed, in plain English.</div><a href="services.html#cyber">Book my check</a></div>
+</div>
+</div>
+<!-- NAV — central system (must be last) -->
+
+<div id="footer-placeholder"></div><script>fetch('footer.html')
+ .then(response => { if (!response.ok) throw new Error('Footer unavailable'); return response.text(); })
+ .then(html => { const host = document.getElementById('footer-placeholder'); if (host) host.innerHTML = html; })
+ .catch(error => console.error('Footer load error:', error));</script><script src="nav.js?v=6"></script></body>
+</html>
