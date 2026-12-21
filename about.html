@@ -98,159 +98,110 @@
             max-width: 850px;
             margin: 0 auto;
         }
-        .page-heading-box {
-            background: rgba(0, 12, 14, 0.85);
-            border: 1px solid rgba(0, 184, 187, 0.25);
-            border-radius: 14px;
-            padding: 1.8rem;
-            margin-bottom: 1.5rem;
-            text-align: center;
-        }
-        .page-heading-box h1 { color: #00E6E9; font-size: 2.2rem; margin-bottom: 0.5rem; }
-        .page-heading-box p { color: #00B8BB; font-size: 1.1rem; }
-
-        .about-block, .team-dropdown {
-            background: rgba(0, 12, 14, 0.85);
-            border: 1px solid rgba(0, 184, 187, 0.25);
-            border-radius: 14px;
-            padding: 1.8rem;
-            margin-bottom: 1rem;
-            position: relative;
-            padding-left: 48px;
-        }
-        .about-block::before, .team-dropdown::before {
-            content: "";
-            position: absolute;
-            top: 18px; left: 12px;
-            width: 28px; height: 28px;
-            background-image: url("data:image/svg+xml,%3Csvg width='28' height='28' viewBox='0 0 28 28' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M14 3l9 5v10l-9 5-9-5V8l9-5z' stroke='%2300E6E9' stroke-width='1.5'/%3E%3Ctext x='14' y='17.5' text-anchor='middle' fill='%2300E6E9' font-size='12' font-weight='700' font-family='Arial,sans-serif'%3EE%3C/text%3E%3C/svg%3E");
-            background-size: contain;
-            background-repeat: no-repeat;
-            filter: drop-shadow(0 0 5px #00E6E9);
-            opacity: 0.95;
-        }
-
-        .founders-top {
-            display: flex; gap: 3rem;
-            margin-bottom: 2rem;
-            flex-wrap: wrap;
-            justify-content: center;
-        }
-        .founder-portrait {
-            text-align: center; flex: 1;
-            min-width: 200px; max-width: 280px;
-            background: rgba(0, 12, 14, 0.85);
-            border-radius: 14px;
-            padding: 2rem 1.5rem;
-            border: 1px solid rgba(0, 184, 187, 0.25);
-        }
-        .founder-portrait img {
-            width: 160px; height: 160px;
-            border-radius: 50%; object-fit: cover;
-            border: 3px solid rgba(0, 230, 233, 0.35);
-            box-shadow: 0 0 20px rgba(0, 230, 233, 0.15);
-            margin-bottom: 1rem;
-        }
-        .founder-portrait h3 { color: #00E6E9; font-size: 1.3rem; margin-bottom: 0.3rem; }
-        .founder-portrait .title { color: #00B8BB; font-size: 0.95rem; }
-
-        .about-block h2 { color: #00E6E9; font-size: 1.4rem; margin-bottom: 1rem; }
-        .about-block p { color: #B2F0F2; line-height: 1.7; margin-bottom: 0.7rem; }
-
-        .team-toggle {
-            width: 100%; background: transparent; border: none;
-            color: #00B8BB; font-size: 1.1rem; font-weight: 600;
-            text-align: left; padding: 0; cursor: pointer;
-            display: flex; align-items: center; justify-content: space-between;
-        }
-        .plus-icon {
-            font-size: 1.6rem; color: #00B8BB;
-            transition: transform 0.3s ease; line-height: 1;
-        }
-        .team-toggle[aria-expanded="true"] .plus-icon { transform: rotate(45deg); }
-        .team-content {
-            max-height: 0; overflow: hidden;
-            transition: max-height 0.4s ease, padding 0.3s ease;
-            padding-top: 0;
-        }
-        .team-content.open { max-height: 2000px; padding-top: 1rem; }
-        .team-content p { color: #B2F0F2; line-height: 1.7; margin-bottom: 0.7rem; }
-
-        /* FOOTER — stable, consistent spacing */
-        #footer-placeholder {
-            width: 100%;
-            margin: 0;
-            padding: 2rem 0 0;  /* reduced from 3rem — less dead space */
-            position: relative;
-            z-index: 60;
-            clear: both;
-        }
-
-        @media (max-width: 768px) {
-            header { padding: 1rem 1.2rem; }
-            .page-wrapper { padding: 5rem 1.2rem 0; }
-            .founders-top { gap: 2rem; }
-        }
-    </style>
+        
+        .page-wrapper{max-width:1100px}
+        .ab-hero{display:grid;grid-template-columns:1.05fr .95fr;gap:0;background:rgba(0,12,14,.88);border:1px solid rgba(0,184,187,.25);border-radius:18px;overflow:hidden;margin-bottom:1.5rem}
+        .ab-hero-copy{padding:3rem 2.8rem;display:flex;flex-direction:column;justify-content:center}
+        .kicker{color:#66F0F3;font-size:.8rem;letter-spacing:2px;text-transform:uppercase;font-weight:700;margin-bottom:.8rem}
+        .ab-hero h1{color:#00E6E9;font-size:2.5rem;line-height:1.15;margin-bottom:1rem;font-weight:600}
+        .ab-hero .lede{color:#CDEFF0;font-size:1.12rem;line-height:1.7;margin-bottom:1.4rem}
+        .ab-sign{color:#99E6E8;font-size:.98rem;margin-bottom:1.6rem}.ab-sign strong{color:#fff;display:block;font-size:1.15rem}
+        .ab-btns{display:flex;gap:.8rem;flex-wrap:wrap}
+        .ab-btn{background:linear-gradient(90deg,#00E6E9,#00B8BB);color:#001418;padding:.8rem 1.6rem;border-radius:28px;font-weight:700;text-decoration:none}
+        .ab-btn.ghost{background:transparent;color:#00E6E9;border:1px solid rgba(0,230,233,.6)}
+        .ab-btn:hover{filter:brightness(1.1)}
+        .ab-hero-photo{position:relative;min-height:420px}
+        .ab-hero-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:65% 35%}
+        .ab-hero-photo:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(0,12,14,.88) 0%,rgba(0,12,14,0) 30%)}
+        .panel{background:rgba(0,12,14,.88);border:1px solid rgba(0,184,187,.25);border-radius:18px;padding:2.4rem 2.6rem;margin-bottom:1.5rem}
+        .panel h2{color:#00E6E9;font-size:1.7rem;margin-bottom:1rem;font-weight:600}
+        .panel p{color:#CDEFF0;line-height:1.75;font-size:1.05rem;margin-bottom:.9rem}
+        .panel p:last-child{margin-bottom:0}
+        .why{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:1.4rem}
+        .why-card{background:rgba(0,184,187,.06);border:1px solid rgba(0,184,187,.2);border-radius:14px;padding:1.6rem}
+        .svc-ico{width:54px;height:54px;border-radius:14px;background:#0B0826;border:1px solid rgba(0,230,233,.35);display:grid;place-items:center;margin-bottom:1.1rem}
+        .svc-ico svg{width:28px;height:28px;stroke:#00E6E9;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+        .why-card h3{color:#fff;font-size:1.15rem;margin-bottom:.5rem}
+        .why-card p{font-size:.98rem;line-height:1.65;margin:0;color:#B2F0F2}
+        .story{display:grid;grid-template-columns:1fr 1fr;gap:2.4rem;align-items:start}
+        .facts{list-style:none;margin:0;padding:0}
+        .facts li{display:flex;gap:1rem;align-items:baseline;padding:1rem 0;border-bottom:1px solid rgba(0,184,187,.18);color:#CDEFF0;line-height:1.55}
+        .facts li:first-child{padding-top:0}
+        .facts b{color:#00E6E9;font-size:1.6rem;min-width:3.2rem;font-weight:700}
+        .work{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:1.2rem}
+        .work a{display:block;text-decoration:none;border-radius:10px;overflow:hidden;border:1px solid rgba(0,184,187,.25);background:#001418;transition:border-color .2s}
+        .work a:hover{border-color:#00E6E9}
+        .work img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+        .work span{display:block;color:#CDEFF0;font-size:.9rem;padding:.7rem .8rem;font-weight:600}
+        .cta-band{background:linear-gradient(90deg,#00E6E9,#00B8BB);color:#001418;border-radius:18px;padding:2rem 2.4rem;display:flex;gap:1.2rem;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:1.5rem}
+        .cta-band strong{font-size:1.35rem;display:block;margin-bottom:.2rem}
+        .cta-band a{background:#001418;color:#00E6E9;padding:.85rem 1.8rem;border-radius:28px;font-weight:700;text-decoration:none;white-space:nowrap}
+        #footer-placeholder{position:relative;z-index:60;width:100%;margin:0;padding:2rem 0 0}
+        @media(max-width:900px){.ab-hero{grid-template-columns:1fr}.ab-hero-photo{min-height:340px;order:-1}.ab-hero-photo:before{background:linear-gradient(0deg,rgba(0,12,14,.88) 0%,rgba(0,12,14,0) 30%)}.why,.story{grid-template-columns:1fr}.work{grid-template-columns:1fr 1fr}}
+        @media(max-width:768px){header{padding:1rem 1.2rem}.page-wrapper{padding:5rem 1.2rem 0}.ab-hero-copy,.panel{padding:1.8rem 1.4rem}.ab-hero h1{font-size:1.9rem}}
+</style>
 <link href="site-fixes.css?v=3" rel="stylesheet"/><link href="site-header.css?v=5" rel="stylesheet"/></head>
 <body>
 <div class="static-canvas"></div>
-<!-- NAVIGATION — central system via nav.js -->
 <header><div id="nav-container"></div></header>
 <div class="scrollable-pages">
 <div class="page-wrapper">
-<div class="page-heading-box">
-<h1>Meet the Founder</h1>
-<p>One point of contact, with the right experts behind you</p>
+
+<section class="ab-hero">
+<div class="ab-hero-copy">
+<div class="kicker">About Eze Digital</div>
+<h1>One person who gets it, with the right experts behind her.</h1>
+<p class="lede">You shouldn't need a web designer, an IT person and a GDPR consultant just to run your business online. You need one person who understands all of it, explains it in plain English, and gets it done properly.</p>
+<p class="ab-sign"><strong>Nicki King</strong>Founder, Eze Digital · Calne, Wiltshire</p>
+<div class="ab-btns"><a class="ab-btn" href="contact.html">Let's talk</a><a class="ab-btn ghost" href="websites.html#preview">Get a free homepage preview</a></div>
 </div>
-<div class="founders-top">
-<div class="founder-portrait">
-<img alt="Nicki King, founder and business director of Eze Digital, at work in her Calne garden office" src="img/nicki-king-founder-eze-digital-garden-office.jpg" width="480" height="480" decoding="async"/>
-<h3>Nicki</h3>
-<p class="title">Founder &amp; Business Director</p>
+<div class="ab-hero-photo"><img src="img/nicki-king-academy-trainer-whiteboard-wiltshire.webp" alt="Nicki King, founder of Eze Digital, planning client work on the whiteboard in her Calne office" width="1200" height="960"/></div>
+</section>
+
+<section class="panel">
+<h2>Why businesses come to Eze Digital</h2>
+<p>Most agencies build a good-looking website and leave the security to chance. I think every small business deserves both: a website that brings in customers, and the protection that keeps them safe.</p>
+<div class="why">
+<div class="why-card"><div class="svc-ico"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div><h3>Security built in</h3><p>Every website is secure from day one, with hosting and updates looked after for you.</p></div>
+<div class="why-card"><div class="svc-ico"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h7M8.5 14h4.5"/></svg></div><h3>Plain English</h3><p>No jargon and no scare tactics. You'll understand what's been done and why.</p></div>
+<div class="why-card"><div class="svc-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></div><h3>One point of contact</h3><p>You deal with me from start to finish, and I bring in specialists when the job needs them.</p></div>
+</div>
+</section>
+
+<section class="panel">
+<div class="story">
+<div>
+<h2>A bit about me</h2>
+<p>I've spent 28 years building and running businesses in the UK and the US, and turning round ones that were struggling. I know what it's like to do everything yourself and still feel behind with the tech.</p>
+<p>I've also spent my whole career training people, from teenage lifeguards to aesthetics practitioners. So I don't just hand you something finished. I make sure you understand it and feel in control of it.</p>
+<p>For specialist cyber security work, I bring in qualified cyber security specialists, chosen for what your business actually needs. You still deal with one person: me.</p>
+</div>
+<ul class="facts">
+<li><b>28</b><span>years building, running and rescuing businesses in the UK and US</span></li>
+<li><b>£99</b><span>Cyber Health Check: a plain-English report on where your business stands</span></li>
+<li><b>£0</b><span>to see your new homepage before you decide</span></li>
+<li><b>1</b><span>person to call, with specialists behind her</span></li>
+</ul>
+</div>
+</section>
+
+<section class="panel">
+<h2>Websites I've built</h2>
+<p>Real local businesses, each one designed, secured and hosted by Eze Digital.</p>
+<div class="work">
+<a href="https://belleandbeauaesthetic.com/" target="_blank" rel="noopener"><img src="img/belle-and-beau-aesthetics-website-calne.jpg" alt="Belle &amp; Beau Aesthetic website" width="1100" height="688" loading="lazy"/><span>Belle &amp; Beau Aesthetic</span></a>
+<a href="work/gilded/"><img src="img/gilded-cleaning-website-design-calne.jpg" alt="Gilded cleaning website" width="1100" height="688" loading="lazy"/><span>Gilded</span></a>
+<a href="work/charlie-king/"><img src="img/charlie-king-gardening-website-calne.jpg" alt="Charlie King Garden &amp; Home website" width="1100" height="688" loading="lazy"/><span>Charlie King Garden &amp; Home</span></a>
+<a href="work/marathon-wiltshire/"><img src="img/marathon-wiltshire-delivery-website-calne.jpg" alt="Marathon Wiltshire delivery website" width="1100" height="688" loading="lazy"/><span>Marathon Wiltshire</span></a>
+</div>
+</section>
+
+<div class="cta-band"><div><strong>Not sure where to start?</strong>Tell me about your business and I'll tell you honestly what you need, and what you don't.</div><a href="contact.html">Let's talk</a></div>
+
 </div>
 </div>
-<div class="about-block">
-<h2>Who We Are</h2>
-<p>Eze Digital exists because every growing business and organisation deserves professional digital infrastructure. It should come without the complexity, jargon, or inflated price tags that usually apply. We noticed something that no one else seemed to be talking about. Almost every agency builds beautiful digital presences and completely leaves out the security. Even fewer offer the full package that actually keeps you safe, compliant, and confident. That is not right. Every organisation deserves to be protected, educated, and supported across everything they do.</p>
-</div>
-<div class="team-dropdown">
-<button aria-expanded="false" class="team-toggle" id="nickiToggle">
-                    Nicki - Founder &amp; Business Director
-                    <span class="plus-icon">+</span>
-</button>
-<div class="team-content" id="nickiContent">
-<p>I founded Eze Digital because I believe every growing business deserves professional digital infrastructure without the jargon or inflated price tags. My vision for Eze Digital is built on one simple belief. Great business is built on trust, clarity, and the right people working together. I do not claim to be a technical expert in every field but I definitely know how to find the right people who are.</p>
-<p>I speak your language. I know what it feels like to build something from the ground up. I understand the full picture from branding and design to compliance and training. I know the pressure to get it right and the confusion that comes with keeping up with changing rules and standards.</p>
-<p>I'm an entrepreneur with a background in teaching and training, I do not just hand you something finished. I help you understand it so you feel confident and in control. We deliver training that comes to you (CPD accreditation in progress), whether you are a school, a business, or a team that needs to upskill. We build your brand identity, guide you through compliance, and create systems that fit how you work. Technology should serve you, not confuse you. I bridge that gap so you can focus on what you do best.</p>
-</div>
-</div>
-<div class="about-block">
-<h2>The Right People, Every Time</h2>
-<p>I lead the business, the education, the client relationships and programme design. For every project I bring together the right people around you: qualified cybersecurity specialists and trusted experts, each chosen for what your organisation actually needs.</p>
-<p>You get one clear point of contact and a team built for the job, so your education comes from an experienced, accredited lead and your technical standards come from qualified cybersecurity specialists.</p>
-</div>
-</div>
-</div>
-<!-- FOOTER — central system -->
-<!-- NAVIGATION — central system (must be last) -->
 <div id="footer-placeholder"></div><script>fetch('footer.html')
  .then(response => { if (!response.ok) throw new Error('Footer unavailable'); return response.text(); })
  .then(html => { const host = document.getElementById('footer-placeholder'); if (host) host.innerHTML = html; })
- .catch(error => console.error('Footer load error:', error));</script><script src="nav.js?v=9"></script><script>
-        // === ACCORDIONS ONLY — nav and footer handled by central files ===
-        document.addEventListener('DOMContentLoaded', function () {
-            const toggles = document.querySelectorAll('.team-toggle');
-            toggles.forEach(toggle => {
-                toggle.addEventListener('click', function () {
-                    const isExpanded = this.getAttribute('aria-expanded') === 'true';
-                    this.setAttribute('aria-expanded', String(!isExpanded));
-                    const contentId = this.id.replace('Toggle', 'Content');
-                    const content = document.getElementById(contentId);
-                    if (content) content.classList.toggle('open');
-                });
-            });
-        });
-
-        </script></body>
+ .catch(error => console.error('Footer load error:', error));</script><script src="nav.js?v=9"></script></body>
 </html>
