@@ -94,6 +94,13 @@ footer a{color:#B9E27E}
  .contact .wrap{grid-template-columns:1fr}
 }
 @media(max-width:520px){.grid,.clips{grid-template-columns:1fr}.hero{padding:3.5rem 0}.photo{max-width:300px}}
+.top-clips{background:#1F4D2B;padding:1.2rem 0 0;scroll-margin-top:68px}
+.top-clips .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.tclip{position:relative;border-radius:16px;overflow:hidden}
+.tclip video{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;background:#163A20}
+.tclip p{position:absolute;left:0;right:0;bottom:0;padding:2rem 1rem .8rem;color:#fff;font-weight:700;background:linear-gradient(transparent,rgba(0,0,0,.7))}
+.top-clips+.hero{padding-top:2.6rem;background:linear-gradient(180deg,#1F4D2B 0%,#2E6B3C 60%,#3D8A4D 100%)}
+@media(max-width:520px){.top-clips .wrap{gap:.5rem;padding:0 .7rem}.tclip{border-radius:12px}.tclip video{aspect-ratio:3/4}.tclip p{font-size:.78rem;line-height:1.2;padding:1.4rem .5rem .5rem}.top-clips+.hero{padding-top:1.8rem}}
 </style>
 </head>
 <body>
@@ -103,6 +110,12 @@ footer a{color:#B9E27E}
 </div></header>
 
 <main id="top">
+<section class="top-clips" id="work" aria-label="Recent work"><div class="wrap">
+<div class="tclip"><video src="charlie-king-laying-concrete-base-calne.mp4" poster="charlie-king-laying-concrete-base-calne.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Charlie mixing concrete for the base"></video><p>Laying the base</p></div>
+<div class="tclip"><video src="charlie-king-cabin-roof-calne.mp4" poster="charlie-king-cabin-roof-calne.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Time-lapse of Charlie fitting the cabin roof"></video><p>Fitting the roof</p></div>
+<div class="tclip"><video src="charlie-king-cabin-roof-drone-calne.mp4" poster="charlie-king-cabin-roof-drone-calne.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Drone view of Charlie on the cabin roof"></video><p>The view from above</p></div>
+</div></section>
+
 <section class="hero"><div class="wrap">
 <span class="pill">📍 Calne, Chippenham &amp; nearby villages</span>
 <h1>Your garden sorted. <span>Odd jobs done.</span></h1>
@@ -142,15 +155,6 @@ footer a{color:#B9E27E}
 </section>
 
 
-<section id="work"><div class="wrap">
-<h2>Recent work</h2>
-<p class="intro">Here's Charlie helping build a garden cabin from the ground up: the concrete base, the frame and the roof.</p>
-<div class="clips">
-<div class="clip"><video src="charlie-king-laying-concrete-base-calne.mp4" poster="charlie-king-laying-concrete-base-calne.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Charlie mixing concrete for the base"></video><p>Laying the base<span>Mixing and laying concrete for a solid foundation.</span></p></div>
-<div class="clip"><video src="charlie-king-cabin-roof-calne.mp4" poster="charlie-king-cabin-roof-calne.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Time-lapse of Charlie fitting the cabin roof"></video><p>Fitting the roof<span>Time-lapse of the roof boards going on.</span></p></div>
-<div class="clip"><video src="charlie-king-cabin-roof-drone-calne.mp4" poster="charlie-king-cabin-roof-drone-calne.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Drone view of Charlie on the cabin roof"></video><p>The view from above<span>Drone shot of the finished frame and roof.</span></p></div>
-</div>
-</div></section>
 <section class="contact" id="contact"><div class="wrap">
 <div>
 <h2>Get a free quote</h2>
