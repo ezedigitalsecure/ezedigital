@@ -5,12 +5,12 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self' https://formspree.io; form-action 'self' https://formspree.io; frame-src 'none'; object-src 'none'; base-uri 'self'; upgrade-insecure-requests"/>
 <meta name="referrer" content="strict-origin-when-cross-origin"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Charlie King Garden &amp; Home | Gardening &amp; Odd Jobs in Calne &amp; Chippenham</title>
+<title>Charlie King Home &amp; Garden | Gardening &amp; Odd Jobs in Calne &amp; Chippenham</title>
 <meta name="description" content="Friendly, reliable gardening and odd jobs in Calne, Chippenham and nearby villages. Lawn mowing, hedge trimming, weeding, garden tidy-ups, painting and small jobs around the home."/>
 <link rel="canonical" href="https://ezedigital.co.uk/work/charlie-king/"/>
 <meta property="og:type" content="website"/>
-<meta property="og:site_name" content="Charlie King Garden &amp; Home"/>
-<meta property="og:title" content="Charlie King Garden &amp; Home | Gardening &amp; Odd Jobs in Calne &amp; Chippenham"/>
+<meta property="og:site_name" content="Charlie King Home &amp; Garden"/>
+<meta property="og:title" content="Charlie King Home &amp; Garden | Gardening &amp; Odd Jobs in Calne &amp; Chippenham"/>
 <meta property="og:description" content="Friendly, reliable gardening and odd jobs in Calne, Chippenham and nearby villages. Lawn mowing, hedge trimming, weeding, garden tidy-ups, painting and small jobs around the home."/>
 <meta property="og:url" content="https://ezedigital.co.uk/work/charlie-king/"/>
 <meta property="og:image" content="https://ezedigital.co.uk/work/charlie-king/charlie-king-gardener-calne-chippenham.jpg"/>
@@ -20,7 +20,7 @@
 <meta property="og:locale" content="en_GB"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="theme-color" content="#1F4D2B"/>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","name":"Charlie King Garden & Home","description":"Gardening and odd jobs in Calne, Chippenham and nearby villages.","telephone":"+447354320369","areaServed":[{"@type":"City","name":"Calne"},{"@type":"City","name":"Chippenham"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","name":"Charlie King Home & Garden","description":"Gardening and odd jobs in Calne, Chippenham and nearby villages.","telephone":"+447354320369","areaServed":[{"@type":"City","name":"Calne"},{"@type":"City","name":"Chippenham"}]}</script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;color:#1d2b20;background:#F6F4EC;line-height:1.6}
@@ -101,11 +101,42 @@ footer a{color:#B9E27E}
 .tclip p{position:absolute;left:0;right:0;bottom:0;padding:2rem 1rem .8rem;color:#fff;font-weight:700;background:linear-gradient(transparent,rgba(0,0,0,.7))}
 .top-clips+.hero{padding-top:2.6rem;background:linear-gradient(180deg,#1F4D2B 0%,#2E6B3C 60%,#3D8A4D 100%)}
 @media(max-width:520px){.top-clips .wrap{gap:.5rem;padding:0 .7rem}.tclip{border-radius:12px}.tclip video{aspect-ratio:3/4}.tclip p{font-size:.78rem;line-height:1.2;padding:1.4rem .5rem .5rem}.top-clips+.hero{padding-top:1.8rem}}
+
+/* livelier look */
+h1 span{color:#FFC73A;display:block}
+.call,.hero .btn:not(.alt){background:#FFB400;color:#1d2b20 !important}
+.call:hover,.hero .btn:not(.alt):hover{background:#FFC73A}
+.hero{padding-bottom:8.5rem}
+.hero:after{display:none}
+.lawn{position:absolute;left:0;right:0;bottom:-1px;height:104px;z-index:1;pointer-events:none}
+.grass{position:absolute;left:0;bottom:0;width:100%;height:54px;display:block}
+.mower{position:absolute;left:0;bottom:16px;width:104px;animation:mow 22s linear infinite}
+@keyframes mow{from{transform:translateX(-130px)}to{transform:translateX(100vw)}}
+.ticker{background:#FFB400;color:#1d2b20;overflow:hidden;white-space:nowrap;font-weight:800;font-size:1.1rem;padding:.8rem 0}
+.ticker div{display:inline-block;animation:tick 48s linear infinite}
+.ticker span:after{content:"✦";margin:0 1.3rem;color:#C2410C}
+@keyframes tick{to{transform:translateX(-50%)}}
+.card{border:none;border-top:6px solid var(--c);transition:transform .25s,box-shadow .25s}
+.card .ic{width:60px;height:60px;border-radius:16px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 20%,#fff);margin-bottom:.9rem}
+.card:hover{transform:translateY(-6px) rotate(-.6deg);box-shadow:0 14px 30px rgba(31,77,43,.16)}
+.card:nth-child(1){--c:#7CB342}.card:nth-child(2){--c:#1F7A4D}.card:nth-child(3){--c:#FFB400}
+.card:nth-child(4){--c:#E4572E}.card:nth-child(5){--c:#2F9BC4}.card:nth-child(6){--c:#8E5BB5}
+.about{background:#DFF1F8}
+.photo{border-color:#FFB400}
+.why div{color:#1d2b20;background:#fff;box-shadow:0 4px 14px rgba(31,77,43,.08)}
+.why div:nth-child(1){background:#FFD66B}.why div:nth-child(2){background:#C5E59B}.why div:nth-child(3){background:#FFC2AE}.why div:nth-child(4){background:#A9DDF0}
+.contact{background:#FFF3D1}
+.contact .btn{background:#E4572E;color:#fff;background:#C8431D}
+.contact .btn:hover{background:#AF3814}
+.js .rise{opacity:0;transform:translateY(26px);transition:opacity .6s,transform .6s}
+.js .rise.in{opacity:1;transform:none}
+@media(max-width:520px){.hero{padding-bottom:7.5rem}.mower{width:84px;animation-duration:13s}.ticker{font-size:1rem}}
+@media(prefers-reduced-motion:reduce){.mower,.ticker div{animation:none}.mower{left:62%}.js .rise{opacity:1;transform:none;transition:none}.card:hover{transform:none}}
 </style>
 </head>
 <body>
 <header><div class="wrap">
-<a class="brand" href="#top"><span class="mark">CK</span><span>Charlie King<small>Garden &amp; Home</small></span></a>
+<a class="brand" href="#top"><span class="mark">CK</span><span>Charlie King<small>Home &amp; Garden</small></span></a>
 <nav><a href="#services">Services</a><a href="#about">About</a><a href="#work">Recent work</a><a href="#contact">Contact</a><a class="call" href="tel:+447354320369">Call Charlie</a></nav>
 </div></header>
 
@@ -122,7 +153,11 @@ footer a{color:#B9E27E}
 <p>Friendly, reliable help with lawns, hedges, garden tidy-ups and those little jobs around the house you never get round to.</p>
 <div class="btns"><a class="btn" href="#contact">Get a free quote</a><a class="btn alt" href="tel:+447354320369">Call 07354 320369</a></div>
 <div class="ticks"><span>Local &amp; reliable</span><span>Fair prices</span><span>Free quotes</span><span>Tidy finish, every time</span></div>
-</div></section>
+</div><div class="lawn" aria-hidden="true">
+<svg class="mower" viewBox="0 0 120 80"><path d="M14 8 L50 46" stroke="#24313a" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M6 8 H22" stroke="#FFB400" stroke-width="7" stroke-linecap="round"/><path d="M40 60 V48 q0-6 6-6 h44 q12 0 16 18 z" fill="#E4572E"/><rect x="56" y="28" width="28" height="16" rx="4" fill="#24313a"/><rect x="62" y="22" width="14" height="8" rx="3" fill="#FFB400"/><circle cx="50" cy="64" r="12" fill="#24313a"/><circle cx="50" cy="64" r="5" fill="#fff"/><circle cx="96" cy="66" r="10" fill="#24313a"/><circle cx="96" cy="66" r="4" fill="#fff"/></svg>
+<svg class="grass" viewBox="0 0 1440 60" preserveAspectRatio="xMidYMax slice"><path d="M-6 60 q6 -24 13 -28 q-1 20 4 50 z M5 60 q3 -27 12 -39 q-1 26 4 50 z M16 60 q5 -30 11 -28 q-1 23 4 50 z M27 60 q7 -33 10 -39 q-1 20 4 50 z M38 60 q4 -36 9 -28 q-1 26 4 50 z M49 60 q6 -39 8 -39 q-1 23 4 50 z M60 60 q3 -22 14 -28 q-1 20 4 50 z M71 60 q5 -25 13 -39 q-1 26 4 50 z M82 60 q7 -28 12 -28 q-1 23 4 50 z M93 60 q4 -31 11 -39 q-1 20 4 50 z M104 60 q6 -34 10 -28 q-1 26 4 50 z M115 60 q3 -37 9 -39 q-1 23 4 50 z M126 60 q5 -40 8 -28 q-1 20 4 50 z M137 60 q7 -23 14 -39 q-1 26 4 50 z M148 60 q4 -26 13 -28 q-1 23 4 50 z M159 60 q6 -29 12 -39 q-1 20 4 50 z M170 60 q3 -32 11 -28 q-1 26 4 50 z M181 60 q5 -35 10 -39 q-1 23 4 50 z M192 60 q7 -38 9 -28 q-1 20 4 50 z M203 60 q4 -41 8 -39 q-1 26 4 50 z M214 60 q6 -24 14 -28 q-1 23 4 50 z M225 60 q3 -27 13 -39 q-1 20 4 50 z M236 60 q5 -30 12 -28 q-1 26 4 50 z M247 60 q7 -33 11 -39 q-1 23 4 50 z M258 60 q4 -36 10 -28 q-1 20 4 50 z M269 60 q6 -39 9 -39 q-1 26 4 50 z M280 60 q3 -22 8 -28 q-1 23 4 50 z M291 60 q5 -25 14 -39 q-1 20 4 50 z M302 60 q7 -28 13 -28 q-1 26 4 50 z M313 60 q4 -31 12 -39 q-1 23 4 50 z M324 60 q6 -34 11 -28 q-1 20 4 50 z M335 60 q3 -37 10 -39 q-1 26 4 50 z M346 60 q5 -40 9 -28 q-1 23 4 50 z M357 60 q7 -23 8 -39 q-1 20 4 50 z M368 60 q4 -26 14 -28 q-1 26 4 50 z M379 60 q6 -29 13 -39 q-1 23 4 50 z M390 60 q3 -32 12 -28 q-1 20 4 50 z M401 60 q5 -35 11 -39 q-1 26 4 50 z M412 60 q7 -38 10 -28 q-1 23 4 50 z M423 60 q4 -41 9 -39 q-1 20 4 50 z M434 60 q6 -24 8 -28 q-1 26 4 50 z M445 60 q3 -27 14 -39 q-1 23 4 50 z M456 60 q5 -30 13 -28 q-1 20 4 50 z M467 60 q7 -33 12 -39 q-1 26 4 50 z M478 60 q4 -36 11 -28 q-1 23 4 50 z M489 60 q6 -39 10 -39 q-1 20 4 50 z M500 60 q3 -22 9 -28 q-1 26 4 50 z M511 60 q5 -25 8 -39 q-1 23 4 50 z M522 60 q7 -28 14 -28 q-1 20 4 50 z M533 60 q4 -31 13 -39 q-1 26 4 50 z M544 60 q6 -34 12 -28 q-1 23 4 50 z M555 60 q3 -37 11 -39 q-1 20 4 50 z M566 60 q5 -40 10 -28 q-1 26 4 50 z M577 60 q7 -23 9 -39 q-1 23 4 50 z M588 60 q4 -26 8 -28 q-1 20 4 50 z M599 60 q6 -29 14 -39 q-1 26 4 50 z M610 60 q3 -32 13 -28 q-1 23 4 50 z M621 60 q5 -35 12 -39 q-1 20 4 50 z M632 60 q7 -38 11 -28 q-1 26 4 50 z M643 60 q4 -41 10 -39 q-1 23 4 50 z M654 60 q6 -24 9 -28 q-1 20 4 50 z M665 60 q3 -27 8 -39 q-1 26 4 50 z M676 60 q5 -30 14 -28 q-1 23 4 50 z M687 60 q7 -33 13 -39 q-1 20 4 50 z M698 60 q4 -36 12 -28 q-1 26 4 50 z M709 60 q6 -39 11 -39 q-1 23 4 50 z M720 60 q3 -22 10 -28 q-1 20 4 50 z M731 60 q5 -25 9 -39 q-1 26 4 50 z M742 60 q7 -28 8 -28 q-1 23 4 50 z M753 60 q4 -31 14 -39 q-1 20 4 50 z M764 60 q6 -34 13 -28 q-1 26 4 50 z M775 60 q3 -37 12 -39 q-1 23 4 50 z M786 60 q5 -40 11 -28 q-1 20 4 50 z M797 60 q7 -23 10 -39 q-1 26 4 50 z M808 60 q4 -26 9 -28 q-1 23 4 50 z M819 60 q6 -29 8 -39 q-1 20 4 50 z M830 60 q3 -32 14 -28 q-1 26 4 50 z M841 60 q5 -35 13 -39 q-1 23 4 50 z M852 60 q7 -38 12 -28 q-1 20 4 50 z M863 60 q4 -41 11 -39 q-1 26 4 50 z M874 60 q6 -24 10 -28 q-1 23 4 50 z M885 60 q3 -27 9 -39 q-1 20 4 50 z M896 60 q5 -30 8 -28 q-1 26 4 50 z M907 60 q7 -33 14 -39 q-1 23 4 50 z M918 60 q4 -36 13 -28 q-1 20 4 50 z M929 60 q6 -39 12 -39 q-1 26 4 50 z M940 60 q3 -22 11 -28 q-1 23 4 50 z M951 60 q5 -25 10 -39 q-1 20 4 50 z M962 60 q7 -28 9 -28 q-1 26 4 50 z M973 60 q4 -31 8 -39 q-1 23 4 50 z M984 60 q6 -34 14 -28 q-1 20 4 50 z M995 60 q3 -37 13 -39 q-1 26 4 50 z M1006 60 q5 -40 12 -28 q-1 23 4 50 z M1017 60 q7 -23 11 -39 q-1 20 4 50 z M1028 60 q4 -26 10 -28 q-1 26 4 50 z M1039 60 q6 -29 9 -39 q-1 23 4 50 z M1050 60 q3 -32 8 -28 q-1 20 4 50 z M1061 60 q5 -35 14 -39 q-1 26 4 50 z M1072 60 q7 -38 13 -28 q-1 23 4 50 z M1083 60 q4 -41 12 -39 q-1 20 4 50 z M1094 60 q6 -24 11 -28 q-1 26 4 50 z M1105 60 q3 -27 10 -39 q-1 23 4 50 z M1116 60 q5 -30 9 -28 q-1 20 4 50 z M1127 60 q7 -33 8 -39 q-1 26 4 50 z M1138 60 q4 -36 14 -28 q-1 23 4 50 z M1149 60 q6 -39 13 -39 q-1 20 4 50 z M1160 60 q3 -22 12 -28 q-1 26 4 50 z M1171 60 q5 -25 11 -39 q-1 23 4 50 z M1182 60 q7 -28 10 -28 q-1 20 4 50 z M1193 60 q4 -31 9 -39 q-1 26 4 50 z M1204 60 q6 -34 8 -28 q-1 23 4 50 z M1215 60 q3 -37 14 -39 q-1 20 4 50 z M1226 60 q5 -40 13 -28 q-1 26 4 50 z M1237 60 q7 -23 12 -39 q-1 23 4 50 z M1248 60 q4 -26 11 -28 q-1 20 4 50 z M1259 60 q6 -29 10 -39 q-1 26 4 50 z M1270 60 q3 -32 9 -28 q-1 23 4 50 z M1281 60 q5 -35 8 -39 q-1 20 4 50 z M1292 60 q7 -38 14 -28 q-1 26 4 50 z M1303 60 q4 -41 13 -39 q-1 23 4 50 z M1314 60 q6 -24 12 -28 q-1 20 4 50 z M1325 60 q3 -27 11 -39 q-1 26 4 50 z M1336 60 q5 -30 10 -28 q-1 23 4 50 z M1347 60 q7 -33 9 -39 q-1 20 4 50 z M1358 60 q4 -36 8 -28 q-1 26 4 50 z M1369 60 q6 -39 14 -39 q-1 23 4 50 z M1380 60 q3 -22 13 -28 q-1 20 4 50 z M1391 60 q5 -25 12 -39 q-1 26 4 50 z M1402 60 q7 -28 11 -28 q-1 23 4 50 z M1413 60 q4 -31 10 -39 q-1 20 4 50 z M1424 60 q6 -34 9 -28 q-1 26 4 50 z M1435 60 q3 -37 8 -39 q-1 23 4 50 z M1446 60 q5 -40 14 -28 q-1 20 4 50 z " fill="#8BC34A"/></svg></div></section>
+<div class="ticker" aria-hidden="true"><div><span>Lawns mowed</span><span>Hedges trimmed</span><span>Weeds gone</span><span>Fences painted</span><span>Flat-packs built</span><span>Shelves up</span><span>Gardens tidied</span><span>Lawns mowed</span><span>Hedges trimmed</span><span>Weeds gone</span><span>Fences painted</span><span>Flat-packs built</span><span>Shelves up</span><span>Gardens tidied</span><span>Lawns mowed</span><span>Hedges trimmed</span><span>Weeds gone</span><span>Fences painted</span><span>Flat-packs built</span><span>Shelves up</span><span>Gardens tidied</span><span>Lawns mowed</span><span>Hedges trimmed</span><span>Weeds gone</span><span>Fences painted</span><span>Flat-packs built</span><span>Shelves up</span><span>Gardens tidied</span></div></div>
+
 
 <section id="services"><div class="wrap">
 <h2>What I can help with</h2>
@@ -164,8 +199,8 @@ footer a{color:#B9E27E}
 </div>
 <div>
 <form action="https://formspree.io/f/mvkoqvnp" method="POST" id="quote-form">
-<input type="hidden" name="_subject" value="Charlie King Garden & Home: quote request"/>
-<input type="hidden" name="form" value="Charlie King Garden & Home"/>
+<input type="hidden" name="_subject" value="Charlie King Home & Garden: quote request"/>
+<input type="hidden" name="form" value="Charlie King Home & Garden"/>
 <div><label for="n">Your name</label><input id="n" name="name" required autocomplete="name"/></div>
 <div><label for="p">Phone or email</label><input id="p" name="contact" required/></div>
 <div><label for="t">Which village or town?</label><input id="t" name="town" placeholder="e.g. Calne"/></div>
@@ -178,7 +213,7 @@ footer a{color:#B9E27E}
 </main>
 
 <footer><div class="wrap">
-<span>© 2026 Charlie King Garden &amp; Home · Calne &amp; Chippenham, Wiltshire</span>
+<span>© 2026 Charlie King Home &amp; Garden · Calne &amp; Chippenham, Wiltshire</span>
 <span>Secured, designed &amp; hosted by <a href="https://ezedigital.co.uk/websites.html">Eze Digital</a></span>
 </div></footer>
 
@@ -193,6 +228,13 @@ footer a{color:#B9E27E}
   } catch { b.textContent = 'Sorry, something went wrong. Please call instead.'; }
   finally { b.disabled = false; }
  });
+})();</script>
+<script>(() => {
+ if (!('IntersectionObserver' in window)) return;
+ document.documentElement.classList.add('js');
+ const o = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); o.unobserve(e.target); } }), { threshold: .12 });
+ document.querySelectorAll('.card,.photo,.why div,.big-call').forEach((el, i) => { el.classList.add('rise'); o.observe(el); });
+ document.querySelectorAll('.rise').forEach(el => el.addEventListener('transitionend', () => el.classList.contains('in') && el.classList.remove('rise', 'in'), { once: true }));
 })();</script>
 </body>
 </html>
