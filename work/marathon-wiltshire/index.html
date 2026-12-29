@@ -5,6 +5,9 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self' https://formspree.io; form-action 'self' https://formspree.io; frame-src 'none'; object-src 'none'; base-uri 'self'; upgrade-insecure-requests"/>
 <meta name="referrer" content="strict-origin-when-cross-origin"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<link rel="icon" type="image/svg+xml" href="icon.svg"/>
+<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png"/>
+<link rel="apple-touch-icon" href="icon-180.png"/>
 <title>Marathon Wiltshire | Local Deliveries in Calne, Chippenham &amp; Swindon</title>
 <meta name="description" content="Fast, friendly local deliveries across Calne, Chippenham, Swindon and nearby villages. Parcels and documents, shop and takeaway orders, Marketplace and eBay collections."/>
 <link rel="canonical" href="https://ezedigital.co.uk/work/marathon-wiltshire/"/>
@@ -103,6 +106,67 @@ footer a{color:#FF8A57}
  .stepgrid{grid-template-columns:1fr 1fr}
 }
 @media(max-width:520px){.stepgrid,form{grid-template-columns:1fr}.hero{padding:3.5rem 0}}
+
+/* own fonts, route line, race bibs on a track, road footer */
+@font-face{font-family:"Barlow Condensed";font-weight:800;font-style:italic;font-display:swap;src:url(fonts/barlow-condensed-latin-800-italic.woff2) format("woff2")}
+@font-face{font-family:Barlow;font-weight:500;font-display:swap;src:url(fonts/barlow-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Barlow;font-weight:700;font-display:swap;src:url(fonts/barlow-latin-700-normal.woff2) format("woff2")}
+body,input,select,textarea{font-family:Barlow,Arial,sans-serif;font-weight:500}
+body{font-size:1.06rem}
+h1,h2,h3,.brand b,.btn,.call,.big-call strong,.num,.bib .no{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:800;font-style:italic;text-transform:uppercase}
+h1{font-size:6rem;line-height:.88;max-width:820px;letter-spacing:-.5px}h1 span{display:block}
+h2{font-size:3.6rem;line-height:.95;margin-bottom:.7rem}
+h3,.step h3,.panel h3{font-size:1.8rem;line-height:1}
+.brand b{font-size:2rem;line-height:.9;display:block;letter-spacing:.5px}
+.mark{border-radius:0;clip-path:polygon(16% 0,100% 0,84% 100%,0 100%);width:52px;font-family:"Barlow Condensed",sans-serif;font-size:1.9rem;padding-left:8px}
+.mark:before{left:9px}
+header .wrap{max-width:none;padding:0 clamp(1.1rem,3vw,3rem);height:76px}
+.btn,.call{border-radius:0!important;clip-path:polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%);font-size:1.4rem;letter-spacing:.5px;padding:.7rem 2.2rem;line-height:1.2;transition:transform .2s,background .2s}
+.btn,.call{background:#C9430C}.btn:hover{background:#B03806;transform:translateX(5px)}
+.call{font-size:1.2rem;padding:.5rem 1.6rem}
+.btn.alt{background:#fff;color:#14213D;border:0}.btn.alt:hover{background:#FFD9C7}
+.route{list-style:none;display:flex;max-width:560px;margin-bottom:1.8rem;position:relative}
+.route:before{content:"";position:absolute;left:7px;right:14%;top:7px;height:4px;background:repeating-linear-gradient(90deg,#fff 0 14px,transparent 14px 24px);opacity:.6}
+.route:after{content:"";position:absolute;top:2px;left:0;width:26px;height:14px;background:#FF6B2C;clip-path:polygon(0 0,60% 0,100% 50%,60% 100%,0 100%,30% 50%);animation:run 6s cubic-bezier(.45,0,.3,1) infinite}
+@keyframes run{from{left:0}85%,to{left:86%}}
+.route li{flex:1;font-weight:700;font-size:.98rem;line-height:1.15;padding-right:.4rem}.route li:last-child{flex:0 0 24%}
+.route li:before{content:"";display:block;width:18px;height:18px;border-radius:50%;background:#14213D;border:4px solid #fff;margin-bottom:.45rem;position:relative}
+#services{background:#B9441C;color:#fff;background-image:repeating-linear-gradient(180deg,transparent 0 108px,rgba(255,255,255,.38) 108px 112px);background-position:0 215px;background-repeat:no-repeat}
+#services .intro{color:#fff;font-weight:700}
+.bibs{display:grid;grid-template-columns:repeat(3,1fr);gap:1.8rem}
+.bib{background:#fff;color:#14213D;position:relative;box-shadow:0 14px 26px rgba(60,15,0,.35);padding-bottom:1.5rem;transition:transform .25s}
+.bib:nth-child(1){transform:rotate(-1.2deg)}.bib:nth-child(2){transform:rotate(.8deg)}.bib:nth-child(3){transform:rotate(-.6deg)}.bib:hover{transform:rotate(0) translateY(-6px)}
+.bib header{all:unset;display:block;background:#14213D;color:#fff;text-align:center;font-weight:700;letter-spacing:3px;font-size:.8rem;text-transform:uppercase;padding:.75rem 2.4rem}
+.bib:before,.bib:after{content:"";position:absolute;top:10px;width:16px;height:16px;border-radius:50%;background:#B9441C;box-shadow:inset 0 2px 3px rgba(0,0,0,.5);z-index:1}
+.bib:before{left:12px}.bib:after{right:12px}
+.bib .no{font-size:8.5rem;line-height:.95;text-align:center;color:#D94E12;letter-spacing:-2px;padding-right:.15em}
+.bib h3{font-size:2rem;text-align:center;padding:0 1rem;min-height:2em;display:grid;place-items:center}
+.bib p{padding:.7rem 1.5rem 0;color:#33405E}
+.bib ul{list-style:none;margin:1rem 1.5rem 0;border-top:3px dashed #14213D;padding-top:.8rem;font-weight:700}
+.bib li:before{content:"›› ";color:#D94E12}
+.steps{background:#EEF2F8}.stepgrid{gap:0;counter-reset:km}
+.step{border:0;border-radius:0;background:none;padding:0 1.4rem 0 0}
+.num{background:none;color:#D94E12;font-size:5rem;line-height:.9;width:auto;height:auto;display:block;margin-bottom:.5rem;padding-bottom:.6rem;border-bottom:6px solid #14213D;border-radius:0}
+.panel,.big-call,form,input,textarea,select,.thanks{border-radius:0}
+.panel{clip-path:polygon(0 0,100% 0,100% calc(100% - 34px),calc(100% - 34px) 100%,0 100%);border-left:10px solid #FF6B2C}
+.areas{gap:.5rem}.areas span{border-radius:0;transform:skewX(-10deg);background:#14213D;color:#fff;padding:.4rem 1.1rem}
+.big-call{background:#C9430C}.big-call strong{font-size:2.6rem;line-height:1}.big-call small{opacity:1}
+summary{font-size:1.15rem}
+footer{background:#23262D;color:#D5D9E2;padding:0 0 1.8rem;font-size:1rem}
+footer:before{content:"";display:block;height:46px;background:linear-gradient(#fff,#fff) 0 0/100% 4px no-repeat,repeating-linear-gradient(90deg,#fff 0 54px,transparent 54px 96px) 0 32px/100% 7px no-repeat}
+footer .wrap{display:block}
+.fgrid{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:2.5rem;padding:2.4rem 0}
+.fgrid .big{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-style:italic;font-size:4.4rem;line-height:.85;color:#fff;text-transform:uppercase}
+.fgrid .big span{color:#FF8A57;display:block;font-size:2.4rem}
+.fgrid p{margin:1rem 0 1.3rem;max-width:380px}
+.fgrid h3{color:#fff;margin-bottom:.7rem}.fgrid ul{list-style:none}.fgrid li{padding:.2rem 0}
+.fgrid li a{color:#D5D9E2;text-decoration:none}.fgrid li a:hover{color:#FF8A57;text-decoration:underline}
+footer a.btn{color:#fff}
+.fend{border-top:1px solid #4A4F5B;padding-top:1.2rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem 2rem;font-size:.92rem}
+section[id]{scroll-margin-top:76px}
+@media(max-width:900px){.bibs{grid-template-columns:1fr;max-width:430px;margin:0 auto}h1{font-size:4rem}h2{font-size:2.9rem}.stepgrid{gap:2rem 0}.fgrid{grid-template-columns:1fr 1fr}.fgrid>div:first-child{grid-column:1/-1}}
+@media(max-width:520px){.stepgrid{grid-template-columns:1fr 1fr}h1{font-size:3.5rem}.btn{font-size:1.25rem;padding:.7rem 1.7rem}.route li{font-size:.86rem}}
+@media(prefers-reduced-motion:reduce){.route:after{animation:none;left:86%}.bib,.btn{transition:none}}
 </style>
 </head>
 <body>
@@ -113,7 +177,7 @@ footer a{color:#FF8A57}
 
 <main id="top">
 <section class="hero"><div class="wrap">
-<span class="pill">📍 Calne, Chippenham, Swindon &amp; nearby villages</span>
+<ul class="route" aria-label="Areas covered"><li>Calne</li><li>Chippenham</li><li>Swindon</li><li>Nearby villages</li></ul>
 <h1>Local deliveries, <span>done today.</span></h1>
 <p>Parcels, documents, shop orders and Marketplace collections, picked up and dropped off across Wiltshire by a friendly local driver you can actually talk to.</p>
 <div class="btns"><a class="btn" href="#contact">Book a delivery</a><a class="btn alt" href="tel:+447778997092">Call 07778 997092</a></div>
@@ -123,10 +187,10 @@ footer a{color:#FF8A57}
 <section id="services"><div class="wrap">
 <h2>What we deliver</h2>
 <p class="intro">If it fits in a car, we can probably get it there today.</p>
-<div class="grid">
-<div class="card"><div class="ic">📦</div><h3>Parcels &amp; documents</h3><p>Urgent paperwork, parts, samples and parcels, collected and delivered across town or across the county.</p><ul><li>Businesses &amp; individuals</li><li>Signed for on delivery</li></ul></div>
-<div class="card"><div class="ic">🛍️</div><h3>Shop &amp; takeaway orders</h3><p>Local shops, cafes and small businesses: offer delivery to your customers without the hassle of doing it yourself.</p><ul><li>One-off or regular runs</li><li>Great for independents</li></ul></div>
-<div class="card"><div class="ic">🔄</div><h3>Marketplace &amp; eBay collections</h3><p>Bought something on Facebook Marketplace or eBay but can't get there? We'll collect it and bring it to your door.</p><ul><li>Collect from the seller</li><li>Delivered to you, same day</li></ul></div>
+<div class="bibs">
+<div class="bib"><header>Marathon Wiltshire</header><div class="no" aria-hidden="true">01</div><h3>Parcels &amp; documents</h3><p>Urgent paperwork, parts, samples and parcels, collected and delivered across town or across the county.</p><ul><li>Businesses &amp; individuals</li><li>Signed for on delivery</li></ul></div>
+<div class="bib"><header>Marathon Wiltshire</header><div class="no" aria-hidden="true">02</div><h3>Shop &amp; takeaway orders</h3><p>Local shops, cafes and small businesses: offer delivery to your customers without the hassle of doing it yourself.</p><ul><li>One-off or regular runs</li><li>Great for independents</li></ul></div>
+<div class="bib"><header>Marathon Wiltshire</header><div class="no" aria-hidden="true">03</div><h3>Marketplace &amp; eBay collections</h3><p>Bought something on Facebook Marketplace or eBay but can't get there? We'll collect it and bring it to your door.</p><ul><li>Collect from the seller</li><li>Delivered to you, same day</li></ul></div>
 </div>
 </div></section>
 
@@ -187,10 +251,11 @@ footer a{color:#FF8A57}
 </div></section>
 </main>
 
-<footer><div class="wrap">
-<span>© 2026 Marathon Wiltshire · Calne, Chippenham &amp; Swindon</span>
-<span>Secured, designed &amp; hosted by <a href="https://ezedigital.co.uk/websites.html">Eze Digital</a></span>
-</div></footer>
+<footer><div class="wrap"><div class="fgrid">
+<div><p class="big" style="margin:0">Marathon <span>Wiltshire</span></p><p>Parcels, shop orders and Marketplace collections, delivered by a friendly local driver.</p><a class="btn" href="#contact">Book a delivery</a></div>
+<div><h3>Find your way</h3><ul><li><a href="#services">What we deliver</a></li><li><a href="#how">How it works</a></li><li><a href="#faq">FAQs</a></li><li><a href="#contact">Book</a></li><li><a href="privacy.html">Privacy</a></li></ul></div>
+<div><h3>On the route</h3><ul><li>Calne</li><li>Chippenham</li><li>Swindon</li><li>Nearby villages</li><li><a href="tel:+447778997092"><b>07778 997092</b></a></li></ul></div>
+</div><div class="fend"><span>© 2026 Marathon Wiltshire</span><span>Secured, designed &amp; hosted by <a href="https://ezedigital.co.uk/">Eze Digital</a></span></div></div></footer>
 
 <script>(() => {
  const f = document.getElementById('quote-form'), t = document.getElementById('thanks');
