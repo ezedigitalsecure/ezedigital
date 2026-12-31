@@ -5,9 +5,9 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self' https://formspree.io; form-action 'self' https://formspree.io; frame-src 'none'; object-src 'none'; base-uri 'self'; upgrade-insecure-requests"/>
 <meta name="referrer" content="strict-origin-when-cross-origin"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<link rel="icon" type="image/svg+xml" href="icon.svg"/>
-<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png"/>
-<link rel="apple-touch-icon" href="icon-180.png"/>
+<link rel="icon" type="image/svg+xml" href="icon.svg?v=2"/>
+<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png?v=2"/>
+<link rel="apple-touch-icon" href="icon-180.png?v=2"/>
 <title>Deliveries in Calne, Swindon, Bath &amp; Bristol | Marathon</title>
 <meta name="description" content="Fast, friendly local deliveries across Calne, Chippenham, Swindon, Bath, Bristol and nearby villages. Parcels and documents, shop and takeaway orders, Marketplace and eBay collections."/>
 <link rel="canonical" href="https://ezedigital.co.uk/work/marathon-wiltshire/"/>
@@ -31,11 +31,7 @@ a{color:inherit}
 .wrap{max-width:1080px;margin:0 auto;padding:0 1.4rem}
 header{background:#14213D;color:#fff;position:sticky;top:0;z-index:10}
 header .wrap{display:flex;align-items:center;justify-content:space-between;height:70px;gap:1rem}
-.brand{display:flex;align-items:center;gap:.7rem;text-decoration:none}
-.mark{width:44px;height:44px;border-radius:12px;background:#FF6B2C;color:#fff;display:grid;place-items:center;font-weight:900;font-size:1.3rem;font-style:italic;position:relative;overflow:hidden}
-.mark:before{content:"";position:absolute;left:4px;top:13px;width:9px;height:3px;background:rgba(255,255,255,.7);box-shadow:0 7px 0 rgba(255,255,255,.5),0 14px 0 rgba(255,255,255,.3)}
-.brand b{font-size:1.2rem;letter-spacing:.5px;font-style:italic}
-.brand small{display:block;font-size:.72rem;letter-spacing:2px;text-transform:uppercase;opacity:.8;font-weight:600;font-style:normal}
+.brand{display:block;line-height:0}.brand img{width:202px;height:auto}@media(max-width:420px){.brand img{width:172px}}
 nav a{text-decoration:none;margin-left:1.4rem;font-weight:600;font-size:.95rem;opacity:.9}
 nav a:hover{opacity:1;color:#FFB38F}
 .call{background:#FF6B2C;color:#fff !important;padding:.55rem 1.1rem;border-radius:30px;opacity:1 !important;white-space:nowrap}
@@ -113,13 +109,10 @@ footer a{color:#FF8A57}
 @font-face{font-family:Barlow;font-weight:700;font-display:swap;src:url(fonts/barlow-latin-700-normal.woff2) format("woff2")}
 body,input,select,textarea{font-family:Barlow,Arial,sans-serif;font-weight:500}
 body{font-size:1.06rem}
-h1,h2,h3,.brand b,.btn,.call,.big-call strong,.num,.bib .no{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:800;font-style:italic;text-transform:uppercase}
+h1,h2,h3,.btn,.call,.big-call strong,.num,.bib .no{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:800;font-style:italic;text-transform:uppercase}
 h1{font-size:6rem;line-height:.88;max-width:820px;letter-spacing:-.5px}h1 span{display:block}
 h2{font-size:3.6rem;line-height:.95;margin-bottom:.7rem}
 h3,.step h3,.panel h3{font-size:1.8rem;line-height:1}
-.brand b{font-size:2rem;line-height:.9;display:block;letter-spacing:.5px}
-.mark{border-radius:0;clip-path:polygon(16% 0,100% 0,84% 100%,0 100%);width:52px;font-family:"Barlow Condensed",sans-serif;font-size:1.9rem;padding-left:8px}
-.mark:before{left:9px}
 header .wrap{max-width:none;padding:0 clamp(1.1rem,3vw,3rem);height:76px}
 .btn,.call{border-radius:0!important;clip-path:polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%);font-size:1.4rem;letter-spacing:.5px;padding:.7rem 2.2rem;line-height:1.2;transition:transform .2s,background .2s}
 .btn,.call{background:#C9430C}.btn:hover{background:#B03806;transform:translateX(5px)}
@@ -171,7 +164,7 @@ section[id]{scroll-margin-top:76px}
 </head>
 <body>
 <header><div class="wrap">
-<a class="brand" href="#top"><span class="mark">M</span><span><b>MARATHON</b><small>Wiltshire</small></span></a>
+<a class="brand" href="#top"><img src="marathon-logo.svg" alt="Marathon Wiltshire" width="202" height="40"/></a>
 <nav><a href="#services">Services</a><a href="#how">How it works</a><a href="#faq">FAQs</a><a href="#contact">Book</a><a class="call" href="tel:+447778997092"><span class="num-full">07778 997092</span><span class="num-short">📞 Call</span></a></nav>
 </div></header>
 
@@ -252,7 +245,7 @@ section[id]{scroll-margin-top:76px}
 </main>
 
 <footer><div class="wrap"><div class="fgrid">
-<div><p class="big" style="margin:0">Marathon <span>Wiltshire</span></p><p>Parcels, shop orders and Marketplace collections, delivered by a friendly local driver.</p><a class="btn" href="#contact">Book a delivery</a></div>
+<div><p style="margin:0 0 1rem"><img src="marathon-logo.svg" alt="Marathon Wiltshire" width="242" height="48" style="max-width:100%;height:auto"/></p><p>Parcels, shop orders and Marketplace collections, delivered by a friendly local driver.</p><a class="btn" href="#contact">Book a delivery</a></div>
 <div><h3>Find your way</h3><ul><li><a href="#services">What we deliver</a></li><li><a href="#how">How it works</a></li><li><a href="#faq">FAQs</a></li><li><a href="#contact">Book</a></li><li><a href="privacy.html">Privacy</a></li></ul></div>
 <div><h3>On the route</h3><ul><li>Calne</li><li>Chippenham</li><li>Swindon</li><li>Bath</li><li>Bristol</li><li>Nearby villages</li><li><a href="tel:+447778997092"><b>07778 997092</b></a></li></ul></div>
 </div><div class="fend"><span>© 2026 Marathon Wiltshire</span><span>Secured, designed &amp; hosted by <a href="https://ezedigital.co.uk/">Eze Digital</a></span></div></div></footer>
