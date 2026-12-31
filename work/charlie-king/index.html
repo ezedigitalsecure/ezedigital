@@ -249,6 +249,7 @@ footer .fend a{color:#FFC73A}
 .hole .b{opacity:0}.hole.up .a{animation:wrig .5s steps(1) infinite}.hole.up .b{animation:wrig .5s steps(1) -.25s infinite}
 @keyframes wrig{0%{opacity:1}50%{opacity:0}}@keyframes shuffle{from{margin-left:-5px}to{margin-left:5px}}
 .hole:focus-visible{outline:3px solid #FFB400;outline-offset:-3px;border-radius:10px}
+.winner{background:#FFD54A;color:#24313a;font-weight:800;border-radius:12px;padding:.8rem 1rem;margin:0 0 1rem;line-height:1.35}.winner[hidden]{display:none}#quote-form{scroll-margin-top:calc(var(--head) + var(--lawn) + var(--tick) + 18px)}#quote-form.lit{animation:whirl 1.1s cubic-bezier(.3,.1,.2,1) .25s backwards,lit 3.4s ease-out}@keyframes whirl{from{transform:perspective(1200px) rotateY(0) scale(1)}45%{transform:perspective(1200px) rotateY(190deg) scale(.88)}to{transform:perspective(1200px) rotateY(360deg) scale(1)}}@keyframes lit{0%,60%{box-shadow:0 0 0 6px #FFD54A,0 0 40px rgba(255,180,0,.65)}to{box-shadow:0 0 0 0 transparent}}@media(prefers-reduced-motion:reduce){#quote-form.lit{animation:none}}
 .dig .again[hidden]{display:none}.dig .again{margin-top:.8rem;padding:.6rem 1.3rem}
 @media(prefers-reduced-motion:reduce){.hole svg,.hole.got svg{transition:none}.hole.up svg,.hole.up .a,.hole.up .b{animation:none}}
 .dig{position:relative}.prize{position:absolute;inset:0;z-index:2;border-radius:16px;background:#1F4D2B;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:.3rem;padding:1rem}.prize[hidden]{display:none}
@@ -343,6 +344,7 @@ footer .fend a{color:#FFC73A}
 </div>
 <div>
 <form action="https://formspree.io/f/mvkoqvnp" method="POST" id="quote-form">
+<p class="winner" id="winner" role="status" hidden><span aria-hidden="true">🏆</span> Golden shovel winner! Now, what needs doing?</p>
 <input type="hidden" name="_subject" value="Charlie King Home & Garden: quote request"/>
 <input type="hidden" name="form" value="Charlie King Home & Garden"/>
 <input type="hidden" id="worms" name="worm_game" value="Won the golden shovel!" disabled/>
@@ -387,7 +389,7 @@ footer .fend a{color:#FFC73A}
  const box = document.getElementById('dig'); if (!box) return;
  const holes = [...box.querySelectorAll('.hole')], say = document.getElementById('dig-say'), again = document.getElementById('dig-again'), prize = document.getElementById('prize'), tell = document.getElementById('worms');
  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
- let at = -1, got = 0, missed = 0, timer = 0;
+ let at = -1, got = 0, missed = 0, timer = 0, back = 0;
  const down = () => { if (at >= 0) { holes[at].classList.remove('up'); holes[at].setAttribute('aria-label', 'Hole ' + (at + 1)); } at = -1; };
  const pop = i => { down(); at = i; holes[i].classList.remove('got'); holes[i].classList.add('up'); holes[i].setAttribute('aria-label', 'Worm in hole ' + (i + 1)); };
  const next = () => {
@@ -403,7 +405,7 @@ footer .fend a{color:#FFC73A}
   if (got < 5) { say.textContent = lines[got]; timer = setTimeout(next, 350); return; }
   say.textContent = 'All five! You won the golden shovel!'; tell.disabled = false; setTimeout(() => { prize.hidden = false; again.focus({ preventScroll: true }); }, 450);
  }));
- again.addEventListener('click', () => { const n = document.getElementById('n'); document.getElementById('quote-form').scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'center' }); n.focus({ preventScroll: true }); });
+ again.addEventListener('click', () => { const f = document.getElementById('quote-form'), n = document.getElementById('n'); document.getElementById('winner').hidden = false; f.classList.remove('lit'); void f.offsetWidth; f.classList.add('lit'); f.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' }); n.focus({ preventScroll: true }); clearTimeout(back); back = setTimeout(() => { got = missed = 0; prize.hidden = true; say.textContent = 'Tap a worm to start. Can you catch five?'; pop(1); }, 20000); });
  pop(1);
 })();</script>
 </body>
