@@ -111,8 +111,14 @@
         .ba span { position:absolute; left:10px; bottom:10px; background:#001418; color:#CDEFF0; font-weight:700; font-size:.85rem; padding:.3rem .8rem; border-radius:20px; } .ba .af { background:#00E6E9; color:#001418; }
         .ba figcaption { grid-column:1/-1; color:#8fcfd1; font-size:.92rem; }
         article .sig { text-align:right; font-size:1.7rem; font-style:italic; color:#66F0F3; margin:1.4rem .4rem 0; }
-        @media (max-width:600px) { .ba { grid-template-columns:1fr; } }
+        article h3 { color:#B2F0F2; font-size:1.15rem; margin:1.5rem 0 .8rem; }
+        .bits { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:0 0 1.3rem; align-items:start; } .bit { background:rgba(0,184,187,.08); border:1px solid rgba(0,184,187,.25); border-radius:10px; overflow:hidden; } .bit.big { grid-row:span 3; }
+        .bit > div:last-child { padding:.75rem .95rem .85rem; } .bit strong { color:#fff; } .bit p { margin:.15rem 0 0; font-size:.95rem; line-height:1.5; }
+        .clip { display:block; width:100%; height:auto; cursor:pointer; }
+        .tab { background:#C9D3DC; padding:.8rem .8rem 0; } .tab span { display:flex; align-items:center; gap:.55rem; width:fit-content; max-width:100%; background:#fff; color:#24313a; font-size:.92rem; padding:.55rem 1rem; border-radius:10px 10px 0 0; } .tab img { flex:none; }
+        @media (max-width:600px) { .ba, .bits { grid-template-columns:1fr; } }
         .keep-reading h2 { color:#00E6E9; font-size:1.3rem; margin-bottom:.6rem; } .keep-reading ul { list-style:none; } .keep-reading li + li { border-top:1px solid rgba(0,184,187,.2); } .keep-reading a { display:block; padding:.8rem 0; color:#B2F0F2; font-weight:700; line-height:1.4; text-decoration:none; } .keep-reading a:hover { color:#fff; }
+        .page-wrapper > * { max-width:940px; margin-left:auto; margin-right:auto; } .page-wrapper > .back { display:block; }
         #footer-placeholder { position: relative; z-index: 60; width: 100%; margin: 0; padding: 2rem 0 0; }
         @media (max-width: 768px) { header { padding: 1rem 1.2rem; } .page-wrapper { padding: 5rem 1.2rem 0; } .panel { padding: 1.5rem 1.3rem; } h1 { font-size:1.75rem; } }
     </style>
@@ -137,6 +143,15 @@
 <figure class="ba"><div><img src="img/charlie-king-website-before-redesign.jpg" alt="Charlie King Home and Garden website before the redesign" width="1200" height="806" loading="lazy"/><span>Before</span></div><div><img src="img/charlie-king-website-after-redesign.jpg" alt="Charlie King Home and Garden website after the redesign" width="1200" height="806" loading="lazy"/><span class="af">After</span></div><figcaption>Charlie King Home &amp; Garden. Same person, nearly the same words.</figcaption></figure>
 <p>My son Charlie does <a href="work/charlie-king/">gardens and odd jobs</a>. His first website was fine. It was green, it was tidy, and it told you what he did. It could also have been any gardener in the country.</p>
 <p>So we spent about an hour on it. Now there's a blue sky, a crown with grass growing through it, and videos of him working right at the top. There's even a little red mower. You feel as if you've met him before you've rung him.</p>
+<h3>The little things people remember</h3>
+<div class="bits">
+<div class="bit big"><video class="clip" src="img/charlie-king-catch-the-worms-game.mp4" poster="img/charlie-king-catch-the-worms-game.jpg" width="730" height="538" muted loop playsinline preload="none" aria-label="Somebody playing Catch the worms on Charlie’s website and winning the golden shovel"></video><div><strong>A game, just for fun</strong><p>Catch five worms while you're asking for a quote, and you win the golden shovel.</p></div></div>
+<div class="bit"><video class="clip" src="img/charlie-king-website-moving-lawnmower.mp4" poster="img/charlie-king-website-moving-lawnmower.jpg" width="840" height="156" muted loop playsinline preload="none" aria-label="The little red lawnmower driving across the grass on Charlie’s website"></video><div><strong>A mower that mows</strong><p>It trundles across the grass while you read.</p></div></div>
+<div class="bit"><video class="clip" src="img/charlie-king-website-wriggling-worm.mp4" poster="img/charlie-king-website-wriggling-worm.jpg" width="640" height="196" muted loop playsinline preload="none" aria-label="The pink worm wriggling in the soil at the bottom of Charlie’s website"></video><div><strong>A worm at the bottom</strong><p>Scroll all the way down and he's there in the soil.</p></div></div>
+<div class="bit"><div class="tab" role="img" aria-label="Charlie’s crown logo on a browser tab"><span><img src="work/charlie-king/crown-icon.svg" alt="" width="28" height="28"/>Charlie King Home &amp; Garden</span></div><div><strong>His own crown on the tab</strong><p>Easy to find again when you've got twenty tabs open.</p></div></div>
+</div>
+<p>We've even added a game since. Charlie's a young man, so his website's got a bit of cheeky, worm-based humour in it. Nobody needs a golden shovel to book a gardener. But it gives people a smile, and they remember who gave it to them.</p>
+<p>That's the difference between a website and <em>your</em> website. <a href="work/charlie-king/#dig">Have a go at the game yourself</a>.</p>
 
 <h2>From nice to unforgettable</h2>
 <figure class="ba"><div><img src="img/gilded-cleaning-website-before-redesign.jpg" alt="Gilded cleaning website before the redesign" width="1200" height="806" loading="lazy"/><span>Before</span></div><div><img src="img/gilded-cleaning-website-after-redesign.jpg" alt="Gilded cleaning website after the redesign" width="1200" height="806" loading="lazy"/><span class="af">After</span></div><figcaption>Our cleaning company. It started as King’s Clean Co. and grew up into Gilded.</figcaption></figure>
@@ -164,6 +179,12 @@
 <div class="guide-banner"><div><strong>Free: see your website at the next level</strong>We’ll design your new homepage before you pay a penny.</div><a href="websites.html#preview">Get my free preview</a></div>
 </div>
 </div>
+<script>(() => {
+ const clips = document.querySelectorAll('.clip'), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if (still || !('IntersectionObserver' in window)) { clips.forEach(v => v.controls = true); return; }
+ const o = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting && !v.dataset.off) v.play().catch(() => { v.controls = true; }); else v.pause(); }), { threshold: .25 });
+ clips.forEach(v => { o.observe(v); v.title = 'Click to stop or start'; v.addEventListener('click', () => { if (v.paused) { delete v.dataset.off; v.play(); } else { v.dataset.off = 1; v.pause(); } }); });
+})();</script>
 <!-- NAV — central system (must be last) -->
 
 <div id="footer-placeholder"></div><script>fetch('footer.html')
