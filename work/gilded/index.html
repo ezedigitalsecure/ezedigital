@@ -136,6 +136,17 @@ h2{font-size:2.9rem;line-height:1.08;letter-spacing:-1.2px;font-weight:800;margi
 .price li{padding:.4rem 0 .4rem 2rem;position:relative}
 .price li:before{content:"";position:absolute;left:0;top:.75rem;width:18px;height:18px;border-radius:50%;background:var(--mint) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12l4 4 8-8' fill='none' stroke='%2316352C' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
 .price .btn{width:100%;justify-content:center}
+/* gold VIP ticker */
+.vtick{display:block;overflow:hidden;white-space:nowrap;text-decoration:none;color:#16352C;background:linear-gradient(90deg,#D9A72F,#F3DC97 50%,#D9A72F);padding:.7rem 0}
+.vtick-run{display:inline-flex;animation:vrun 52s linear infinite}
+.vtick:hover .vtick-run{animation-play-state:paused}
+.vtick-run>span{display:inline-flex;align-items:center;flex:0 0 auto}
+.vtick b{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:1.5rem;line-height:1.2}
+.vtick em{font-style:normal;font-weight:500;font-size:1.05rem}
+.vtick i{font-style:normal;font-size:.6rem;margin:0 1.4rem}
+@keyframes vrun{to{transform:translateX(-50%)}}
+#vip{scroll-margin-top:84px}
+@media(prefers-reduced-motion:reduce){.vtick-run{animation:none}}
 /* membership */
 .member{margin-top:3.5rem;padding-top:3rem;border-top:1px solid rgba(255,255,255,.2)}
 .pricing .member.wrap{display:block}
@@ -296,6 +307,7 @@ footer .soc{margin-top:1.3rem}
 <span><b>Gilded</b><small>Home &amp; Commercial Cleaning</small></span></a>
 <nav class="links" aria-label="Main"><a href="#home">Home</a><a href="#commercial">Commercial</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQs</a><a class="btn btn-g" href="#quote">Get a free quote</a></nav>
 </div></header>
+<a class="vtick" href="#vip" aria-label="Get the royal treatment. Become a Gilded VIP member and every sixth clean is half price"><span class="vtick-run" aria-hidden="true"><span><b>Get the royal treatment</b><i>◆</i><em>Become a Gilded VIP member</em><i>◆</i><em>Every sixth clean half price</em><i>◆</i><em>Become part of the Gilded family</em><i>◆</i><b>Get the royal treatment</b><i>◆</i><em>Become a Gilded VIP member</em><i>◆</i><em>Every sixth clean half price</em><i>◆</i><em>Become part of the Gilded family</em><i>◆</i></span><span><b>Get the royal treatment</b><i>◆</i><em>Become a Gilded VIP member</em><i>◆</i><em>Every sixth clean half price</em><i>◆</i><em>Become part of the Gilded family</em><i>◆</i><b>Get the royal treatment</b><i>◆</i><em>Become a Gilded VIP member</em><i>◆</i><em>Every sixth clean half price</em><i>◆</i><em>Become part of the Gilded family</em><i>◆</i></span></span></a>
 <div class="gtick" role="region" aria-label="Latest from Gilded"><div class="gtick-label"><i></i><span>Now booking</span></div><div class="gtick-stage">
 <a href="#quote"><b>New year</b> January deep cleans now booking <span>Get a quote →</span></a>
 <a href="#commercial"><b>Commercial</b> Free site visits for offices, salons &amp; clinics <span>Find out more →</span></a>
@@ -384,13 +396,13 @@ footer .soc{margin-top:1.3rem}
 <div class="wrap member" id="vip">
 <p class="kick">Introducing Gilded VIP</p>
 <h2>Get the royal treatment.</h2>
-<p class="sub">Become a VIP client when you set up a monthly direct debit for your regular weekly or fortnightly home cleans, and every sixth clean is half price.</p>
+<p class="sub">Become part of the Gilded family. You'll be a VIP member when you set up a monthly direct debit for your regular weekly or fortnightly home cleans, and every sixth clean is half price.</p>
 <div class="mgrid">
-<div><h3>Every sixth clean, half price</h3><p>For as long as you're a VIP. We take it straight off that month's payment.</p></div>
+<div><h3>Every sixth clean, half price</h3><p>For as long as you're a member. We take it straight off that month's payment.</p></div>
 <div><h3>One set monthly payment</h3><p>We add up your cleans for the year and split the cost over 12 months, so there's nothing to pay on the day.</p></div>
 <div><h3>Your regular slot</h3><p>The same day and time, kept for you.</p></div>
 </div>
-<a class="btn btn-y" href="#quote">Become a VIP →</a>
+<a class="btn btn-y" href="#quote">Become a VIP member →</a>
 </div></section>
 
 <section id="faq"><div class="wrap split">
