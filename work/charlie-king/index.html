@@ -241,6 +241,17 @@ footer a.btn{background:#FFB400;color:#1d2b20;margin-top:1.2rem;font-size:1.15re
 footer .fend a{color:#FFC73A}
 @media(max-width:700px){.fgrid{grid-template-columns:1fr 1fr;gap:1.8rem 1.2rem}.fgrid>div:first-child{grid-column:1/-1}.boot{width:76px}.trowel{width:104px}.worm{width:92px}}
 @media(prefers-reduced-motion:reduce){.worm{animation:none}}
+.dig{background:#fff;border-radius:16px;border:1px solid #E5E9DC;padding:1.1rem 1.1rem 1.2rem;margin-top:1.4rem}
+.dig h3{color:#1F4D2B;font-size:1.35rem;margin-bottom:.1rem}.dig p{color:#3c4a3f;min-height:1.6em}
+.soil{display:grid;grid-template-columns:repeat(5,1fr);background:linear-gradient(#5DB535 0 12px,#5A3A20 12px);border-radius:12px;margin-top:.7rem;padding:22px 6px 12px}
+.hole{position:relative;height:98px;border:0;background:none;padding:0;cursor:pointer;overflow:hidden;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.hole:before,.hole:after{content:"";position:absolute;left:8%;right:8%;border-radius:50%}
+.hole:before{bottom:8px;height:26px;background:#24150b}.hole:after{bottom:0;height:20px;background:#7A5230;border-radius:12px 12px 8px 8px}
+.hole svg{position:absolute;left:50%;bottom:6px;width:44px;margin-left:-22px;transform:translateY(100%);transition:transform .22s cubic-bezier(.3,1.5,.6,1)}
+.hole.up svg{transform:none}.hole.got svg{transform:translateY(-130%) rotate(200deg);transition:transform .4s ease-in}
+.hole:focus-visible{outline:3px solid #FFB400;outline-offset:-3px;border-radius:10px}
+.dig .again[hidden]{display:none}.dig .again{margin-top:.8rem;padding:.6rem 1.3rem}
+@media(prefers-reduced-motion:reduce){.hole svg,.hole.got svg{transition:none}.hole.got svg{transform:translateY(100%)}}
 </style>
 </head>
 <body>
@@ -326,11 +337,13 @@ footer .fend a{color:#FFC73A}
 <p class="intro">Tell me what you need and I'll get back to you with a price. No obligation.</p>
 <a class="big-call" href="tel:+447354320369"><small>Call or text Charlie</small><strong>07354 320369</strong></a>
 <p class="intro">Covering Calne, Chippenham and nearby villages.</p>
+<div class="dig" id="dig"><h3>Catch the worms</h3><p id="dig-say" aria-live="polite">Tap a worm to start. Can you catch five?</p><div class="soil"><button class="hole" type="button" aria-label="Hole 1"><svg viewBox="0 0 44 90" aria-hidden="true"><path d="M22 90 V24" stroke="#7E3B40" stroke-width="27" stroke-linecap="round"/><path d="M22 90 V24" stroke="#E79A94" stroke-width="22" stroke-linecap="round"/><path d="M12 46h20M12 58h20M12 70h20" stroke="#C9736F" stroke-width="2.5" stroke-linecap="round"/><circle cx="17" cy="23" r="3" fill="#24150b"/><circle cx="27" cy="23" r="3" fill="#24150b"/><path d="M17 31q5 5 10 0" stroke="#24150b" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg></button><button class="hole" type="button" aria-label="Hole 2"><svg viewBox="0 0 44 90" aria-hidden="true"><path d="M22 90 V24" stroke="#7E3B40" stroke-width="27" stroke-linecap="round"/><path d="M22 90 V24" stroke="#E79A94" stroke-width="22" stroke-linecap="round"/><path d="M12 46h20M12 58h20M12 70h20" stroke="#C9736F" stroke-width="2.5" stroke-linecap="round"/><circle cx="17" cy="23" r="3" fill="#24150b"/><circle cx="27" cy="23" r="3" fill="#24150b"/><path d="M17 31q5 5 10 0" stroke="#24150b" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg></button><button class="hole" type="button" aria-label="Hole 3"><svg viewBox="0 0 44 90" aria-hidden="true"><path d="M22 90 V24" stroke="#7E3B40" stroke-width="27" stroke-linecap="round"/><path d="M22 90 V24" stroke="#E79A94" stroke-width="22" stroke-linecap="round"/><path d="M12 46h20M12 58h20M12 70h20" stroke="#C9736F" stroke-width="2.5" stroke-linecap="round"/><circle cx="17" cy="23" r="3" fill="#24150b"/><circle cx="27" cy="23" r="3" fill="#24150b"/><path d="M17 31q5 5 10 0" stroke="#24150b" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg></button><button class="hole" type="button" aria-label="Hole 4"><svg viewBox="0 0 44 90" aria-hidden="true"><path d="M22 90 V24" stroke="#7E3B40" stroke-width="27" stroke-linecap="round"/><path d="M22 90 V24" stroke="#E79A94" stroke-width="22" stroke-linecap="round"/><path d="M12 46h20M12 58h20M12 70h20" stroke="#C9736F" stroke-width="2.5" stroke-linecap="round"/><circle cx="17" cy="23" r="3" fill="#24150b"/><circle cx="27" cy="23" r="3" fill="#24150b"/><path d="M17 31q5 5 10 0" stroke="#24150b" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg></button><button class="hole" type="button" aria-label="Hole 5"><svg viewBox="0 0 44 90" aria-hidden="true"><path d="M22 90 V24" stroke="#7E3B40" stroke-width="27" stroke-linecap="round"/><path d="M22 90 V24" stroke="#E79A94" stroke-width="22" stroke-linecap="round"/><path d="M12 46h20M12 58h20M12 70h20" stroke="#C9736F" stroke-width="2.5" stroke-linecap="round"/><circle cx="17" cy="23" r="3" fill="#24150b"/><circle cx="27" cy="23" r="3" fill="#24150b"/><path d="M17 31q5 5 10 0" stroke="#24150b" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg></button></div><button class="btn again" id="dig-again" type="button" hidden>Play again</button></div>
 </div>
 <div>
 <form action="https://formspree.io/f/mvkoqvnp" method="POST" id="quote-form">
 <input type="hidden" name="_subject" value="Charlie King Home & Garden: quote request"/>
 <input type="hidden" name="form" value="Charlie King Home & Garden"/>
+<input type="hidden" id="worms" name="worm_game" value="Caught all five worms!" disabled/>
 <div><label for="n">Your name</label><input id="n" name="name" required autocomplete="name"/></div>
 <div><label for="p">Phone or email</label><input id="p" name="contact" required/></div>
 <div><label for="t">Which village or town?</label><input id="t" name="town" placeholder="e.g. Calne"/></div>
@@ -367,6 +380,29 @@ footer .fend a{color:#FFC73A}
  const o = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); o.unobserve(e.target); } }), { threshold: .12 });
  document.querySelectorAll('.card,.photo,.why div,.big-call').forEach((el, i) => { el.classList.add('rise'); o.observe(el); });
  document.querySelectorAll('.rise').forEach(el => el.addEventListener('transitionend', () => el.classList.contains('in') && el.classList.remove('rise', 'in'), { once: true }));
+})();</script>
+<script>(() => {
+ const box = document.getElementById('dig'); if (!box) return;
+ const holes = [...box.querySelectorAll('.hole')], say = document.getElementById('dig-say'), again = document.getElementById('dig-again'), tell = document.getElementById('worms');
+ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let at = -1, got = 0, missed = 0, timer = 0;
+ const down = () => { if (at >= 0) { holes[at].classList.remove('up'); holes[at].setAttribute('aria-label', 'Hole ' + (at + 1)); } at = -1; };
+ const pop = i => { down(); at = i; holes[i].classList.remove('got'); holes[i].classList.add('up'); holes[i].setAttribute('aria-label', 'Worm in hole ' + (i + 1)); };
+ const next = () => {
+  clearTimeout(timer);
+  let i; do i = Math.floor(Math.random() * holes.length); while (i === at || holes[i].classList.contains('got'));
+  pop(i);
+  if (!still && missed < 8) timer = setTimeout(() => { missed++; next(); }, 1700 - got * 130);
+ };
+ const lines = ['', 'Got one! Four to go.', 'Two! They\'re quick, these.', 'Three! You\'re good at this.', 'Four! One more...'];
+ holes.forEach((h, i) => h.addEventListener('click', () => {
+  if (i !== at) return;
+  clearTimeout(timer); down(); h.classList.add('got'); setTimeout(() => h.classList.remove('got'), 450); got++; missed = 0;
+  if (got < 5) { say.textContent = lines[got]; timer = setTimeout(next, 350); return; }
+  say.textContent = 'All five! I\'ll see your score when you send your quote.'; tell.disabled = false; again.hidden = false;
+ }));
+ again.addEventListener('click', () => { got = missed = 0; again.hidden = true; say.textContent = 'Off we go again!'; next(); });
+ pop(2);
 })();</script>
 </body>
 </html>
