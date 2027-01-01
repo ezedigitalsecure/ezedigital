@@ -1,0 +1,12 @@
+/* Accessibility helpers, used on every page */
+.skip{position:absolute!important;left:-9999px;top:0;z-index:9999}
+.skip:focus{left:16px!important;top:16px!important;background:#fff!important;color:#111!important;padding:12px 18px!important;font:600 16px/1.3 system-ui,sans-serif!important;text-decoration:underline!important;outline:3px solid #111!important;outline-offset:2px}
+.stop-moving{position:fixed;left:14px;bottom:14px;z-index:70;width:36px;height:36px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.75);background:rgba(15,15,18,.78);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.stop-moving:hover{background:#000}
+.stop-moving:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 7px #111}
+.stop-moving .b,.stop-moving[aria-pressed=true] .a{display:none}.stop-moving[aria-pressed=true] .b{display:block}
+@media(max-width:700px){.stop-moving{left:8px;bottom:10px;width:32px;height:32px}}
+@media print{.stop-moving,.skip{display:none!important}}
+.still .bbt-stage a,.still .ticker-stage a,.still .gtick-stage a{animation:none!important;opacity:0;pointer-events:none}
+.still .bbt-stage a:first-child,.still .ticker-stage a:first-child,.still .gtick-stage a:first-child{opacity:1!important;transform:none!important;visibility:visible!important;pointer-events:auto}
+main:focus,[role=main]:focus{outline:none}

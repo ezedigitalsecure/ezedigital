@@ -44,6 +44,8 @@
 
   document.querySelectorAll('.ticker').forEach(el => el.remove());
   document.body.prepend(top);
+  const skip = document.querySelector('.skip'); // keep the skip link first for keyboard users
+  if (skip) document.body.prepend(skip);
 
   const button = top.querySelector('.nav-toggle');
   const menu = top.querySelector('.site-nav-links');

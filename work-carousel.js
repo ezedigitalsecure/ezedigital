@@ -35,7 +35,7 @@
     }
     function go(i) { current = (i + n) % n; render(); }
     function next() { go(current + 1); }
-    function restart() { clearInterval(timer); if (!reduce && !paused) timer = setInterval(next, 3200); }
+    function restart() { clearInterval(timer); if (!reduce && !paused) timer = setInterval(function () { if (!document.documentElement.classList.contains('still')) next(); }, 3200); }
 
     ctrl.children[0].addEventListener('click', function () { go(current - 1); restart(); });
     ctrl.children[2].addEventListener('click', function () { next(); restart(); });

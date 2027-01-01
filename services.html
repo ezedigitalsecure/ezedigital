@@ -5,6 +5,7 @@
 <meta charset="utf-8"/>
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self'; form-action 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; upgrade-insecure-requests">
 <script src="js/guard.js?v=1"></script>
+<script src="js/access.js?v=1" defer></script>
 <meta name="referrer" content="strict-origin-when-cross-origin"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Services: Websites, Cyber Health Checks &amp; GDPR Help | Eze Digital</title>
@@ -122,10 +123,12 @@ a{color:inherit}
  .train .t{max-width:100%}
 }
 </style>
-<link href="site-fixes.css?v=3" rel="stylesheet"/><link href="site-header.css?v=5" rel="stylesheet"/></head>
+<link href="site-fixes.css?v=3" rel="stylesheet"/><link href="site-header.css?v=5" rel="stylesheet"/><link rel="stylesheet" href="js/access.css?v=1">
+</head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header><div id="nav-container"></div></header>
-<main>
+<main id="main" tabindex="-1">
 <section class="hero"><div class="wrap">
 <div class="hero-text">
 <h1>Everything your business needs online. <b>Built securely.</b></h1>
@@ -151,7 +154,7 @@ a{color:inherit}
 </div></section>
 
 <section class="svc flip" id="booking"><div class="wrap">
-<div class="visual"><div class="card"><h4>Book your appointment</h4>
+<div class="visual"><div class="card"><h4 aria-level="3">Book your appointment</h4>
 <div class="cal"><div class="h">M</div><div class="h">T</div><div class="h">W</div><div class="h">T</div><div class="h">F</div><div class="h">S</div><div class="h">S</div><div>8</div><div class="av">9</div><div class="av">10</div><div class="on">11</div><div class="av">12</div><div>13</div><div>14</div></div>
 <div class="slots"><span>9:30</span><span class="pick">11:00</span><span>13:30</span><span>15:00</span></div>
 <div class="nofee"><b>0% commission.</b> Your bookings, your clients, your data.</div></div></div>
@@ -166,7 +169,7 @@ a{color:inherit}
 </div></section>
 
 <section class="svc alt" id="cyber"><div class="wrap">
-<div class="visual"><div class="card"><h4>Your Cyber Health Check</h4>
+<div class="visual"><div class="card"><h4 aria-level="3">Your Cyber Health Check</h4>
 <div class="score"><div class="ring"><div>72<small>/100</small></div></div><div><b>Good, with a few gaps</b><br/><span style="color:#6B7088;font-size:.95rem">A clear report with your top fixes, in plain English.</span></div></div>
 <div class="checks"><div>Backups<span class="ok">✓ OK</span></div><div>Passwords &amp; 2-step login<span class="fix">Fix</span></div><div>Email spoofing protection<span class="fix">Fix</span></div><div>Website security<span class="ok">✓ OK</span></div></div></div></div>
 <div>
@@ -181,7 +184,7 @@ a{color:inherit}
 </div></section>
 
 <section class="svc flip" id="gdpr"><div class="wrap">
-<div class="visual"><div class="card"><h4>Your compliance pack</h4>
+<div class="visual"><div class="card"><h4 aria-level="3">Your compliance pack</h4>
 <div class="doc"><div><span>✓</span>ICO registration, done for you</div><div><span>✓</span>Privacy policy for your website</div><div><span>✓</span>Consent and data records</div><div><span>✓</span>Simple staff guidance</div></div></div></div>
 <div>
 <p class="kicker">ICO &amp; GDPR</p>
@@ -211,5 +214,5 @@ a{color:inherit}
 <div class="btns"><a class="btn btn-fill" href="contact.html">Contact Nicki</a><a class="btn btn-line" href="websites.html#preview">Free homepage preview</a></div>
 </div></section>
 </main>
-<div id="footer-placeholder"></div><script src="js/footer-loader.js?v=1"></script><script src="nav.js?v=2027"></script></body>
+<div id="footer-placeholder"></div><script src="js/footer-loader.js?v=1"></script><script src="nav.js?v=2028"></script></body>
 </html>

@@ -5,6 +5,7 @@
 <meta charset="utf-8"/>
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self'; form-action 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; upgrade-insecure-requests">
 <script src="js/guard.js?v=1"></script>
+<script src="js/access.js?v=1" defer></script>
 <meta name="referrer" content="strict-origin-when-cross-origin"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Why aren't kids excited about cyber security? | Eze Digital Blog</title>
@@ -114,12 +115,14 @@
         #footer-placeholder { position: relative; z-index: 60; width: 100%; margin: 0; padding: 2rem 0 0; }
         @media (max-width: 768px) { header { padding: 1rem 1.2rem; } .page-wrapper { padding: 5rem 1.2rem 0; } .panel { padding: 1.5rem 1.3rem; } h1 { font-size:1.75rem; } }
     </style>
-<link href="site-fixes.css?v=3" rel="stylesheet"/><link href="site-header.css?v=5" rel="stylesheet"/></head>
+<link href="site-fixes.css?v=3" rel="stylesheet"/><link href="site-header.css?v=5" rel="stylesheet"/><link rel="stylesheet" href="js/access.css?v=1">
+</head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <div class="static-canvas"></div>
 <header><div id="nav-container"></div></header>
 <div class="scrollable-pages">
-<div class="page-wrapper">
+<div class="page-wrapper" id="main" role="main" tabindex="-1">
 <a class="back" href="blog.html">← All posts</a>
 <div class="panel">
 <div class="kicker">Academy · 12 November 2026 · 4 min read</div>
@@ -164,5 +167,5 @@
 </div>
 <!-- NAV — central system (must be last) -->
 
-<div id="footer-placeholder"></div><script src="js/footer-loader.js?v=1"></script><script src="nav.js?v=2027"></script></body>
+<div id="footer-placeholder"></div><script src="js/footer-loader.js?v=1"></script><script src="nav.js?v=2028"></script></body>
 </html>

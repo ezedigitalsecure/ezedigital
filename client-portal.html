@@ -5,6 +5,7 @@
 <meta charset="utf-8"/>
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://formspree.io/f/mvkoqvnp; form-action https://formspree.io/f/mvkoqvnp; frame-src 'none'; object-src 'none'; base-uri 'none'; upgrade-insecure-requests">
 <script src="js/guard.js?v=1"></script>
+<script src="js/access.js?v=1" defer></script>
 <meta name="referrer" content="strict-origin-when-cross-origin"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Client Portal · Eze Digital</title>
@@ -230,12 +231,14 @@
             .two-col { grid-template-columns: 1fr; }
         }
     </style>
-<link href="site-fixes.css?v=3" rel="stylesheet"/><link href="site-header.css?v=5" rel="stylesheet"/></head>
+<link href="site-fixes.css?v=3" rel="stylesheet"/><link href="site-header.css?v=5" rel="stylesheet"/><link rel="stylesheet" href="js/access.css?v=1">
+</head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <div class="static-canvas"></div>
 <div class="scrollable-pages">
 <header><div id="nav-container"></div></header>
-<div class="page-wrapper">
+<div class="page-wrapper" id="main" role="main" tabindex="-1">
 <div class="hero">
 <p class="hero-category">Secure Client Access</p>
 <h1>Client Portal</h1>
@@ -283,5 +286,5 @@
 </div>
 <div id="footer-placeholder"></div>
 </div>
-<script src="js/footer-loader.js?v=1"></script><script src="nav.js?v=2027"></script></body>
+<script src="js/footer-loader.js?v=1"></script><script src="nav.js?v=2028"></script></body>
 </html>
