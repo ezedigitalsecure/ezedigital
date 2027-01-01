@@ -162,6 +162,7 @@ section[id]{scroll-margin-top:76px}
 @media(max-width:380px){.route li{font-size:.68rem}}
 @media(prefers-reduced-motion:reduce){.route:before,.route li:before{animation:none}.bib,.btn{transition:none}}
 </style>
+<style>.priv{display:flex!important;flex-direction:row!important;gap:.65rem!important;align-items:flex-start;justify-content:flex-start;width:100%;flex:1 0 100%;grid-column:1/-1;margin:.4rem 0 .6rem!important;font-size:.95rem!important;font-weight:500!important;line-height:1.5!important;letter-spacing:0!important;text-transform:none!important;text-align:left!important;cursor:pointer}.priv input{width:20px!important;height:20px!important;min-height:0!important;flex:0 0 20px!important;margin:.1rem 0 0!important;padding:0!important;accent-color:#1d6fd6;cursor:pointer}.priv a{color:inherit!important;text-decoration:underline!important;font-weight:700}</style>
 </head>
 <body>
 <header><div class="wrap">
@@ -238,6 +239,7 @@ section[id]{scroll-margin-top:76px}
 <div><label for="type">Type of delivery</label><select id="type" name="delivery_type"><option>Parcel or documents</option><option>Shop or takeaway order</option><option>Marketplace / eBay collection</option><option>Regular business runs</option></select></div>
 <div><label for="w">When do you need it?</label><select id="w" name="when"><option>Today</option><option>Tomorrow</option><option>Another day</option><option>Regular / ongoing</option></select></div>
 <div class="full"><label for="d">What are we delivering?</label><textarea id="d" name="details" placeholder="e.g. A small table from Facebook Marketplace, fits in a car boot"></textarea></div>
+<label class="priv"><input type="checkbox" name="privacy_notice" value="Read and agreed" required/><span>I've read the <a href="privacy.html" target="_blank" rel="noopener">privacy notice</a> and I'm happy for my details to be used to answer me.</span></label>
 <div class="full"><button class="btn" type="submit">Get my quote</button></div>
 </form>
 <div class="thanks" id="thanks">✅ Thanks! We'll be in touch shortly with your quote.</div>
