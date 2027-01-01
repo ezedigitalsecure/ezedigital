@@ -2,7 +2,8 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8"/>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self' https://formspree.io; form-action 'self' https://formspree.io; frame-src 'none'; object-src 'none'; base-uri 'self'; upgrade-insecure-requests"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://formspree.io/f/mvkoqvnp; form-action https://formspree.io/f/mvkoqvnp; frame-src 'none'; object-src 'none'; base-uri 'none'; upgrade-insecure-requests">
+<script src="js/guard.js?v=1"></script>
 <meta name="referrer" content="strict-origin-when-cross-origin"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <link rel="icon" type="image/svg+xml" href="icon.svg?v=2"/>
@@ -251,21 +252,10 @@ section[id]{scroll-margin-top:76px}
 <div><p style="margin:0 0 1rem"><svg viewBox="2 4 464 92" width="242" height="48" role="img" aria-label="Marathon Wiltshire" style="max-width:100%"><use href="#mlogo"/></svg></p><p>Parcels, shop orders and Marketplace collections, delivered by a friendly local driver.</p><a class="btn" href="#contact">Book a delivery</a></div>
 <div><h3>Find your way</h3><ul><li><a href="#services">What we deliver</a></li><li><a href="#how">How it works</a></li><li><a href="#faq">FAQs</a></li><li><a href="#contact">Book</a></li><li><a href="privacy.html">Privacy</a></li></ul></div>
 <div><h3>On the route</h3><ul><li>Calne</li><li>Chippenham</li><li>Swindon</li><li>Bath</li><li>Bristol</li><li>Nearby villages</li><li><a href="tel:+447778997092"><b>07778 997092</b></a></li></ul></div>
-</div><div class="fend"><span>© <span class="yr">2027</span> Marathon Wiltshire</span><span>Secured, designed &amp; hosted by <a href="https://ezedigital.co.uk/">Eze Digital</a></span></div></div></footer><script>document.querySelectorAll(".yr").forEach(function(e){e.textContent=new Date().getFullYear()})</script>
+</div><div class="fend"><span>© <span class="yr">2027</span> Marathon Wiltshire</span><span>Secured, designed &amp; hosted by <a href="https://ezedigital.co.uk/">Eze Digital</a></span></div></div></footer><script src="js/index-1.js?v=1"></script>
 
-<script>if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelector('.flag').pauseAnimations();</script>
-<script>(() => {
- const f = document.getElementById('quote-form'), t = document.getElementById('thanks');
- f.addEventListener('submit', async e => {
-  e.preventDefault(); const b = f.querySelector('button'); b.disabled = true;
-  try {
-   const r = await fetch(f.action, { method: 'POST', body: new FormData(f), headers: { Accept: 'application/json' } });
-   if (!r.ok) throw new Error();
-   f.hidden = true; t.style.display = 'block';
-  } catch { b.textContent = 'Sorry, something went wrong. Please call instead.'; }
-  finally { b.disabled = false; }
- });
-})();</script>
+<script src="js/index-2.js?v=1"></script>
+<script src="js/index-3.js?v=1"></script>
 <script src="new-year.js" defer data-colors="#FF6B2C,#FFFFFF,#FFC94D,#6FA8FF" data-sky="rgba(14,23,44,.93)" data-font="Barlow,Arial,sans-serif" data-line="Here’s to going the distance in 2027." data-from="From all of us at Marathon" data-weight="800"></script>
 </body>
 </html>

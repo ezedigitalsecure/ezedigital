@@ -2,7 +2,8 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8"/>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self' https://formspree.io; form-action 'self' https://formspree.io; frame-src 'none'; object-src 'none'; base-uri 'self'; upgrade-insecure-requests"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://formspree.io/f/mvkoqvnp; form-action https://formspree.io/f/mvkoqvnp; frame-src 'none'; object-src 'none'; base-uri 'none'; upgrade-insecure-requests">
+<script src="js/guard.js?v=1"></script>
 <meta name="referrer" content="strict-origin-when-cross-origin"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <link rel="icon" type="image/svg+xml" href="crown-icon.svg"/>
@@ -396,53 +397,11 @@ footer .fend a{color:#FFC73A}
 <div><h3>Dig around</h3><ul><li><a href="#work">Recent work</a></li><li><a href="#services">Services</a></li><li><a href="#about">About</a></li><li><a href="#blog">Blog</a></li><li><a href="#college">College</a></li><li><a href="#contact">Get a quote</a></li><li><a href="privacy.html">Privacy</a></li></ul></div>
 <div><h3>My patch</h3><ul><li>Calne</li><li>Chippenham</li><li>Corsham</li><li>Devizes</li><li>Melksham</li><li>Derry Hill</li><li>Compton Bassett</li></ul></div>
 </div><div class="buried" aria-hidden="true"><svg class="boot" viewBox="0 0 130 120" aria-hidden="true"><path d="M30 8 L72 8 Q70 40 74 58 Q104 62 114 78 Q118 88 116 98 H30 Q26 60 30 8Z" fill="#7A5230" stroke="#24150b" stroke-width="4" stroke-linejoin="round"/><path d="M28 98 H118 V108 H28Z" fill="#24150b"/><path d="M29 20 H72" stroke="#A9794B" stroke-width="6"/><path d="M58 34 l18 -5 M58 45 l18 -4 M60 57 l18 -4" stroke="#F0D58A" stroke-width="4" stroke-linecap="round"/><path d="M98 80 q10 4 9 14" stroke="#24150b" stroke-width="3" fill="none"/><path d="M50 8 q-6 -14 -18 -6 M52 8 q2 -14 14 -8" stroke="#73C741" stroke-width="5" fill="none" stroke-linecap="round"/></svg><svg class="worm" viewBox="0 0 130 60" aria-hidden="true"><path d="M10 42 Q28 6 50 34 T92 30 Q104 20 114 26" fill="none" stroke="#7E3B40" stroke-width="17" stroke-linecap="round"/><path d="M10 42 Q28 6 50 34 T92 30 Q104 20 114 26" fill="none" stroke="#E79A94" stroke-width="13" stroke-linecap="round"/><circle cx="113" cy="23" r="2.6" fill="#24150b"/><path d="M110 31q5 4 9-1" stroke="#24150b" stroke-width="2" fill="none" stroke-linecap="round"/></svg><svg class="trowel" viewBox="0 0 150 60" aria-hidden="true"><path d="M4 30 Q26 8 66 14 L72 30 L66 46 Q26 52 4 30Z" fill="#AEB9BF" stroke="#24150b" stroke-width="3.5" stroke-linejoin="round"/><path d="M14 30 H70" stroke="#7C888F" stroke-width="3"/><path d="M70 30 H98" stroke="#5E6A70" stroke-width="7"/><rect x="94" y="20" width="50" height="20" rx="10" fill="#E4572E" stroke="#24150b" stroke-width="3.5"/></svg></div>
-<div class="fend"><span>© <span class="yr">2027</span> Charlie King Home &amp; Garden</span><span>Secured, designed &amp; hosted by <a href="https://ezedigital.co.uk/">Eze Digital</a></span></div></div></footer><script>document.querySelectorAll(".yr").forEach(function(e){e.textContent=new Date().getFullYear()})</script>
+<div class="fend"><span>© <span class="yr">2027</span> Charlie King Home &amp; Garden</span><span>Secured, designed &amp; hosted by <a href="https://ezedigital.co.uk/">Eze Digital</a></span></div></div></footer><script src="js/index-1.js?v=1"></script>
 
-<script>(() => {
- const f = document.getElementById('quote-form'), t = document.getElementById('thanks');
- f.addEventListener('submit', async e => {
-  e.preventDefault(); const b = f.querySelector('button'); b.disabled = true;
-  try {
-   const r = await fetch(f.action, { method: 'POST', body: new FormData(f), headers: { Accept: 'application/json' } });
-   if (!r.ok) throw new Error();
-   f.hidden = true; t.style.display = 'block';
-  } catch { b.textContent = 'Sorry, something went wrong. Please call instead.'; }
-  finally { b.disabled = false; }
- });
-})();</script>
-<script>(() => {
- if (!('IntersectionObserver' in window)) return;
- document.documentElement.classList.add('js');
- const o = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); o.unobserve(e.target); } }), { threshold: .12 });
- document.querySelectorAll('.card,.photo,.why div,.big-call').forEach((el, i) => { el.classList.add('rise'); o.observe(el); });
- document.querySelectorAll('.rise').forEach(el => el.addEventListener('transitionend', () => el.classList.contains('in') && el.classList.remove('rise', 'in'), { once: true }));
-})();</script>
-<script>(() => {
- const box = document.getElementById('dig'); if (!box) return;
- const holes = [...box.querySelectorAll('.hole')], say = document.getElementById('dig-say'), again = document.getElementById('dig-again'), prize = document.getElementById('prize'), tell = document.getElementById('worms');
- const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
- let at = -1, got = 0, missed = 0, timer = 0, back = 0;
- const down = () => { if (at >= 0) { holes[at].classList.remove('up'); holes[at].setAttribute('aria-label', 'Hole ' + (at + 1)); } at = -1; };
- const pop = i => { down(); at = i; holes[i].classList.remove('got'); holes[i].classList.add('up'); holes[i].setAttribute('aria-label', 'Worm in hole ' + (i + 1)); };
- const next = () => {
-  clearTimeout(timer);
-  let i; do i = Math.floor(Math.random() * holes.length); while (i === at || holes[i].classList.contains('got'));
-  pop(i);
-  if (!still && missed < 8) timer = setTimeout(() => { missed++; next(); }, 2400 - got * 150);
- };
- const lines = ['', 'Got one! Four to go.', 'Two! They\'re quick, these.', 'Three! You\'re good at this.', 'Four! One more...'];
- holes.forEach((h, i) => h.addEventListener('click', () => {
-  if (i !== at) return;
-  clearTimeout(timer); down(); h.classList.add('got'); setTimeout(() => h.classList.remove('got'), 450); got++; missed = 0;
-  if (got < 5) { say.textContent = lines[got]; timer = setTimeout(next, 350); return; }
-  say.textContent = 'All five! You won the golden shovel!'; tell.disabled = false; setTimeout(() => { prize.hidden = false; again.focus({ preventScroll: true }); }, 450);
- }));
- again.addEventListener('click', () => { plot.classList.remove('go'); void plot.offsetWidth; document.getElementById('winner').hidden = false; plot.classList.add('go'); plot.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' }); setTimeout(() => plot.classList.remove('go'), 4600); if (matchMedia('(hover: hover)').matches) setTimeout(() => document.getElementById('n').focus({ preventScroll: true }), still ? 0 : 2400); clearTimeout(back); back = setTimeout(() => { got = missed = 0; prize.hidden = true; say.textContent = 'Tap a worm to start. Can you catch five?'; pop(1); }, 20000); });
- const plot = document.getElementById('plot'), dirt = plot.querySelector('.digging');
- dirt.insertBefore(prize.querySelector('svg').cloneNode(true), dirt.children[1]);
- dirt.querySelectorAll('i').forEach((c, i) => { c.style.setProperty('--k', i % 3); c.style.setProperty('--x', [-120, -70, 95, -150, 60, 130, -95, -40, 150][i] + 'px'); });
- pop(1);
-})();</script>
+<script src="js/index-2.js?v=1"></script>
+<script src="js/index-3.js?v=1"></script>
+<script src="js/index-4.js?v=1"></script>
 <script src="new-year.js" defer data-colors="#FFD54A,#8BC34A,#FFFFFF,#FF7A59,#7FD0FF" data-sky="rgba(18,40,28,.93)" data-font="'Lilita One',Nunito,sans-serif" data-line="Here’s to greener grass in 2027." data-from="From Charlie"></script>
 </body>
 </html>

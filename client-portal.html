@@ -3,7 +3,8 @@
 <head>
 <meta name="robots" content="noindex"/>
 <meta charset="utf-8"/>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self' https://formspree.io; form-action 'self' https://formspree.io; frame-src 'none'; object-src 'none'; base-uri 'self'; upgrade-insecure-requests"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://formspree.io/f/mvkoqvnp; form-action https://formspree.io/f/mvkoqvnp; frame-src 'none'; object-src 'none'; base-uri 'none'; upgrade-insecure-requests">
+<script src="js/guard.js?v=1"></script>
 <meta name="referrer" content="strict-origin-when-cross-origin"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Client Portal · Eze Digital</title>
@@ -238,59 +239,49 @@
 <div class="hero">
 <p class="hero-category">Secure Client Access</p>
 <h1>Client Portal</h1>
-<p>Your secure dashboard for security reports, support tickets, and website maintenance updates — everything we manage for you, in one protected place.</p>
+<p>Your security reports, support requests and website maintenance updates, sent privately to you.</p>
 </div>
 <div class="info-banner">
-<h2 class="banner-subheading">Sign In to Your Account</h2>
-<p class="banner-text">Client access is included with every ongoing support and monitoring package. Enter your details below.</p>
+<h2 class="banner-subheading">Your Reports and Support</h2>
+<p class="banner-text">Client access is included with every ongoing support and monitoring package. Everything comes straight to you, so there's no extra password to remember or lose.</p>
 </div>
 <div class="pricing-container">
-<h2 class="section-heading">Client Login</h2>
-<p class="section-subtitle">Enter your registered email and password.</p>
+<h2 class="section-heading">Need Something?</h2>
+<p class="section-subtitle">Ask for a report, raise a support request or check on work in progress.</p>
 <div class="pricing-block">
-<form onsubmit="document.getElementById('portalError').style.display='block'; return false;">
-<p style="color:#00B8BB; font-size:0.8rem; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:0.5rem; text-align:left;">Email Address</p>
-<input type="text" placeholder="you@example.com" style="width:100%; padding:0.85rem 1rem; margin-bottom:1.2rem; background:rgba(0,12,14,0.9); border:1px solid rgba(0,184,187,0.35); border-radius:8px; color:#fff; font-size:1rem; outline:none;">
-<p style="color:#00B8BB; font-size:0.8rem; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:0.5rem; text-align:left;">Password</p>
-<input type="password" placeholder="Enter your password" style="width:100%; padding:0.85rem 1rem; margin-bottom:1.2rem; background:rgba(0,12,14,0.9); border:1px solid rgba(0,184,187,0.35); border-radius:8px; color:#fff; font-size:1rem; outline:none;">
-<button type="submit" class="btn-primary" style="width:100%;">Sign In</button>
-<p style="margin-top:1rem; font-size:0.85rem; text-align:center;"><a href="contact.html" style="color:#00B8BB; text-decoration:none;">Forgotten your password?</a></p>
-<div id="portalError" style="display:none; margin-top:1.5rem; padding:1rem; background:rgba(255,82,82,0.08); border:1px solid rgba(255,82,82,0.3); border-radius:8px; color:#ff8a80; font-size:0.9rem;">Incorrect email or password. Please try again, or contact us to reset your client access.</div>
-</form>
+<p style="margin-bottom:1.4rem;color:#fff;text-align:center;">Tell us what you need and we'll reply to the email address we hold for you. We'll never ask for your passwords.</p>
+<a class="btn-primary" href="contact.html" style="display:block;text-align:center;">Contact Us</a>
 </div>
 </div>
 <section class="two-col">
 <div class="block">
-<h3>What You Can Access</h3>
+<h3>What You Can Ask For</h3>
 <ul>
 <li><strong>Security Reports</strong> — monthly scans, threat summaries, and recommendations</li>
 <li><strong>Support Tickets</strong> — track ongoing work and request updates</li>
 <li><strong>Maintenance Logs</strong> — see every update, backup, and change made to your site</li>
-<li><strong>Uptime Status</strong> — live monitoring of your website availability</li>
+<li><strong>Uptime Status</strong> — how your website has been running</li>
 </ul>
 </div>
 <div class="block">
-<h3>How to Get Access</h3>
+<h3>How It Works</h3>
 <ul>
-<li>Client portal access is included with all ongoing support and monitoring packages</li>
-<li>Your login details are sent by email when your support plan begins</li>
-<li>Access is individual and secure — each client has their own credentials</li>
-<li>Don't have access yet? Contact us to add portal access to your plan</li>
+<li>Reports and updates are included with all ongoing support and monitoring packages</li>
+<li>Reports go only to the email address we agreed with you</li>
+<li>Nothing about your business is kept on this website</li>
+<li>Not on a support plan yet? Contact us to talk about one</li>
 </ul>
 </div>
 </section>
 <section>
 <div class="cta-box">
-<h3>Need client portal access?</h3>
-<p>If you're an existing support or monitoring client and don't have your login yet, get in touch and we'll set up your secure access the same day.</p>
-<a class="btn-primary" href="contact.html">Request Portal Access</a>
+<h3>Not a client yet?</h3>
+<p>If you'd like somebody keeping an eye on your website and security, get in touch for a chat.</p>
+<a class="btn-primary" href="contact.html">Talk to Us</a>
 </div>
 </section>
 </div>
 <div id="footer-placeholder"></div>
 </div>
-<script>fetch('footer.html')
- .then(response => { if (!response.ok) throw new Error('Footer unavailable'); return response.text(); })
- .then(html => { const host = document.getElementById('footer-placeholder'); if (host) host.innerHTML = html; })
- .catch(error => console.error('Footer load error:', error));</script><script src="nav.js?v=2027"></script></body>
+<script src="js/footer-loader.js?v=1"></script><script src="nav.js?v=2027"></script></body>
 </html>

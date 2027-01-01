@@ -4,7 +4,8 @@
 <head>
 <meta name="robots" content="noindex"/>
 <meta charset="utf-8"/>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self' https://formspree.io; form-action 'self' https://formspree.io; frame-src 'none'; object-src 'none'; base-uri 'self'; upgrade-insecure-requests"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self'; form-action 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; upgrade-insecure-requests">
+<script src="js/guard.js?v=1"></script>
 <meta name="referrer" content="strict-origin-when-cross-origin"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Student Portal · Eze Digital</title>
@@ -330,88 +331,6 @@
         }
         .security-note ul { padding-left: 1.25rem; margin-top: 0.5rem; }
         .security-note strong { color: #ffcc80; }
-        .modal-overlay {
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 8, 10, 0.82);
-            backdrop-filter: blur(4px);
-            z-index: 200;
-            display: none;
-            align-items: center;
-            justify-content: center;
-            padding: 1rem;
-        }
-        .modal-overlay.open { display: flex; }
-        .modal {
-            background: rgba(0, 24, 28, 0.98);
-            border: 1px solid rgba(0, 184, 187, 0.4);
-            border-radius: 14px;
-            padding: 2rem;
-            max-width: 420px;
-            width: 100%;
-            position: relative;
-            box-shadow: 0 0 40px rgba(0, 184, 187, 0.2);
-        }
-        .modal-close {
-            position: absolute;
-            top: 0.9rem; right: 1rem;
-            background: none;
-            border: none;
-            color: #00B8BB;
-            font-size: 1.4rem;
-            cursor: pointer;
-            line-height: 1;
-        }
-        .modal-close:hover { color: #00E6E9; }
-        .modal h3 {
-            color: #00E6E9;
-            font-size: 1.2rem;
-            margin-bottom: 0.4rem;
-        }
-        .modal-course-name {
-            color: #B2F0F2;
-            font-size: 0.9rem;
-            margin-bottom: 1.25rem;
-            line-height: 1.5;
-        }
-        .modal label {
-            display: block;
-            color: #00B8BB;
-            font-size: 0.8rem;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            margin-bottom: 0.5rem;
-        }
-        .modal input[type="password"] {
-            width: 100%;
-            padding: 0.8rem 1rem;
-            background: rgba(0, 12, 14, 0.9);
-            border: 1px solid rgba(0, 184, 187, 0.35);
-            border-radius: 8px;
-            color: #fff;
-            font-size: 1rem;
-            margin-bottom: 0.5rem;
-            outline: none;
-        }
-        .modal input[type="password"]:focus {
-            border-color: #00E6E9;
-            box-shadow: 0 0 0 2px rgba(0, 230, 233, 0.15);
-        }
-        .modal-error {
-            color: #ff8a65;
-            font-size: 0.82rem;
-            min-height: 1.2em;
-            margin-bottom: 0.8rem;
-            display: none;
-        }
-        .modal-error.show { display: block; }
-        .modal .btn-primary { margin-top: 0.4rem; }
-        .modal-hint {
-            margin-top: 1rem;
-            font-size: 0.78rem;
-            color: #00888A;
-            line-height: 1.5;
-        }
         #footer-placeholder { margin-top: 3rem; }
         .fallback-footer {
             background: rgba(0, 12, 14, 0.92);
@@ -464,11 +383,11 @@
 <div class="hero">
 <p class="hero-category">Eze Digital Academy</p>
 <h1>Student Portal</h1>
-<p>Secure access to your course manuals, slides and resources. Each course is unlocked separately with the password you were given on enrolment.</p>
+<p>Your course manuals, slides and resources, sent privately to you after you enrol.</p>
 </div>
 <div class="info-banner">
 <h2 class="banner-subheading">Your Courses</h2>
-<p class="banner-text">Select <strong>Enter Course Password</strong> on a course to unlock its resources. Once unlocked, access stays open for this browser session — you won't need to re-enter the password until you close the tab.</p>
+<p class="banner-text">Choose your course and ask for your materials. We check your enrolment, then send them straight to you.</p>
 <div class="cpd-text">
 <h3>CPD Accreditation in Progress</h3>
 <p>All course materials are going through formal Continuing Professional Development accreditation, and are built to current standards.</p>
@@ -477,214 +396,18 @@
 <!-- === BLACK BOX WRAPPER === -->
 <div class="resources-section">
 <h2 class="section-heading">Course Resources</h2>
-<p class="section-subtitle">Course materials — download your manual and supporting resources for each enrolled course.</p>
+<p class="section-subtitle">Ask for the manual and supporting resources for the course you're enrolled on.</p>
 <div class="courses-grid" id="coursesGrid"></div>
 </div>
 <div class="security-note">
-<h3>Important — How Access Is Protected</h3>
-<p>This page uses a password gate to keep the course list tidy and private. For <strong>real security</strong> of the PDF files themselves, your course files are stored in separate password-protected folders on the server.</p>
-<ul>
-<li>Each course's files live in their own folder with their own password — a student on one course cannot access another course's files.</li>
-<li>Even if someone guesses a direct PDF link, the server will still ask for that course's credentials before serving the file.</li>
-<li>Passwords are issued by Eze Digital on enrolment and can be changed at any time — just get in touch.</li>
-</ul>
-<p style="margin-top:0.75rem;">Lost your password? <strong>Contact Eze Digital</strong> via the contact page and we'll re-issue your course access details after verifying your enrolment.</p>
+<h3>How your materials are protected</h3>
+<p>Course files aren't kept on this website, so there's nothing here for anybody to break into. They're sent only to enrolled students, after we've checked who's asking.</p>
+<p style="margin-top:0.75rem;">Lost your copy? <a href="contact.html" style="color:#00E6E9;">Contact Eze Digital</a> and we'll send it again.</p>
 </div>
 </div>
 
 
 </div>
-<div class="modal-overlay" id="modalOverlay">
-<div aria-labelledby="modalTitle" aria-modal="true" class="modal" role="dialog">
-<button aria-label="Close" class="modal-close" id="modalClose">×</button>
-<h3 id="modalTitle">Enter Course Password</h3>
-<div class="modal-course-name" id="modalCourseName"></div>
-<label for="pwInput">Course Password</label>
-<input autocomplete="off" id="pwInput" placeholder="Enter your course password" type="password"/>
-<div class="modal-error" id="modalError">Incorrect password. Please try again or contact us if you've lost your details.</div>
-<button class="btn-primary" id="pwSubmit">Unlock Course</button>
-<div class="modal-hint">Passwords are case-sensitive. Your password was sent after enrolment.</div>
-</div>
-</div>
-
-<script>
-    (function () {
-        var COURSES = [
-            {
-                slug: 'cyber',
-                title: 'Cybersecurity Awareness for Everyone',
-                level: 'Half Day · 3 Hours',
-                desc: 'Practical, plain-English training for all staff — spot phishing, protect accounts, handle data safely and report incidents.',
-                meta: ['Half Day', '3 Hours', 'From £295'],
-                passwordHash: 'beec5a9719acdff3f4b8320a16068443e8ba17647577111dd657982fe1291e56',
-                files: [
-                    { label: '📄 Course Manual', url: '#' },
-                    { label: '📊 Presentation Slides', url: '#' },
-                    { label: '📋 Quick Reference Pack', url: '#' }
-                ]
-            },
-            {
-                slug: 'gdpr',
-                title: 'Data Protection & UK GDPR Essentials',
-                level: 'One Day · 6 Hours',
-                desc: 'Legal obligations, consent, subject access requests and practical data security — with template resources and post-session support.',
-                meta: ['One Day', '6 Hours', 'From £495'],
-                passwordHash: '6ffa78a35ee83a5b1f1a8adf5da0dd35d84dde3f291066f3a0f1cecd0d0c0353',
-                files: [
-                    { label: '📄 Course Manual', url: '#' },
-                    { label: '📊 Presentation Slides', url: '#' },
-                    { label: '📋 Compliance Template Pack', url: '#' }
-                ]
-            },
-            {
-                slug: 'systems',
-                title: 'Secure Systems & Infrastructure',
-                level: 'Two Days · 12 Hours',
-                desc: 'Network hardening, secure remote access, monitoring and building a security-first culture — for IT teams and leaders.',
-                meta: ['Two Days', '12 Hours', 'From £895'],
-                passwordHash: '1449f772ed9121d56ed5752be104d36f942c0f7532d754d537b74ef9ad1b5630',
-                files: [
-                    { label: '📄 Course Manual', url: '#' },
-                    { label: '📊 Presentation Slides', url: '#' },
-                    { label: '🔐 Technical Policy Pack', url: '#' }
-                ]
-            },
-            {
-                slug: 'bespoke',
-                title: 'Bespoke Tailored Training',
-                level: 'Custom · CPD accreditation in progress',
-                desc: 'Custom content built around your organisation — your policies, your risks, your scenarios. Access materials from your tailored session here.',
-                meta: ['Custom', 'CPD accreditation in progress', 'From £595/day'],
-                passwordHash: '1fb3cf11aad96126f983d6c5bcdcb6a53a14b2c10aef84a39e862604d6645b02',
-                files: [
-                    { label: '📄 Course Manual', url: '#' },
-                    { label: '📊 Custom Presentation', url: '#' },
-                    { label: '📁 Your Organisation Resources', url: '#' }
-                ]
-            }
-        ];
-
-        var STORAGE_PREFIX = 'ezedigital_unlocked_';
-        var activeSlug = null;
-
-        function isUnlocked(slug) {
-            try { return sessionStorage.getItem(STORAGE_PREFIX + slug) === '1'; }
-            catch (e) { return false; }
-        }
-        function setUnlocked(slug) {
-            try { sessionStorage.setItem(STORAGE_PREFIX + slug, '1'); } catch (e) {}
-        }
-        // Passwords are stored only as salted SHA-256 hashes, never as plain text.
-        function verifyPassword(input, course) {
-            var data = new TextEncoder().encode('ezedigital-portal:' + input.trim());
-            return crypto.subtle.digest('SHA-256', data).then(function (buf) {
-                var hex = Array.prototype.map.call(new Uint8Array(buf), function (b) {
-                    return ('0' + b.toString(16)).slice(-2);
-                }).join('');
-                return hex === course.passwordHash;
-            }).catch(function () { return false; });
-        }
-
-        var grid = document.getElementById('coursesGrid');
-        COURSES.forEach(function (c) {
-            var unlocked = isUnlocked(c.slug);
-            var card = document.createElement('div');
-            card.className = 'course-card' + (unlocked ? ' unlocked' : '');
-            card.id = 'card-' + c.slug;
-            var fileLinks = c.files.map(function (f) {
-                return '<a class="btn-ghost" href="' + f.url + '" target="_blank" rel="noopener">' + f.label + '</a>';
-            }).join('');
-            card.innerHTML =
-                '<div class="course-top">' +
-                    '<span class="course-level">' + c.level + '</span>' +
-                    '<span class="lock-status ' + (unlocked ? 'unlocked' : 'locked') + '">' +
-                        (unlocked ?
-                            '<svg class="lock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg> Unlocked' :
-                            '<svg class="lock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> Locked') +
-                    '</span>' +
-                '</div>' +
-                '<h3>' + c.title + '</h3>' +
-                '<p>' + c.desc + '</p>' +
-                '<div class="course-meta">' + c.meta.map(function (m) { return '<span>' + m + '</span>'; }).join('') + '</div>' +
-                '<div class="course-actions">' +
-                    '<div class="locked-cta">' +
-                        '<button class="btn-primary" data-slug="' + c.slug + '">Enter Course Password</button>' +
-                    '</div>' +
-                    '<div class="unlocked-resources">' +
-                        '<span class="res-label">Download your resources</span>' +
-                        fileLinks +
-                    '</div>' +
-                '</div>';
-            grid.appendChild(card);
-        });
-
-        var overlay = document.getElementById('modalOverlay');
-        var pwInput = document.getElementById('pwInput');
-        var pwSubmit = document.getElementById('pwSubmit');
-        var modalError = document.getElementById('modalError');
-        var modalCourseName = document.getElementById('modalCourseName');
-        var submitting = false;
-
-        function openModal(slug) {
-            var course = COURSES.find(function (c) { return c.slug === slug; });
-            if (!course) return;
-            activeSlug = slug;
-            modalCourseName.textContent = course.title;
-            pwInput.value = '';
-            modalError.classList.remove('show');
-            overlay.classList.add('open');
-            setTimeout(function () { pwInput.focus(); }, 50);
-        }
-        function closeModal() {
-            overlay.classList.remove('open');
-            activeSlug = null;
-            submitting = false;
-        }
-
-        grid.addEventListener('click', function (e) {
-            var btn = e.target.closest('button[data-slug]');
-            if (btn) openModal(btn.getAttribute('data-slug'));
-        });
-        document.getElementById('modalClose').addEventListener('click', closeModal);
-        overlay.addEventListener('click', function (e) { if (e.target === overlay) closeModal(); });
-        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeModal(); });
-
-        function doSubmit() {
-            if (submitting || !activeSlug) return;
-            var course = COURSES.find(function (c) { return c.slug === activeSlug; });
-            if (!course) return;
-            submitting = true;
-            pwSubmit.textContent = 'Verifying…';
-            modalError.classList.remove('show');
-
-            setTimeout(function () { verifyPassword(pwInput.value, course).then(function (ok) {
-                submitting = false;
-                pwSubmit.textContent = 'Unlock Course';
-                if (ok) {
-                    setUnlocked(activeSlug);
-                    var card = document.getElementById('card-' + activeSlug);
-                    if (card) {
-                        card.classList.add('unlocked');
-                        var ls = card.querySelector('.lock-status');
-                        if (ls) {
-                            ls.className = 'lock-status unlocked';
-                            ls.innerHTML = '<svg class="lock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg> Unlocked';
-                        }
-                    }
-                    closeModal();
-                } else {
-                    modalError.classList.add('show');
-                    pwInput.select();
-                }
-            }); }, 400);
-        }
-
-        pwSubmit.addEventListener('click', doSubmit);
-        pwInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') doSubmit(); });
-    })();
-    </script>
-<div id="footer-placeholder"></div><script>fetch('footer.html')
- .then(response => { if (!response.ok) throw new Error('Footer unavailable'); return response.text(); })
- .then(html => { const host = document.getElementById('footer-placeholder'); if (host) host.innerHTML = html; })
- .catch(error => console.error('Footer load error:', error));</script><script src="nav.js?v=2027"></script></body>
+<script src="js/student-portal.js?v=1"></script>
+<div id="footer-placeholder"></div><script src="js/footer-loader.js?v=1"></script><script src="nav.js?v=2027"></script></body>
 </html>
