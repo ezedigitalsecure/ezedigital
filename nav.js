@@ -57,3 +57,11 @@
   document.addEventListener('keydown', e => { if (e.key === 'Escape') setOpen(false); });
   menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
 })();
+
+/* Keeps the year in the footer up to date by itself */
+(() => {
+  const box = document.getElementById('footer-placeholder');
+  const set = () => document.querySelectorAll('.yr').forEach(e => { const y = String(new Date().getFullYear()); if (e.textContent !== y) e.textContent = y; });
+  if (box) new MutationObserver(set).observe(box, { childList: true });
+  set();
+})();

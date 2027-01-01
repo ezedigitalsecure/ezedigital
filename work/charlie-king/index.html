@@ -160,7 +160,9 @@ header .wrap{max-width:none;height:var(--head);padding:0 clamp(1rem,3vw,3rem);po
 .brand small{font-family:Nunito,sans-serif;font-weight:800;opacity:1;margin-top:.25rem;letter-spacing:2px}
 nav a{font-weight:800;opacity:1}
 .cloud{position:absolute;width:110px;left:0;opacity:.75;animation:drift 70s linear infinite}
-.c1{top:6px}.c2{top:26px;width:74px;animation-duration:95s;animation-delay:-40s}.c3{top:0;width:140px;animation-duration:120s;animation-delay:-80s}
+.c1{top:32px}.c2{top:10px;width:74px;animation-duration:95s;animation-delay:-40s}.c3{top:26px;width:150px;animation-duration:120s;animation-delay:-80s}
+.sky{position:absolute;left:0;right:0;bottom:0;top:calc(-1*var(--head));z-index:1;pointer-events:none}
+.c4{top:130px;width:170px;animation-duration:85s;animation-delay:-12s}.c5{top:215px;width:120px;animation-duration:105s;animation-delay:-62s}.c6{top:300px;width:200px;animation-duration:130s;animation-delay:-100s}.c7{top:185px;width:150px;animation-duration:115s;animation-delay:-5s}
 @keyframes drift{from{transform:translateX(-160px)}to{transform:translateX(100vw)}}
 .top-clips{padding:1.3rem 0 1.4rem;background:linear-gradient(180deg,#58B9E6 0%,#A9DDF0 70%,#C9EBEF 100%)}
 .top-clips:before{right:22px;top:26px;width:92px;height:92px;box-shadow:0 0 0 14px rgba(255,210,77,.4),0 0 0 30px rgba(255,210,77,.2)}
@@ -172,7 +174,7 @@ nav a{font-weight:800;opacity:1}
 section[id]{scroll-margin-top:calc(var(--head) + var(--lawn) + var(--tick))}
 #work{scroll-margin-top:var(--head)}
 @media(max-width:520px){:root{--head:64px;--lawn:42px;--tick:36px}h1{font-size:2.75rem}h2{font-size:2.05rem}.crown{width:46px;height:42px}.brand{font-size:1.3rem;gap:.55rem}.brand small{font-size:.66rem;letter-spacing:1.4px}.top-clips{padding:.9rem 0 1rem}.top-clips:before{right:-34px;top:-20px}.strip .grass{height:24px}.strip .mower{width:58px;bottom:5px}.strip .ticker{font-size:.98rem}.top-clips+.strip+.hero{padding:2.2rem 0 2.6rem}}
-@media(prefers-reduced-motion:reduce){.cloud{animation:none}.c1{left:35%}.c2{left:60%}.c3{left:12%}}
+@media(prefers-reduced-motion:reduce){.cloud{animation:none}.c1{left:35%}.c2{left:60%}.c3{left:12%}.c4{left:1%}.c5{left:90%}.c6{left:84%}.c7{left:45%}}
 .sign{display:inline-block;position:relative;font-family:"Lilita One",Nunito,sans-serif;letter-spacing:.4px;font-size:1.08rem;color:#3B220C;background:repeating-linear-gradient(178deg,#D9A25F 0 9px,#CF9450 9px 11px,#DDA966 11px 20px);padding:.6rem 2.3rem .6rem 1.3rem;clip-path:polygon(0 0,calc(100% - 22px) 0,100% 50%,calc(100% - 22px) 100%,0 100%);transform:rotate(-2deg);margin-bottom:1.5rem}
 .strip .mower{width:68px}
 @media(max-width:520px){.strip .mower{width:50px}.sign{font-size:.98rem}}
@@ -281,7 +283,7 @@ footer .fend a{color:#FFC73A}
 </div></header>
 
 <main id="top">
-<section class="top-clips" id="work" aria-label="Recent work"><div class="wrap">
+<section class="top-clips" id="work" aria-label="Recent work"><div class="sky" aria-hidden="true"><svg class="cloud c1" viewBox="0 0 120 50"><path d="M22 46a15 15 0 0 1 1-30 24 24 0 0 1 45-5 18 18 0 0 1 27 12 12 12 0 0 1 3 23z" fill="#fff"/></svg><svg class="cloud c2" viewBox="0 0 120 50"><path d="M22 46a15 15 0 0 1 1-30 24 24 0 0 1 45-5 18 18 0 0 1 27 12 12 12 0 0 1 3 23z" fill="#fff"/></svg><svg class="cloud c3" viewBox="0 0 120 50"><path d="M22 46a15 15 0 0 1 1-30 24 24 0 0 1 45-5 18 18 0 0 1 27 12 12 12 0 0 1 3 23z" fill="#fff"/></svg><svg class="cloud c4" viewBox="0 0 120 50"><path d="M22 46a15 15 0 0 1 1-30 24 24 0 0 1 45-5 18 18 0 0 1 27 12 12 12 0 0 1 3 23z" fill="#fff"/></svg><svg class="cloud c5" viewBox="0 0 120 50"><path d="M22 46a15 15 0 0 1 1-30 24 24 0 0 1 45-5 18 18 0 0 1 27 12 12 12 0 0 1 3 23z" fill="#fff"/></svg><svg class="cloud c6" viewBox="0 0 120 50"><path d="M22 46a15 15 0 0 1 1-30 24 24 0 0 1 45-5 18 18 0 0 1 27 12 12 12 0 0 1 3 23z" fill="#fff"/></svg><svg class="cloud c7" viewBox="0 0 120 50"><path d="M22 46a15 15 0 0 1 1-30 24 24 0 0 1 45-5 18 18 0 0 1 27 12 12 12 0 0 1 3 23z" fill="#fff"/></svg></div><div class="wrap">
 <div class="tclip"><video src="charlie-king-raking-garden-calne.mp4" poster="charlie-king-raking-garden-calne.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Charlie raking a garden level"></video><p>Raking it level</p></div>
 <div class="tclip"><video src="charlie-king-laying-concrete-base-calne.mp4" poster="charlie-king-laying-concrete-base-calne.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Charlie mixing concrete for the base"></video><p>Laying the base</p></div>
 <div class="tclip"><video src="charlie-king-cabin-roof-calne.mp4" poster="charlie-king-cabin-roof-calne.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Time-lapse of Charlie fitting the cabin roof"></video><p>Fitting the roof</p></div>
@@ -392,7 +394,7 @@ footer .fend a{color:#FFC73A}
 <div><h3>Dig around</h3><ul><li><a href="#work">Recent work</a></li><li><a href="#services">Services</a></li><li><a href="#about">About</a></li><li><a href="#blog">Blog</a></li><li><a href="#college">College</a></li><li><a href="#contact">Get a quote</a></li><li><a href="privacy.html">Privacy</a></li></ul></div>
 <div><h3>My patch</h3><ul><li>Calne</li><li>Chippenham</li><li>Corsham</li><li>Devizes</li><li>Melksham</li><li>Derry Hill</li><li>Compton Bassett</li></ul></div>
 </div><div class="buried" aria-hidden="true"><svg class="boot" viewBox="0 0 130 120" aria-hidden="true"><path d="M30 8 L72 8 Q70 40 74 58 Q104 62 114 78 Q118 88 116 98 H30 Q26 60 30 8Z" fill="#7A5230" stroke="#24150b" stroke-width="4" stroke-linejoin="round"/><path d="M28 98 H118 V108 H28Z" fill="#24150b"/><path d="M29 20 H72" stroke="#A9794B" stroke-width="6"/><path d="M58 34 l18 -5 M58 45 l18 -4 M60 57 l18 -4" stroke="#F0D58A" stroke-width="4" stroke-linecap="round"/><path d="M98 80 q10 4 9 14" stroke="#24150b" stroke-width="3" fill="none"/><path d="M50 8 q-6 -14 -18 -6 M52 8 q2 -14 14 -8" stroke="#73C741" stroke-width="5" fill="none" stroke-linecap="round"/></svg><svg class="worm" viewBox="0 0 130 60" aria-hidden="true"><path d="M10 42 Q28 6 50 34 T92 30 Q104 20 114 26" fill="none" stroke="#7E3B40" stroke-width="17" stroke-linecap="round"/><path d="M10 42 Q28 6 50 34 T92 30 Q104 20 114 26" fill="none" stroke="#E79A94" stroke-width="13" stroke-linecap="round"/><circle cx="113" cy="23" r="2.6" fill="#24150b"/><path d="M110 31q5 4 9-1" stroke="#24150b" stroke-width="2" fill="none" stroke-linecap="round"/></svg><svg class="trowel" viewBox="0 0 150 60" aria-hidden="true"><path d="M4 30 Q26 8 66 14 L72 30 L66 46 Q26 52 4 30Z" fill="#AEB9BF" stroke="#24150b" stroke-width="3.5" stroke-linejoin="round"/><path d="M14 30 H70" stroke="#7C888F" stroke-width="3"/><path d="M70 30 H98" stroke="#5E6A70" stroke-width="7"/><rect x="94" y="20" width="50" height="20" rx="10" fill="#E4572E" stroke="#24150b" stroke-width="3.5"/></svg></div>
-<div class="fend"><span>© 2026 Charlie King Home &amp; Garden</span><span>Secured, designed &amp; hosted by <a href="https://ezedigital.co.uk/">Eze Digital</a></span></div></div></footer>
+<div class="fend"><span>© <span class="yr">2027</span> Charlie King Home &amp; Garden</span><span>Secured, designed &amp; hosted by <a href="https://ezedigital.co.uk/">Eze Digital</a></span></div></div></footer><script>document.querySelectorAll(".yr").forEach(function(e){e.textContent=new Date().getFullYear()})</script>
 
 <script>(() => {
  const f = document.getElementById('quote-form'), t = document.getElementById('thanks');
