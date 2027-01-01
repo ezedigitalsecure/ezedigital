@@ -146,5 +146,6 @@ body{background:#fff}
 </section>   <div id="footer-placeholder"></div><script>fetch('footer.html')
  .then(response => { if (!response.ok) throw new Error('Footer unavailable'); return response.text(); })
  .then(html => { const host = document.getElementById('footer-placeholder'); if (host) host.innerHTML = html; })
- .catch(error => console.error('Footer load error:', error));</script><script src="nav.js?v=10"></script><script src="work-carousel.js?v=1"></script><script src="christmas-card.js" defer></script>
+ .catch(error => console.error('Footer load error:', error));</script><script src="nav.js?v=10"></script><script src="work-carousel.js?v=1"></script>
+<script src="new-year.js" defer data-colors="#00E6E9,#FFFFFF,#9B7BFF,#FFD86B" data-sky="rgba(0,10,20,.93)" data-font="Inter,'Segoe UI',sans-serif" data-line="Here’s to a brilliant 2027." data-from="From Nicki at Eze Digital" data-weight="800"></script>
 </body> </html>
