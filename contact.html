@@ -26,232 +26,46 @@
 <meta property="og:image:alt" content="Eze Digital: secure website design and cyber security in Wiltshire"/>
 <meta property="og:locale" content="en_GB"/>
 <meta name="twitter:card" content="summary_large_image"/>
-<meta content="DENY" http-equiv="X-Frame-Options"/>
 <meta content="geolocation=(), microphone=(), camera=()" http-equiv="Permissions-Policy"/>
-<link href="footerstyles.css" rel="stylesheet"/>
-<style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', sans-serif;
-        }
-        html, body {
-            height: 100%;
-            overflow: hidden;
-        }
-        .static-canvas {
-            position: absolute;
-            top: 0; left: 0;
-            width: 100vw; height: 100vh;
-            z-index: 1;
-            background:
-                url('eze-digital-secure-websites-background.png') no-repeat center center,
-                linear-gradient(180deg, #001418 0%, #00222a 45%, #001115 100%);
-            background-size: cover;
-        }
-        header {
-            position: absolute;
-            top: 0; right: 0;
-            padding: 1.5rem 2.5rem;
-            z-index: 100;
-            display: flex;
-            justify-content: flex-end;
-        }
-        .menu-wrapper { position: relative; }
-        .hamburger-circle {
-            width: 52px; height: 52px; border-radius: 50%;
-            background: rgba(0, 12, 14, 0.75);
-            border: 1px solid rgba(0, 184, 187, 0.25);
-            display: flex; align-items: center; justify-content: center;
-            cursor: pointer;
-        }
-        .hamburger { display: flex; flex-direction: column; gap: 5px; }
-        .hamburger span {
-            width: 26px; height: 3px;
-            background: linear-gradient(90deg, #00B8BB, #00E6E9);
-            border-radius: 2px;
-        }
-        .hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(6px, 6px); }
-        .hamburger.open span:nth-child(2) { opacity: 0; }
-        .hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(6px, -6px); }
-        .dropdown-menu {
-            position: absolute; top: 62px; right: 0;
-            background: rgba(0, 24, 28, 0.96);
-            border: 1px solid rgba(0, 184, 187, 0.35);
-            border-radius: 0 0 12px 12px;
-            min-width: 220px;
-            display: none;
-            flex-direction: column;
-        }
-        .dropdown-menu.open { display: flex; }
-        .dropdown-link {
-            color: #00B8BB;
-            font-weight: bold;
-            padding: 1rem 1.5rem;
-            text-decoration: none;
-            border-bottom: 1px solid rgba(0, 184, 187, 0.1);
-        }
-        .dropdown-link:hover,
-        .dropdown-link.active { color: #00E6E9; }
-
-        .scrollable-pages {
-            position: absolute;
-            top: 0; left: 0;
-            width: 100vw; height: 100vh;
-            z-index: 50;
-            overflow-y: auto;
-            background: transparent;
-        }
-        .page-wrapper {
-            padding: 6rem 2rem 0;
-            max-width: 640px;
-            margin: 0 auto;
-        }
-
-        /* ——— CONTACT PANEL — WITH E HEXAGON ICON ——— */
-        .contact-panel {
-            background: rgba(0, 12, 14, 0.85);
-            border: 1px solid rgba(0, 184, 187, 0.25);
-            border-radius: 14px;
-            padding: 2rem;
-            margin-bottom: 2rem;
-            position: relative;
-            padding-left: 48px;
-        }
-        .contact-panel::before {
-            content: "";
-            position: absolute;
-            top: 22px;
-            left: 12px;
-            width: 28px;
-            height: 28px;
-            background-image: url("data:image/svg+xml,%3Csvg width='28' height='28' viewBox='0 0 28 28' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M14 3l9 5v10l-9 5-9-5V8l9-5z' stroke='%2300E6E9' stroke-width='1.5'/%3E%3Ctext x='14' y='17.5' text-anchor='middle' fill='%2300E6E9' font-size='12' font-weight='700' font-family='Arial,sans-serif'%3EE%3C/text%3E%3C/svg%3E");
-            background-size: contain;
-            background-repeat: no-repeat;
-            filter: drop-shadow(0 0 5px #00E6E9);
-            opacity: 0.95;
-        }
-        .contact-panel h1, .contact-panel h2 {
-            color: #00E6E9;
-            font-size: 2rem;
-            margin-bottom: 0.5rem;
-        }
-        .quick-contact{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem;margin:-0.5rem 0 1.6rem}
-        .quick-contact>a{width:40px;height:40px;display:grid;place-items:center;border-radius:50%;background:rgba(0,184,187,.12);border:1px solid rgba(0,184,187,.3);color:#00E6E9;transition:all .2s}
-        .quick-contact>a:hover{background:rgba(0,230,233,.22)}
-        .quick-contact svg{width:18px;height:18px;fill:currentColor}
-        .quick-contact span{color:#B2F0F2;font-size:.9rem;margin-left:.3rem}
-        .quick-contact span a{color:#00E6E9;font-weight:bold;text-decoration:none}
-        .contact-panel p {
-            color: #B2F0F2;
-            margin-bottom: 1.5rem;
-        }
-
-        .form-group label {
-            display: block;
-            color: #00E6E9;
-            margin-bottom: 0.5rem;
-            font-weight: 500;
-        }
-        .form-group input,
-        .form-group textarea {
-            width: 100%;
-            padding: 0.85rem 1rem;
-            background: rgba(0, 24, 28, 0.9);
-            border: 1px solid rgba(0, 184, 187, 0.3);
-            color: #00E6E9;
-            border-radius: 8px;
-            margin-bottom: 1.2rem;
-            font-size: 1rem;
-        }
-        .form-group input:focus,
-        .form-group textarea:focus {
-            outline: none;
-            border-color: #00E6E9;
-            box-shadow: 0 0 8px rgba(0, 230, 233, 0.25);
-        }
-        .btn {
-            background: linear-gradient(90deg, #00E6E9, #00B8BB);
-            color: #001418;
-            font-weight: bold;
-            padding: 0.9rem 2.2rem;
-            border-radius: 28px;
-            border: none;
-            font-size: 1rem;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            width: 100%;
-        }
-        .btn:hover {
-            background: linear-gradient(90deg, #00E6E9, #00E6E9);
-            box-shadow: 0 0 20px rgba(0, 230, 233, 0.7), 0 0 40px rgba(0, 230, 233, 0.4);
-            transform: scale(1.02);
-        }
-        #thankYouMsg {
-            display: none;
-            margin-top: 1.5rem;
-            padding: 1.5rem;
-            background: rgba(0, 24, 28, 0.9);
-            border: 1px solid rgba(0, 184, 187, 0.35);
-            border-radius: 8px;
-            color: #00E6E9;
-            text-align: center;
-            line-height: 1.7;
-        }
-
-        /* ——— FOOTER ——— */
-        #footer-placeholder {
-            width: 100%;
-            margin-top: 2rem;
-        }
-
-        @media (max-width: 768px) {
-            header { padding: 1rem 1.2rem; }
-            .page-wrapper { padding: 5rem 1.2rem 0; }
-        }
-    </style>
-<link href="site-fixes.css?v=3" rel="stylesheet"/><link href="site-header.css?v=5" rel="stylesheet"/><style>.priv{color:#B2F0F2!important;display:flex!important;flex-direction:row!important;gap:.65rem!important;align-items:flex-start;justify-content:flex-start;width:100%;flex:1 0 100%;grid-column:1/-1;margin:.4rem 0 1.2rem!important;font-size:.95rem!important;font-weight:500!important;line-height:1.5!important;letter-spacing:0!important;text-transform:none!important;text-align:left!important;cursor:pointer}.priv input{width:20px!important;height:20px!important;min-height:0!important;flex:0 0 20px!important;margin:.1rem 0 0!important;padding:0!important;accent-color:#00B8BB;cursor:pointer}.priv a{color:inherit!important;text-decoration:underline!important;font-weight:700}</style>
-<link rel="stylesheet" href="js/access.css?v=1">
+<link href="footerstyles.css?v=12" rel="stylesheet"/>
+<link href="page.css?v=1" rel="stylesheet"/>
+<link href="site-fixes.css?v=3" rel="stylesheet"/><link href="site-header.css?v=5" rel="stylesheet"/><link rel="stylesheet" href="js/access.css?v=1">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="static-canvas"></div>
 <header><div id="nav-container"></div></header>
-<div class="scrollable-pages">
-<div class="page-wrapper" id="main" role="main" tabindex="-1">
-<div class="contact-panel">
-<h1>Let's Talk</h1>
-<p>Tell me how you want to evolve and let's build something great together.</p>
-<div class="quick-contact"><a href="tel:+447543274138" aria-label="Call Eze Digital on 07543 274138"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.6a1 1 0 01-.25 1z"/></svg></a><a href="https://wa.me/447543274138" target="_blank" rel="noopener" aria-label="Message Eze Digital on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.8a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 01-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88a9.88 9.88 0 019.88 9.89c0 5.45-4.44 9.88-9.89 9.88M20.46 3.49A11.82 11.82 0 0012.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 005.68 1.45c6.56 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.17-3.48-8.42z"/></svg></a><a href="https://instagram.com/ezedigitalsecure" target="_blank" rel="noopener" aria-label="Eze Digital on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zM12 0C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 100 12.4 6.2 6.2 0 000-12.4zM12 16a4 4 0 110-8 4 4 0 010 8zm6.4-11.8a1.4 1.4 0 100 2.9 1.4 1.4 0 000-2.9z"/></svg></a><a href="https://facebook.com/profile.php?id=61594311328038" target="_blank" rel="noopener" aria-label="Eze Digital on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3V2z"/></svg></a><span>Call or WhatsApp <a href="tel:+447543274138">07543 274138</a></span></div>
-<form action="https://formspree.io/f/mvkoqvnp" id="contact-form" method="POST">
-
-<div class="form-group">
-<label for="name">Your Name</label>
-<input id="name" name="name" required="" type="text"/>
+<main id="main" tabindex="-1">
+<section class="hero slim"><div class="wrap form-wrap">
+<div class="hero-text">
+<p class="kicker">Contact</p>
+<h1>Let's <b>talk.</b></h1>
+<p>Tell me what's going on in your business and I'll point you in the right direction. No hard sell, no jargon, and it's always me who answers.</p>
+<ul class="ways">
+<li><a href="tel:+447543274138"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.6a1 1 0 01-.25 1z"/></svg><span><b>Call</b>07543 274138</span></a></li>
+<li><a href="https://wa.me/447543274138" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.8a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 01-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88a9.88 9.88 0 019.88 9.89c0 5.45-4.44 9.88-9.89 9.88M20.46 3.49A11.82 11.82 0 0012.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 005.68 1.45c6.56 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.17-3.48-8.42z"/></svg><span><b>WhatsApp</b>07543 274138</span></a></li>
+<li><a href="mailto:secure@ezedigital.co.uk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 011 1v12a1 1 0 01-1 1H3a1 1 0 01-1-1V6a1 1 0 011-1zm9 8.2L4.5 7.5v1.8l7.5 5.6 7.5-5.6V7.5z"/></svg><span><b>Email</b>secure@ezedigital.co.uk</span></a></li>
+<li class="soc"><a href="https://instagram.com/ezedigitalsecure" target="_blank" rel="noopener" aria-label="Eze Digital on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zM12 0C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 100 12.4 6.2 6.2 0 000-12.4zM12 16a4 4 0 110-8 4 4 0 010 8zm6.4-11.8a1.4 1.4 0 100 2.9 1.4 1.4 0 000-2.9z"/></svg></a><a href="https://facebook.com/profile.php?id=61594311328038" target="_blank" rel="noopener" aria-label="Eze Digital on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3V2z"/></svg></a></li>
+</ul>
 </div>
-<div class="form-group">
-<label for="email">Your Email</label>
-<input id="email" name="email" required="" type="email"/>
-</div>
-<div class="form-group">
-<label for="message">Your Message</label>
-<textarea id="message" name="message" required="" rows="5"></textarea>
-</div>
-<label class="priv"><input type="checkbox" name="privacy_notice" value="Read and agreed" required/><span>I've read the <a href="privacy.html" target="_blank" rel="noopener">privacy notice</a> and I'm happy for my details to be used to answer me.</span></label>
-<button class="btn" type="submit">Connect With Me</button>
+<div class="card"><h2>Send me a message</h2><p>I personally answer every one.</p>
+<form class="form" id="contact-form" action="https://formspree.io/f/mvkoqvnp" method="POST" data-send>
+<label>Your name<input id="name" name="name" required type="text" autocomplete="name"/></label>
+<label>Your email<input id="email" name="email" required type="email" autocomplete="email"/></label>
+<label class="full">How can I help?<textarea id="message" name="message" required></textarea></label>
+<label class="tick"><input type="checkbox" name="privacy_notice" value="Read and agreed" required/><span>I've read the <a href="privacy.html" target="_blank" rel="noopener">privacy notice</a> and I'm happy for my details to be used to answer me.</span></label>
+<button class="btn btn-dark" type="submit">Send my message</button>
 </form>
-<div aria-live="polite" id="thankYouMsg" role="status">
-                    ✅ Thank you for reaching out.<br/><br/>
-                    I personally answer every message and I look forward to working together soon.<br/><br/>
-                    — Nicki
-                </div>
+<div class="thanks" id="thankYouMsg" role="status" tabindex="-1" hidden><p><strong>Thank you for getting in touch.</strong></p><p>I personally answer every message, and I look forward to working together soon.</p><p>Nicki</p></div></div>
+</div></section>
+<section class="sec"><div class="wrap">
+<h2>Know what you're after? <b>Go straight there.</b></h2><br/>
+<div class="cols">
+<div><h3><a href="websites.html#preview">Free homepage preview</a></h3><p>See your new website before you pay a penny.</p></div>
+<div><h3><a href="website-check.html#check">Free Website Check</a></h3><p>Find out if your website is safe and easy to find.</p></div>
+<div><h3><a href="academy.html#quote">Training quote</a></h3><p>Tell me about your team and get a price within 24 hours.</p></div>
 </div>
-</div>
-<!-- SHARED FOOTER -->
-
-
-</div>
-
-<div id="footer-placeholder"></div><script src="js/footer-loader.js?v=1"></script><script src="nav.js?v=2028"></script><script src="js/contact.js?v=1"></script></body>
+</div></section>
+</main>
+<div id="footer-placeholder"></div><script src="js/footer-loader.js?v=1"></script><script src="nav.js?v=2029"></script><script src="js/forms.js?v=1"></script>
+</body>
 </html>

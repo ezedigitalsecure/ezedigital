@@ -13,278 +13,53 @@
 <link rel="icon" type="image/png" href="favicon-192.png"/>
 <link rel="apple-touch-icon" href="apple-touch-icon.png"/>
 <meta name="theme-color" content="#0B0826"/>
-<link href="footerstyles.css?v=5" rel="stylesheet"/>
-<style>
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
-        html, body { height: 100%; overflow: hidden; }
-        .static-canvas {
-            position: absolute;
-            top: 0; left: 0;
-            width: 100vw; height: 100vh;
-            z-index: 1;
-            background:
-                url('eze-digital-secure-websites-background.png') no-repeat center center,
-                linear-gradient(180deg, #001418 0%, #00222a 45%, #001115 100%);
-            background-size: cover;
-        }
-        header {
-            position: absolute;
-            top: 0; right: 0;
-            padding: 1.5rem 2.5rem;
-            z-index: 100;
-            display: flex;
-            justify-content: flex-end;
-        }
-        .menu-wrapper { position: relative; }
-        .hamburger-circle {
-            width: 52px; height: 52px; border-radius: 50%;
-            background: rgba(0, 12, 14, 0.75);
-            border: 1px solid rgba(0, 184, 187, 0.25);
-            display: flex; align-items: center; justify-content: center;
-            cursor: pointer;
-        }
-        .hamburger { display: flex; flex-direction: column; gap: 5px; }
-        .hamburger span {
-            width: 26px; height: 3px;
-            background: linear-gradient(90deg, #00B8BB, #00E6E9);
-            border-radius: 2px;
-        }
-        .hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(6px, 6px); }
-        .hamburger.open span:nth-child(2) { opacity: 0; }
-        .hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(6px, -6px); }
-        .dropdown-menu {
-            position: absolute; top: 62px; right: 0;
-            background: rgba(0, 24, 28, 0.96);
-            border: 1px solid rgba(0, 184, 187, 0.35);
-            border-radius: 0 0 12px 12px;
-            min-width: 220px;
-            display: none;
-            flex-direction: column;
-        }
-        .dropdown-menu.open { display: flex; }
-        .dropdown-link {
-            color: #00B8BB;
-            font-weight: bold;
-            padding: 1rem 1.5rem;
-            text-decoration: none;
-            border-bottom: 1px solid rgba(0, 184, 187, 0.1);
-        }
-        .dropdown-link:hover,
-        .dropdown-link.active { color: #00E6E9; }
-        .scrollable-pages {
-            position: absolute;
-            top: 0; left: 0;
-            width: 100vw; height: 100vh;
-            z-index: 50;
-            overflow-y: auto;
-            background: transparent;
-        }
-        .page-wrapper {
-            padding: 6rem 2rem 0;
-            max-width: 900px;
-            margin: 0 auto;
-        }
-        .hero {
-            text-align: center;
-            margin-bottom: 2rem;
-            background: rgba(0, 12, 14, 0.85);
-            border: 1px solid rgba(0, 184, 187, 0.25);
-            border-radius: 14px;
-            padding: 2.5rem 2rem;
-        }
-        .hero-category {
-            color: #00B8BB;
-            font-size: 0.9rem;
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-            margin-bottom: 1rem;
-        }
-        .hero h1 {
-            font-size: 2.2rem;
-            color: #00E6E9;
-            margin-bottom: 1rem;
-        }
-        .hero p {
-            font-size: 1.05rem;
-            color: #B2F0F2;
-            max-width: 650px;
-            margin: 0 auto;
-            line-height: 1.7;
-        }
-        .info-banner {
-            background: rgba(0, 12, 14, 0.85);
-            border: 1px solid rgba(0, 184, 187, 0.25);
-            border-radius: 12px;
-            padding: 2rem;
-            margin-bottom: 3rem;
-            text-align: center;
-        }
-        .banner-subheading {
-            color: #00E6E9;
-            font-size: 1.3rem;
-            margin-bottom: 0.5rem;
-        }
-        .banner-text {
-            color: #B2F0F2;
-            font-size: 0.95rem;
-            margin-bottom: 1.5rem;
-        }
-        section { margin-bottom: 3rem; }
-        .section-heading {
-            font-size: 1.5rem;
-            color: #00E6E9;
-            margin-bottom: 0.5rem;
-            text-align: center;
-        }
-        .section-subtitle {
-            color: #B2F0F2;
-            margin-bottom: 2rem;
-            text-align: center;
-            max-width: 650px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-        .pricing-container {
-            background: rgba(0, 12, 14, 0.85);
-            border: 1px solid rgba(0, 184, 187, 0.25);
-            border-radius: 12px;
-            padding: 2rem;
-            margin-bottom: 3rem;
-        }
-        .pricing-block {
-            padding: 1.5rem 0;
-            border-bottom: 1px solid rgba(0, 184, 187, 0.1);
-        }
-        .pricing-block:last-child {
-            border-bottom: none;
-            padding-bottom: 0;
-        }
-        .two-col {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 1.5rem;
-        }
-        .block {
-            background: rgba(0, 12, 14, 0.85);
-            border: 1px solid rgba(0, 184, 187, 0.25);
-            border-radius: 12px;
-            padding: 2rem;
-        }
-        .block h3 {
-            color: #00E6E9;
-            font-size: 1.1rem;
-            margin-bottom: 1rem;
-        }
-        .block p, .block li {
-            color: #B2F0F2;
-            font-size: 0.9rem;
-            margin-bottom: 0.5rem;
-            line-height: 1.6;
-        }
-        .block ul {
-            padding-left: 1.25rem;
-        }
-        .block strong { color: #00E6E9; }
-        .cta-box {
-            background: rgba(0, 12, 14, 0.85);
-            border: 1px solid rgba(0, 184, 187, 0.25);
-            border-radius: 12px;
-            padding: 2.5rem;
-            text-align: center;
-            margin-top: 2rem;
-        }
-        .cta-box h3 {
-            color: #00E6E9;
-            font-size: 1.4rem;
-            margin-bottom: 0.75rem;
-        }
-        .cta-box p {
-            color: #B2F0F2;
-            margin-bottom: 1.5rem;
-            max-width: 500px;
-            margin-left: auto;
-            margin-right: auto;
-            line-height: 1.6;
-        }
-        .btn-primary {
-            display: inline-block;
-            background: linear-gradient(90deg, #00E6E9, #00B8BB);
-            color: #001418;
-            font-weight: bold;
-            padding: 0.8rem 2rem;
-            border-radius: 28px;
-            text-decoration: none;
-            transition: all 0.3s ease;
-            border: none;
-            cursor: pointer;
-            font-size: 1rem;
-        }
-        .btn-primary:hover {
-            background: linear-gradient(90deg, #00E6E9, #00E6E9);
-            box-shadow: 0 0 20px rgba(0, 230, 233, 0.6);
-            transform: scale(1.05);
-        }
-        #footer-placeholder { margin-top: 3rem; }
-        @media (max-width: 768px) {
-            header { padding: 1rem 1.2rem; }
-            .page-wrapper { padding: 5rem 1.2rem 0; }
-            .two-col { grid-template-columns: 1fr; }
-        }
-    </style>
+<link href="footerstyles.css?v=12" rel="stylesheet"/>
+<link href="page.css?v=1" rel="stylesheet"/>
 <link href="site-fixes.css?v=3" rel="stylesheet"/><link href="site-header.css?v=5" rel="stylesheet"/><link rel="stylesheet" href="js/access.css?v=1">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="static-canvas"></div>
-<div class="scrollable-pages">
 <header><div id="nav-container"></div></header>
-<div class="page-wrapper" id="main" role="main" tabindex="-1">
-<div class="hero">
-<p class="hero-category">Secure Client Access</p>
-<h1>Client Portal</h1>
-<p>Your security reports, support requests and website maintenance updates, sent privately to you.</p>
-</div>
-<div class="info-banner">
-<h2 class="banner-subheading">Your Reports and Support</h2>
-<p class="banner-text">Client access is included with every ongoing support and monitoring package. Everything comes straight to you, so there's no extra password to remember or lose.</p>
-</div>
-<div class="pricing-container">
-<h2 class="section-heading">Need Something?</h2>
-<p class="section-subtitle">Ask for a report, raise a support request or check on work in progress.</p>
-<div class="pricing-block">
-<p style="margin-bottom:1.4rem;color:#fff;text-align:center;">Tell us what you need and we'll reply to the email address we hold for you. We'll never ask for your passwords.</p>
-<a class="btn-primary" href="contact.html" style="display:block;text-align:center;">Contact Us</a>
-</div>
-</div>
-<section class="two-col">
-<div class="block">
-<h3>What You Can Ask For</h3>
-<ul>
-<li><strong>Security Reports</strong> — monthly scans, threat summaries, and recommendations</li>
-<li><strong>Support Tickets</strong> — track ongoing work and request updates</li>
-<li><strong>Maintenance Logs</strong> — see every update, backup, and change made to your site</li>
-<li><strong>Uptime Status</strong> — how your website has been running</li>
+<main id="main" tabindex="-1">
+<section class="hero slim"><div class="wrap form-wrap">
+<div class="hero-text">
+<p class="kicker">Client Portal</p>
+<h1>What you can <b>ask for</b></h1>
+<p>If you're on a support or monitoring package, all of this is included. Ask for it here and it comes straight to your inbox, so there's no extra password to remember.</p>
+<ul class="lines on-dark">
+<li><strong>Security reports:</strong> monthly scans, a summary of any threats, and what I recommend</li>
+<li><strong>Support:</strong> raise a request, or see how something's getting on</li>
+<li><strong>Maintenance logs:</strong> every update, backup and change made to your site</li>
+<li><strong>Uptime:</strong> how your website has been running</li>
 </ul>
 </div>
-<div class="block">
-<h3>How It Works</h3>
-<ul>
-<li>Reports and updates are included with all ongoing support and monitoring packages</li>
-<li>Reports go only to the email address we agreed with you</li>
-<li>Nothing about your business is kept on this website</li>
-<li>Not on a support plan yet? Contact us to talk about one</li>
-</ul>
+<div class="card"><h2>Send a request</h2><p>I'll reply to the email address I hold for you. I'll never ask for your passwords, so please don't send them.</p>
+<form class="form" action="https://formspree.io/f/mvkoqvnp" method="POST" data-send>
+<input type="hidden" name="_subject" value="Client portal request"/><input type="hidden" name="form" value="Client portal"/>
+<label class="full">What do you need?<select name="request"><option>Security report</option><option>Support with something</option><option>An update on work in progress</option><option>Maintenance log</option><option>Uptime</option><option>Something else</option></select></label>
+<label>Your name<input name="name" required type="text" autocomplete="name"/></label>
+<label>Business name<input name="business" required type="text" autocomplete="organization"/></label>
+<label class="full">Your email<input name="email" required type="email" autocomplete="email"/></label>
+<label class="full">Tell me a bit more<textarea name="message" required></textarea></label>
+<label class="tick"><input type="checkbox" name="privacy_notice" value="Read and agreed" required/><span>I've read the <a href="privacy.html" target="_blank" rel="noopener">privacy notice</a> and I'm happy for my details to be used to answer me.</span></label>
+<button class="btn btn-dark" type="submit">Send my request</button>
+</form>
+<div class="thanks" role="status" tabindex="-1" hidden><p><strong>Thank you, I've got it.</strong></p><p>I'll reply to the email address I hold for you.</p><p>Nicki</p></div></div>
+</div></section>
+<section class="sec"><div class="wrap">
+<h2>How it <b>works</b></h2><br/>
+<div class="cols">
+<div><h3>It's included</h3><p>Reports and updates come with every ongoing support and monitoring package.</p></div>
+<div><h3>It's private</h3><p>Reports only go to the email address we agreed with you.</p></div>
+<div><h3>Nothing's kept here</h3><p>Nothing about your business is stored on this website, so there's nothing here to break into.</p></div>
 </div>
-</section>
-<section>
-<div class="cta-box">
-<h3>Not a client yet?</h3>
+</div></section>
+<section class="cta"><div class="wrap">
+<h2>Not a client yet? <b>Let's change that.</b></h2>
 <p>If you'd like somebody keeping an eye on your website and security, get in touch for a chat.</p>
-<a class="btn-primary" href="contact.html">Talk to Us</a>
-</div>
-</section>
-</div>
-<div id="footer-placeholder"></div>
-</div>
-<script src="js/footer-loader.js?v=1"></script><script src="nav.js?v=2028"></script></body>
+<div class="btns"><a class="btn btn-fill" href="contact.html">Talk to Nicki</a><a class="btn btn-line" href="services.html">See what we do</a></div>
+</div></section>
+</main>
+<div id="footer-placeholder"></div><script src="js/footer-loader.js?v=1"></script><script src="nav.js?v=2029"></script><script src="js/forms.js?v=1"></script>
+</body>
 </html>

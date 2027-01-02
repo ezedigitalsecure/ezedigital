@@ -3,7 +3,7 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8"/>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self'; form-action 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://formspree.io/f/mvkoqvnp; form-action https://formspree.io/f/mvkoqvnp; frame-src 'none'; object-src 'none'; base-uri 'none'; upgrade-insecure-requests">
 <script src="js/guard.js?v=1"></script>
 <script src="js/access.js?v=1" defer></script>
 <meta name="referrer" content="strict-origin-when-cross-origin"/>
@@ -26,425 +26,113 @@
 <meta property="og:image:alt" content="Eze Digital: secure website design and cyber security in Wiltshire"/>
 <meta property="og:locale" content="en_GB"/>
 <meta name="twitter:card" content="summary_large_image"/>
-<link href="footerstyles.css?v=5" rel="stylesheet"/>
-<style>
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
-        html, body { height: 100%; overflow: hidden; }
-        .static-canvas {
-            position: absolute;
-            top: 0; left: 0;
-            width: 100vw; height: 100vh;
-            z-index: 1;
-            background:
-                url('eze-digital-secure-websites-background.png') no-repeat center center,
-                linear-gradient(180deg, #001418 0%, #00222a 45%, #001115 100%);
-            background-size: cover;
-        }
-        header {
-            position: absolute;
-            top: 0; right: 0;
-            padding: 1.5rem 2.5rem;
-            z-index: 100;
-            display: flex;
-            justify-content: flex-end;
-        }
-        .menu-wrapper { position: relative; }
-        .hamburger-circle {
-            width: 52px; height: 52px; border-radius: 50%;
-            background: rgba(0, 12, 14, 0.75);
-            border: 1px solid rgba(0, 184, 187, 0.25);
-            display: flex; align-items: center; justify-content: center;
-            cursor: pointer;
-        }
-        .hamburger { display: flex; flex-direction: column; gap: 5px; }
-        .hamburger span {
-            width: 26px; height: 3px;
-            background: linear-gradient(90deg, #00B8BB, #00E6E9);
-            border-radius: 2px;
-        }
-        .hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(6px, 6px); }
-        .hamburger.open span:nth-child(2) { opacity: 0; }
-        .hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(6px, -6px); }
-        .dropdown-menu {
-            position: absolute; top: 62px; right: 0;
-            background: rgba(0, 24, 28, 0.96);
-            border: 1px solid rgba(0, 184, 187, 0.35);
-            border-radius: 0 0 12px 12px;
-            min-width: 220px;
-            display: none;
-            flex-direction: column;
-        }
-        .dropdown-menu.open { display: flex; }
-        .dropdown-link {
-            color: #00B8BB;
-            font-weight: bold;
-            padding: 1rem 1.5rem;
-            text-decoration: none;
-            border-bottom: 1px solid rgba(0, 184, 187, 0.1);
-        }
-        .dropdown-link:hover,
-        .dropdown-link.active { color: #00E6E9; }
-        .scrollable-pages {
-            position: absolute;
-            top: 0; left: 0;
-            width: 100vw; height: 100vh;
-            z-index: 50;
-            overflow-y: auto;
-            background: transparent;
-        }
-        .page-wrapper {
-            padding: 6rem 2rem 0;
-            max-width: 900px;
-            margin: 0 auto;
-        }
-        .hero {
-            text-align: center;
-            margin-bottom: 2rem;
-            background: rgba(0, 12, 14, 0.85);
-            border: 1px solid rgba(0, 184, 187, 0.25);
-            border-radius: 14px;
-            padding: 2.5rem 2rem;
-        }
-        .hero-category {
-            color: #00B8BB;
-            font-size: 0.9rem;
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-            margin-bottom: 1rem;
-        }
-        .hero h1 {
-            font-size: 2.2rem;
-            color: #00E6E9;
-            margin-bottom: 1rem;
-        }
-        .hero p {
-            font-size: 1.05rem;
-            color: #B2F0F2;
-            max-width: 650px;
-            margin: 0 auto;
-            line-height: 1.7;
-        }
-        .hero-photo {
-            margin: 1.8rem auto 0; max-width: 620px;
-        }
-        .hero-photo img {
-            display: block; width: 100%; height: auto;
-            aspect-ratio: 16 / 9; object-fit: cover; object-position: 60% 30%;
-            border-radius: 12px;
-            border: 1px solid rgba(0, 184, 187, 0.25);
-        }
-        .hero-photo figcaption {
-            color: #00B8BB; font-size: 0.9rem; margin-top: 0.7rem;
-        }
-        .info-banner {
-            background: rgba(0, 12, 14, 0.85);
-            border: 1px solid rgba(0, 184, 187, 0.25);
-            border-radius: 12px;
-            padding: 2rem;
-            margin-bottom: 3rem;
-            text-align: center;
-        }
-        .banner-subheading {
-            color: #00E6E9;
-            font-size: 1.3rem;
-            margin-bottom: 0.5rem;
-        }
-        .banner-text {
-            color: #B2F0F2;
-            font-size: 0.95rem;
-            margin-bottom: 1.5rem;
-        }
-        .cpd-text h3 {
-            color: #00E6E9;
-            font-size: 1rem;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            margin-bottom: 0.5rem;
-        }
-        .cpd-text p {
-            color: #B2F0F2;
-            font-size: 0.9rem;
-        }
-        section { margin-bottom: 3rem; }
-        .section-heading {
-            font-size: 1.5rem;
-            color: #00E6E9;
-            margin-bottom: 0.5rem;
-            text-align: center;
-        }
-        .section-subtitle {
-            color: #B2F0F2;
-            margin-bottom: 2rem;
-            text-align: center;
-            max-width: 650px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-        .pricing-container {
-            background: rgba(0, 12, 14, 0.85);
-            border: 1px solid rgba(0, 184, 187, 0.25);
-            border-radius: 12px;
-            padding: 2rem;
-            margin-bottom: 3rem;
-        }
-        .courses-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 1.5rem;
-            margin-bottom: 3rem;
-        }
-        .course-card {
-            background: rgba(0, 12, 14, 0.85);
-            border: 1px solid rgba(0, 184, 187, 0.25);
-            border-radius: 12px;
-            padding: 1.75rem;
-            transition: transform 0.25s ease, border-color 0.25s ease;
-        }
-        .course-card:hover {
-            transform: translateY(-4px);
-            border-color: rgba(0, 230, 233, 0.5);
-        }
-        .course-level {
-            display: inline-block;
-            background: rgba(0, 184, 187, 0.1);
-            color: #00E6E9;
-            font-size: 0.75rem;
-            font-weight: 600;
-            padding: 0.2rem 0.7rem;
-            border-radius: 100px;
-            margin-bottom: 1rem;
-        }
-        .course-card h3 {
-            color: #00E6E9;
-            font-size: 1.1rem;
-            margin-bottom: 0.75rem;
-        }
-        .course-card p {
-            color: #B2F0F2;
-            font-size: 0.85rem;
-            margin-bottom: 1rem;
-            line-height: 1.6;
-        }
-        .course-meta {
-            display: flex;
-            gap: 1rem;
-            flex-wrap: wrap;
-            font-size: 0.8rem;
-            color: #00888A;
-            border-top: 1px solid rgba(0, 184, 187, 0.1);
-            padding-top: 1rem;
-        }
-        .pricing-block {
-            padding: 1.5rem 0;
-            border-bottom: 1px solid rgba(0, 184, 187, 0.1);
-        }
-        .pricing-block:last-child {
-            border-bottom: none;
-            padding-bottom: 0;
-        }
-        .pricing-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: baseline;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-            margin-bottom: 1rem;
-        }
-        .pricing-header h3 {
-            color: #00E6E9;
-            font-size: 1.1rem;
-        }
-        .price {
-            color: #00E6E9;
-            font-size: 1.3rem;
-            font-weight: 700;
-        }
-        .price-note {
-            color: #00B8BB;
-            font-size: 0.85rem;
-        }
-        .pricing-details p {
-            color: #B2F0F2;
-            font-size: 0.9rem;
-            line-height: 1.7;
-            margin-bottom: 0.4rem;
-        }
-        .discount {
-            color: #00B8BB;
-            font-style: italic;
-            margin-top: 0.5rem;
-        }
-        .two-col {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 1.5rem;
-        }
-        .block {
-            background: rgba(0, 12, 14, 0.85);
-            border: 1px solid rgba(0, 184, 187, 0.25);
-            border-radius: 12px;
-            padding: 2rem;
-        }
-        .block h3 {
-            color: #00E6E9;
-            font-size: 1.1rem;
-            margin-bottom: 1rem;
-        }
-        .block p, .block li {
-            color: #B2F0F2;
-            font-size: 0.9rem;
-            margin-bottom: 0.5rem;
-            line-height: 1.6;
-        }
-        .block ul {
-            padding-left: 1.25rem;
-        }
-        .block strong { color: #00E6E9; }
-        .cta-box {
-            background: rgba(0, 12, 14, 0.85);
-            border: 1px solid rgba(0, 184, 187, 0.25);
-            border-radius: 12px;
-            padding: 2.5rem;
-            text-align: center;
-            margin-top: 2rem;
-        }
-        .cta-box h3 {
-            color: #00E6E9;
-            font-size: 1.4rem;
-            margin-bottom: 0.75rem;
-        }
-        .cta-box p {
-            color: #B2F0F2;
-            margin-bottom: 1.5rem;
-            max-width: 500px;
-            margin-left: auto;
-            margin-right: auto;
-            line-height: 1.6;
-        }
-        .btn-primary {
-            display: inline-block;
-            background: linear-gradient(90deg, #00E6E9, #00B8BB);
-            color: #001418;
-            font-weight: bold;
-            padding: 0.8rem 2rem;
-            border-radius: 28px;
-            text-decoration: none;
-            transition: all 0.3s ease;
-        }
-        .btn-primary:hover {
-            background: linear-gradient(90deg, #00E6E9, #00E6E9);
-            box-shadow: 0 0 20px rgba(0, 230, 233, 0.6);
-            transform: scale(1.05);
-        }
-        #footer-placeholder { margin-top: 3rem; }
-        @media (max-width: 768px) {
-            header { padding: 1rem 1.2rem; }
-            .page-wrapper { padding: 5rem 1.2rem 0; }
-            .two-col { grid-template-columns: 1fr; }
-            .pricing-header { flex-direction: column; align-items: flex-start; }
-        }
-    </style>
+<link href="footerstyles.css?v=12" rel="stylesheet"/>
+<link href="page.css?v=1" rel="stylesheet"/>
 <link href="site-fixes.css?v=3" rel="stylesheet"/><link href="site-header.css?v=5" rel="stylesheet"/><link rel="stylesheet" href="js/access.css?v=1">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="static-canvas"></div>
 <header><div id="nav-container"></div></header>
-<div class="scrollable-pages">
-<div class="page-wrapper" id="main" role="main" tabindex="-1">
-<div class="hero">
-<p class="hero-category">Professional Development</p>
-<h1>Eze Digital Academy</h1>
-<p>Practical, accessible training in cybersecurity, digital safety and compliance, delivered in plain English. CPD accreditation in progress.</p>
-<figure class="hero-photo"><img src="img/nicki-king-academy-trainer-whiteboard-wiltshire.webp" alt="Nicki King, Eze Digital Academy trainer, writing on a whiteboard in her Calne training room, Wiltshire" width="1200" height="960" loading="lazy" decoding="async"/><figcaption>Training delivered by Nicki, with 28 years of teaching and inspiring people</figcaption></figure>
+<main id="main" tabindex="-1">
+<section class="hero slim"><div class="wrap">
+<div class="hero-text">
+<p class="kicker">Eze Digital Academy</p>
+<h1>Training your team <b>will actually remember.</b></h1>
+<p>Practical training in cyber security, data protection and accessibility, in plain English. At your place in Wiltshire, or online wherever you are.</p>
+<div class="btns"><a class="btn btn-fill" href="#courses">See the courses</a><a class="btn btn-line" href="#quote">Get a custom quote</a></div>
 </div>
-<div class="info-banner">
-<h2 class="banner-subheading">Our Courses</h2>
-<p class="banner-text">Tailored for schools, businesses, and teams. We deliver on-site or remotely.</p>
-<div class="cpd-text">
-<h3>CPD Accreditation in Progress</h3>
-<p>Every course is going through formal Continuing Professional Development accreditation, and is built to current standards.</p>
+<figure><img class="pic" src="img/nicki-king-academy-trainer-whiteboard-wiltshire.webp" alt="Nicki King, Eze Digital Academy trainer, writing on a whiteboard in her Calne training room, Wiltshire" width="1200" height="960" fetchpriority="high"/></figure>
+</div></section>
+<section class="band" aria-label="Custom quotes"><div class="wrap"><div><strong>Need a custom quote?</strong><span>Tell me your team size, where you are and when suits you. You'll have a clear price within 24 hours.</span></div><a class="btn btn-dark" href="#quote">Request your quote</a></div></section>
+
+<section class="sec" id="who"><div class="wrap">
+<h2>Who it's <b>for</b></h2><br/>
+<div class="cols four">
+<div><h3>Schools &amp; colleges</h3><p>Protect your staff, students and systems, and meet statutory guidance.</p></div>
+<div><h3>Businesses</h3><p>Give your team the skills, cut the risk, and show you take it seriously.</p></div>
+<div><h3>Charities &amp; councils</h3><p>Accessible, affordable training that fits the time and money you've got.</p></div>
+<div><h3>Individuals</h3><p>Build your confidence, and something to put on your CV.</p></div>
 </div>
-</div>
-<div class="pricing-container">
-<h2 class="section-heading">Pricing</h2>
-<p class="section-subtitle">Transparent starting prices — every quote is personalised to your team size, location, and needs.</p>
-<div class="pricing-block">
-<div class="pricing-header">
-<h3>Cybersecurity Awareness for Everyone — Half Day</h3>
-<span class="price">From £295</span>
-</div>
-<div class="pricing-details">
-<p>Live session, digital resources, and certificates for all attendees. Remote delivery at no extra cost.</p>
-<p class="price-note">On-site within 50 miles — +£95 travel fee</p>
-<p class="discount">Schools &amp; registered charities — 20% discount available</p>
-</div>
-</div>
-<div class="pricing-block">
-<div class="pricing-header">
-<h3>Data Protection &amp; UK GDPR Essentials — One Day</h3>
-<span class="price">From £495</span>
-</div>
-<div class="pricing-details">
-<p>Legal obligations, consent, subject access requests, and practical data security. Includes template resources and 7 days post-session support.</p>
-<p class="price-note">On-site within 50 miles — +£95 travel fee</p>
-<p class="discount">Schools &amp; registered charities — 20% discount available</p>
-</div>
-</div>
-<div class="pricing-block">
-<div class="pricing-header">
-<h3>Secure Systems &amp; Infrastructure — Two Days</h3>
-<span class="price">From £895</span>
-</div>
-<div class="pricing-details">
-<p>Network hardening, secure remote access, monitoring, and building a security-first culture — for IT teams and leaders.</p>
-<p class="price-note">On-site travel calculated separately</p>
-<p class="discount">Schools &amp; registered charities — 20% discount available</p>
-</div>
-</div>
-<div class="pricing-block">
-<div class="pricing-header">
-<h3>Bespoke Tailored Training</h3>
-<span class="price">From £595 per day</span>
-</div>
-<div class="pricing-details">
-<p>Custom content built around your organisation — your policies, your risks, your scenarios. Fixed price agreed upfront.</p>
-<p class="discount">Schools &amp; registered charities — 20% discount available</p>
-</div>
-</div>
-</div>
-<section class="two-col">
-<div class="block">
-<h3>Who This Is For</h3>
-<ul>
-<li><strong>Schools &amp; Colleges</strong> — protect staff, students and systems; meet statutory guidance</li>
-<li><strong>Businesses</strong> — upskill your team, reduce risk, demonstrate compliance</li>
-<li><strong>Charities &amp; Public Sector</strong> — accessible, affordable training built for your resources</li>
-<li><strong>Individuals</strong> — build your confidence and credentials in digital safety</li>
+</div></section>
+
+<section class="sec alt" id="different"><div class="wrap cols two top">
+<div><h2>How we're <b>different</b></h2>
+<p class="lead">I've spent 28 years teaching and inspiring people, and I know the moment a room switches off. So we talk, we try things out, and nobody gets made to feel silly for asking.</p>
+<p>Every course is going through formal Continuing Professional Development (CPD) accreditation.</p></div>
+<ul class="lines">
+<li><strong>No confusing jargon.</strong> Everything is explained in plain English.</li>
+<li><strong>Built by a trainer,</strong> with qualified cyber security specialists.</li>
+<li><strong>Live, with questions.</strong> Not a video you leave running in the background.</li>
+<li><strong>Certificates straight away,</strong> when you complete the course.</li>
+<li><strong>Something to keep.</strong> You get resources to go back to afterwards.</li>
 </ul>
-</div>
-<div class="block">
-<h3>How We're Different</h3>
-<ul>
-<li>No confusing jargon — everything explained in plain English</li>
-<li>Built by a trainer and a cybersecurity expert — together</li>
-<li>Live delivery with Q&amp;A — not just pre-recorded videos</li>
-<li>Certificates issued immediately on completion</li>
-<li>Follow-up resources included — so you keep benefiting</li>
-</ul>
-</div>
-</section>
-<section>
-<div class="cta-box">
-<h3>Need a custom quote?</h3>
-<p>Tell me your team size, location, and preferred dates — I'll send a clear, itemised quote within 24 hours.</p>
-<a class="btn-primary" href="contact.html">Request Your Quote</a>
-</div>
-</section>
-</div>
+</div></section>
 
+<section class="sec" id="courses"><div class="wrap">
+<h2>Our <b>courses</b></h2>
+<p class="lead">Open a course to see what you'll learn and a peek at the slides. These are starting prices. Yours depends on your team, where you are and what you need.</p>
+<details class="course" id="cyber-awareness" open>
+<summary><h3>Cybersecurity Awareness for Everyone</h3><span class="how">Half day, 3 hours. For all staff, no experience needed.</span><span class="cost">From £295</span><span class="open" aria-hidden="true"></span></summary>
+<div class="in"><div><p>Most cyber attacks start with an ordinary person having a busy day. This course shows your whole team what to look out for and what to do, without the jargon.</p>
+<h4>What you'll learn</h4><ul class="lines"><li>How to spot scam emails, texts and calls, with a game of "Spot the fake"</li><li>Strong passwords and two-step login, set up properly</li><li>Keeping phones, laptops and customer details safe</li><li>What to do straight away if something goes wrong</li></ul>
+<h4>What's included</h4><p>Live session, digital resources and certificates for everybody who attends. Online at no extra cost. On-site within 50 miles: add £95 for travel. Schools and registered charities get 20% off.</p>
+<div class="btns"><a class="btn btn-dark" href="#quote" data-course="Cybersecurity Awareness for Everyone">Get a quote for this course</a></div></div>
+<div class="slides"><div class="slide"><strong>What you'll be able to do</strong><ul><li>Spot a scam before you click</li><li>Use strong passwords</li><li>Deal with suspicious calls</li><li>Look after customer data</li><li>Report a problem quickly</li><li>Build safer habits</li></ul><i>EZE / DIGITAL ACADEMY</i></div><div class="slide"><strong>Three hours, in small chunks</strong><ul class="rows"><li>What the risks are</li><li>Scam emails and "Spot the fake"</li><li>Passwords and devices</li><li>Sharing things safely</li><li>When something goes wrong</li></ul><i>EZE / DIGITAL ACADEMY</i></div><p class="cap">A little taster of what's on the slides.</p></div></div>
+</details>
+<details class="course" id="gdpr-essentials">
+<summary><h3>Data Protection &amp; UK GDPR Essentials</h3><span class="how">One day, 6 hours. For managers, HR, finance, admin and anybody who handles personal details.</span><span class="cost">From £495</span><span class="open" aria-hidden="true"></span></summary>
+<div class="in"><div><p>A practical day on what the law asks of you and how to do it in a normal working week. You'll leave with templates you can use straight away.</p>
+<h4>What you'll learn</h4><ul class="lines"><li>What counts as personal data, and the seven principles behind the law</li><li>When you need consent, and how to ask for it</li><li>What to do when somebody asks to see the data you hold on them</li><li>How to handle a data breach calmly and on time</li></ul>
+<h4>What's included</h4><p>Template resources and 7 days of support afterwards. On-site within 50 miles: add £95 for travel. Schools and registered charities get 20% off.</p>
+<div class="btns"><a class="btn btn-dark" href="#quote" data-course="Data Protection and UK GDPR Essentials">Get a quote for this course</a></div></div>
+<div class="slides"><div class="slide"><strong>Seven principles to work by</strong><ul><li>Be fair and open</li><li>Have a clear reason</li><li>Only collect what you need</li><li>Keep it accurate</li><li>Don't keep it too long</li><li>Keep it secure</li></ul><i>EZE / DIGITAL ACADEMY</i></div><div class="slide"><strong>Before you collect anything, ask</strong><ul class="rows"><li>Do we need this?</li><li>What's our legal reason?</li><li>How long will we keep it?</li></ul><i>EZE / DIGITAL ACADEMY</i></div><p class="cap">A little taster of what's on the slides.</p></div></div>
+</details>
+<details class="course" id="secure-systems">
+<summary><h3>Secure Systems &amp; Infrastructure</h3><span class="how">Two days, 12 hours. For IT teams and leaders.</span><span class="cost">From £895</span><span class="open" aria-hidden="true"></span></summary>
+<div class="in"><div><p>For the people who look after the systems everybody else relies on. We work through your network, how people log in from outside, and how you'd know if something was wrong.</p>
+<h4>What you'll learn</h4><ul class="lines"><li>Closing the gaps in your network</li><li>Safe access for people working away from the office</li><li>Keeping watch, and knowing what to look for</li><li>Building a team where security is everybody's habit</li></ul>
+<h4>What's included</h4><p>Travel for on-site training is worked out separately. Schools and registered charities get 20% off.</p>
+<div class="btns"><a class="btn btn-dark" href="#quote" data-course="Secure Systems and Infrastructure">Get a quote for this course</a></div></div>
+<div class="slides"><div class="slide"><strong>Four things we'll tighten up</strong><ul><li>Your network</li><li>Working from anywhere</li><li>Keeping watch</li><li>People and habits</li></ul><i>EZE / DIGITAL ACADEMY</i></div><div class="slide"><strong>Start with three questions</strong><ul class="rows"><li>Who can get in?</li><li>What can they reach?</li><li>Would you know?</li></ul><i>EZE / DIGITAL ACADEMY</i></div><p class="cap">A little taster of what's on the slides.</p></div></div>
+</details>
+<details class="course" id="accessible-websites-documents">
+<summary><h3>Websites and Documents Everybody Can Use</h3><span class="how">For councils, schools, charities and small teams. New for 2027.</span><span class="cost">Ask for a quote</span><span class="open" aria-hidden="true"></span></summary>
+<div class="in"><div><p>Some people can't use a mouse. Some have your letters read out to them by a computer. Some feel ill when things move on a screen. This course shows your team how to make websites, Word documents and PDFs that work for them too.</p>
+<h4>What you'll learn</h4><ul class="lines"><li>Who gets left out, and why it's easy to miss</li><li>Word documents and PDFs that a screen reader can follow</li><li>Describing pictures, and writing links that make sense</li><li>Colours and text sizes people can actually read</li><li>What the public sector accessibility rules ask for</li></ul>
+<h4>What's included</h4><p>Bring your own documents and web pages, and we'll work on the real thing. On-site in Wiltshire or online.</p>
+<div class="btns"><a class="btn btn-dark" href="#quote" data-course="Websites and Documents Everybody Can Use">Ask for a quote</a></div></div>
+<div class="slides"><div class="slide"><strong>Can everybody use it?</strong><ul><li>Without a mouse</li><li>With it read aloud</li><li>With bigger text</li><li>Without colour</li><li>Without movement</li><li>On a phone</li></ul><i>EZE / DIGITAL ACADEMY</i></div><div class="slide"><strong>A document that works for everyone</strong><ul class="rows"><li>Real headings, not just bold text</li><li>Pictures with a description</li><li>Links that say where they go</li></ul><i>EZE / DIGITAL ACADEMY</i></div><p class="cap">A little taster of what's on the slides.</p></div></div>
+</details>
+<details class="course" id="bespoke">
+<summary><h3>Training built around you</h3><span class="how">Your choice of length. For any team.</span><span class="cost">From £595 a day</span><span class="open" aria-hidden="true"></span></summary>
+<div class="in"><div><p>Your policies, your risks and your real situations. I'll build the day around your organisation and agree a fixed price with you first.</p>
+<h4>What you'll learn</h4><ul class="lines"><li>The things your team actually gets stuck on</li><li>Examples from your kind of work</li><li>A mix of topics from any of the courses above</li></ul>
+<h4>What's included</h4><p>A fixed price agreed before we start. Schools and registered charities get 20% off.</p>
+<div class="btns"><a class="btn btn-dark" href="#quote" data-course="Bespoke training">Get a quote for this course</a></div></div>
+<div class="slides"><div class="slide"><strong>Your day, your way</strong><ul><li>Your policies</li><li>Your risks</li><li>Your scenarios</li></ul><i>EZE / DIGITAL ACADEMY</i></div><div class="slide"><strong>How we plan it</strong><ul class="rows"><li>Tell me about your team</li><li>We agree what matters most</li><li>I build it around you</li></ul><i>EZE / DIGITAL ACADEMY</i></div><p class="cap">A little taster of what's on the slides.</p></div></div>
+</details>
+</div></section>
 
-</div>
-
-<div id="footer-placeholder"></div><script src="js/footer-loader.js?v=1"></script><script src="nav.js?v=2028"></script></body>
+<section class="sec alt" id="quote"><div class="wrap cols two top">
+<div><h2>Get your <b>quote</b></h2>
+<p class="lead">Tell me a bit about your team and I'll send a clear, itemised quote within 24 hours. There's no obligation.</p>
+<p>Rather talk it through? Call or WhatsApp <a href="tel:+447543274138">07543 274138</a>.</p></div>
+<div class="card"><form class="form" action="https://formspree.io/f/mvkoqvnp" method="POST" data-send>
+<input type="hidden" name="_subject" value="Academy quote request"/><input type="hidden" name="form" value="Academy quote"/>
+<label class="full">Which course?<select id="course" name="course"><option value="Not sure yet">I'm not sure yet</option><option>Cybersecurity Awareness for Everyone</option><option>Data Protection and UK GDPR Essentials</option><option>Secure Systems and Infrastructure</option><option>Websites and Documents Everybody Can Use</option><option>Bespoke training</option></select></label>
+<label>Your name<input type="text" name="name" autocomplete="name" required/></label>
+<label>Email address<input type="email" name="email" autocomplete="email" required/></label>
+<label>Organisation <span class="opt">(optional)</span><input type="text" name="organisation" autocomplete="organization"/></label>
+<label>How many people?<input type="text" name="team_size" inputmode="numeric"/></label>
+<label>Where?<select name="where"><option>At our place</option><option>Online</option><option>Not sure yet</option></select></label>
+<label>Town <span class="opt">(if it's at your place)</span><input type="text" name="town"/></label>
+<label class="full">When would suit you, and anything else I should know? <span class="opt">(optional)</span><textarea name="message"></textarea></label>
+<label class="tick"><input type="checkbox" name="privacy_notice" value="Read and agreed" required/><span>I've read the <a href="privacy.html" target="_blank" rel="noopener">privacy notice</a> and I'm happy for my details to be used to answer me.</span></label>
+<button class="btn btn-dark" type="submit">Request my quote</button>
+</form>
+<div class="thanks" role="status" tabindex="-1" hidden><p><strong>Thank you, I've got it.</strong></p><p>I'll send your quote within 24 hours.</p><p>Nicki</p></div></div>
+</div></section>
+</main>
+<div id="footer-placeholder"></div><script src="js/footer-loader.js?v=1"></script><script src="nav.js?v=2029"></script><script src="js/forms.js?v=1"></script>
+</body>
 </html>
